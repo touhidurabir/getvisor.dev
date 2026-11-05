@@ -12,6 +12,11 @@
   gap: 12px 28px;
 }
 
+/* Docs pages are wider (sidebar, content, rail); the header lines up with them. */
+.nav:has([data-docs-search]) {
+  max-width: 1360px;
+}
+
 .brand {
   display: flex;
   align-items: center;

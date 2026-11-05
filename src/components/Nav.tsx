@@ -1,12 +1,15 @@
 import Link from "next/link";
-import { docs, site } from "@/site.config";
+import { docs } from "@/docs/nav";
+import { site } from "@/site.config";
+import { DocsSearch } from "./docs/DocsSearch";
 import { PulseMark } from "./PulseMark";
 import { ThemeSwitch } from "./ThemeSwitch";
 import styles from "./Nav.module.css";
 
 /**
  * The site header. At phone width the section links wrap onto a second row
- * instead of hiding behind a menu, so they work without JavaScript too.
+ * instead of hiding behind a menu, so they work without JavaScript too. On
+ * docs pages it also has the docs search field.
  */
 export function Nav() {
   return (
@@ -17,10 +20,11 @@ export function Nav() {
           <span className="disp">Visor</span>
         </Link>
         <span className={`mono ${styles.chip}`}>{site.version ?? "beta"}</span>
+        <DocsSearch />
         <span className={styles.spacer} />
         <div className={styles.links}>
           <Link href="/#features">Features</Link>
-          <Link href={docs.home} prefetch={false}>Docs</Link>
+          <Link href={docs.home}>Docs</Link>
           <Link href="/#faq">FAQ</Link>
         </div>
         <ThemeSwitch />

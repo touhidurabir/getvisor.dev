@@ -1,0 +1,38 @@
+.note {
+  margin: 22px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  display: flex;
+  gap: 14px;
+}
+
+.warn,
+.info {
+  flex: none;
+  margin-top: 2px;
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.info {
+  color: var(--accent);
+}
+
+.body {
+  min-width: 0;
+}
+
+/* The paragraphs inside come from MDX; keep them tight under the title. */
+.body > p {
+  margin: 4px 0 0;
+}
+
+.body > p.title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--ink);
+}

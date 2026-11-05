@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PulseMark } from "@/components/PulseMark";
+import { docs } from "@/docs/nav";
 import styles from "./not-found.module.css";
 
 export const metadata: Metadata = {
@@ -15,14 +16,14 @@ export default function NotFound() {
       <h1 className={`disp ${styles.title}`}>This page isn’t here.</h1>
       <p className={styles.text}>
         The link may be old, or the page doesn’t exist yet. If you came for the docs,
-        they’re on their way.
+        start from the docs home.
       </p>
       <div className={styles.actions}>
         <Link className="btn btn-primary" href="/">
           Go to the home page
         </Link>
-        <Link className="btn" href="/#faq">
-          Read the FAQ
+        <Link className="btn" href={docs.home}>
+          Read the docs
         </Link>
       </div>
     </main>

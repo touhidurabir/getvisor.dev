@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { docs, site } from "@/site.config";
+import { docs } from "@/docs/nav";
+import { site } from "@/site.config";
 import styles from "./Footer.module.css";
 
 /** A link from site.config that may not exist yet: plain text until it does. */
@@ -26,8 +27,8 @@ export function Footer() {
         </nav>
         <nav aria-label="Docs" className={styles.col}>
           <span className={styles.eyebrow}>Docs</span>
-          <Link href={docs.home} prefetch={false}>Install</Link>
-          <Link href={docs.doctor} prefetch={false}>Doctor</Link>
+          <Link href={docs.installMac}>Install</Link>
+          <Link href={docs.doctor}>Doctor</Link>
           <Link href="/#faq">FAQ</Link>
         </nav>
         <nav aria-label="Project" className={styles.col}>

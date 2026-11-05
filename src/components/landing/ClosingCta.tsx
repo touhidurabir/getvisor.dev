@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { docs } from "@/site.config";
+import { docs } from "@/docs/nav";
 import { PulseMark } from "../PulseMark";
 import styles from "./ClosingCta.module.css";
 
@@ -17,7 +17,7 @@ export function ClosingCta() {
           <a className={`btn ${styles.primary}`} href="#download">
             Download Visor
           </a>
-          <Link className={`btn ${styles.secondary}`} href={docs.home} prefetch={false}>
+          <Link className={`btn ${styles.secondary}`} href={docs.home}>
             Read the docs
           </Link>
         </div>

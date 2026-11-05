@@ -1,4 +1,6 @@
-import { docs, site } from "@/site.config";
+import Link from "next/link";
+import { docs } from "@/docs/nav";
+import { site } from "@/site.config";
 import { DownloadButtons } from "./DownloadButtons";
 import { SectionHead } from "./SectionHead";
 import section from "./Section.module.css";
@@ -27,9 +29,9 @@ export function Platforms() {
           <p className={styles.small}>
             This beta isn’t signed by Apple yet. The first time, open it from System Settings ›
             Privacy &amp; Security › Open Anyway.{" "}
-            <a href={docs.home} className={styles.inline}>
+            <Link href={`${docs.installMac}#from-the-disk-image`} className={styles.inline}>
               How to open it
-            </a>
+            </Link>
           </p>
         </div>
         <div className={`card ${styles.card}`}>

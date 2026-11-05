@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { DocsShell } from "@/components/docs/DocsShell";
+import { headings } from "@/docs/content";
+import { docPages, findDoc } from "@/docs/nav";
+
+type Params = { slug: string };
+
+export const dynamicParams = false;
+
+export function generateStaticParams(): Params[] {
+  return docPages.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
+  const page = findDoc((await params).slug);
+  if (!page) return {};
+  return {
+    title: page.title,
+    description: page.description,
+  };
+}
+
+export default async function DocPage({ params }: { params: Promise<Params> }) {
+  const { slug } = await params;
+  const page = findDoc(slug);
+  if (!page) notFound();
+  const { default: Content } = await import(`@/docs/content/${slug}.mdx`);
+  return (
+    <DocsShell slug={slug} crumb={page.group} title={page.title} toc={headings(slug)}>
+      <Content />
+    </DocsShell>
+  );
+}

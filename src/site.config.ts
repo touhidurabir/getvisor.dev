@@ -47,11 +47,3 @@ export const site: SiteConfig = {
   },
 };
 
-/**
- * Docs routes. The docs pages arrive later; until then these land on the
- * 404 page.
- */
-export const docs = {
-  home: "/docs/",
-  doctor: "/docs/doctor/",
-} as const;

@@ -36,6 +36,26 @@ site with it before shipping. The 404 page is `out/404.html`.
 - `src/site.config.ts`: the download links, the version and the other links
   that are not live yet. They stay `null` until the first beta; a `null`
   download shows as "Coming with the beta"
+- `src/docs/nav.ts`: the docs groups, page order and titles; the sidebar,
+  Previous / Next, the docs home, the routes and the search index all read it
+- `src/docs/content/<slug>.mdx`: one file per docs page, rendered by
+  `src/app/docs/[slug]/page.tsx` with the components in `src/mdx-components.tsx`
+  (`<Note>` callouts and `<Table>` are available without an import)
+- `src/components/docs/`: the docs frame, the code block with its Copy button,
+  the "On this page" rail and the search dialog
+
+## Docs
+
+To add a page, write `src/docs/content/<slug>.mdx` and add it to
+`src/docs/nav.ts`. Start the file with the lede paragraph (the h1 comes from
+`nav.ts`), use `##` for sections and `###` below them, and keep each heading's
+text unique on its page: the ids and the "On this page" rail come from the
+heading text, and the build fails on a duplicate. Fence commands as ```` ```sh ````
+(they get a `$` prompt that is never copied) and files as ```` ```ini ````.
+`[VERSION]` in code becomes the version from `site.config.ts` once it is set.
+
+The search index is built with the site at `/docs/search-index.json`; the
+dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.
 
 ## Theme
 

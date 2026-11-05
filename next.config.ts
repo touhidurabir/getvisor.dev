@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 // A fully static site: `next build` writes plain HTML, CSS and JS to `out/`.
@@ -8,4 +9,9 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
 };
 
-export default nextConfig;
+// The docs pages are .mdx files in src/docs/content, imported by
+// src/app/docs/[slug]/page.tsx. No remark or rehype plugins: heading ids come
+// from src/mdx-components.tsx.
+const withMDX = createMDX({});
+
+export default withMDX(nextConfig);
