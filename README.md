@@ -21,6 +21,7 @@ npm run dev                       # dev server with hot reload at http://localho
 npm run build && npm run start    # build the static export into out/ and serve it at http://localhost:3000
 npm run lint                      # ESLint with Next's config
 npm run typecheck                 # generate route types, then run tsc in strict mode
+npm run check:contrast            # check the colour tokens meet WCAG AA in both themes
 ```
 
 `npm run start` serves `out/` the way a static host would, so check the built
@@ -30,6 +31,10 @@ site with it before shipping. The 404 page is `out/404.html`.
 
 - `src/app/`: pages, the root layout, the inline theme script and the fonts
 - `src/styles/tokens.css`: the "Pulse Night" colour tokens, dark and light
+- `src/components/`: the shared shell (nav, footer, theme switch, Pulse mark)
+- `src/site.config.ts`: the download links, the version and the other links
+  that are not live yet. They stay `null` until the first beta; a `null`
+  download shows as "Coming with the beta"
 
 ## Theme
 

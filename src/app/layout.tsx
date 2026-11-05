@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import "./globals.css";
+import { Footer } from "@/components/Footer";
+import { Nav } from "@/components/Nav";
 import { body, display, mono } from "./fonts";
 import { themeScript } from "./theme-script";
-import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
@@ -34,7 +36,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Nav />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

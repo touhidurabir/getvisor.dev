@@ -1,0 +1,52 @@
+.footer {
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px 64px;
+  font-size: 15px;
+}
+
+.about {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* 44px rows keep every footer link an easy target. */
+.col > a,
+.col > span:not(.eyebrow) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink3);
+  padding-bottom: 4px;
+}
+
+.muted {
+  color: var(--ink3);
+}
