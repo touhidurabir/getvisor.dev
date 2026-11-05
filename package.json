@@ -12,7 +12,9 @@
     "start": "serve out",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check:contrast": "node scripts/check-contrast.mjs"
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "test": "next build && playwright test",
+    "test:install": "playwright install webkit"
   },
   "dependencies": {
     "@mdx-js/loader": "3.1.1",
@@ -23,6 +25,8 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
     "@types/mdx": "2.0.14",
     "@types/node": "24.19.2",
     "@types/react": "19.3.0",

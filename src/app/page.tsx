@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ClosingCta } from "@/components/landing/ClosingCta";
 import { ComingNext } from "@/components/landing/ComingNext";
 import { Doctor } from "@/components/landing/Doctor";
@@ -7,6 +8,13 @@ import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { Platforms } from "@/components/landing/Platforms";
 import { TrustStrip } from "@/components/landing/TrustStrip";
+import { SITE_DESCRIPTION, shareMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = shareMetadata({
+  title: "Visor: supervisord in your menu bar",
+  description: SITE_DESCRIPTION,
+  path: "/",
+});
 
 export default function Home() {
   return (

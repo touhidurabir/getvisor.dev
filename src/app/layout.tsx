@@ -2,16 +2,42 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { OG_IMAGE, SITE_DESCRIPTION } from "@/lib/metadata";
+import { site } from "@/site.config";
 import { body, display, mono } from "./fonts";
 import { themeScript } from "./theme-script";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: "Visor: supervisord in your menu bar",
     template: "%s · Visor",
   },
-  description:
-    "Visor is a free menu-bar app for macOS and Linux that watches your supervisord processes, follows their logs and explains their configs in plain English.",
+  description: SITE_DESCRIPTION,
+  applicationName: "Visor",
+  // Pages add their own canonical link and share cards (src/lib/metadata.ts);
+  // these are the defaults for anything that doesn't.
+  openGraph: {
+    type: "website",
+    siteName: "Visor",
+    locale: "en_US",
+    title: "Visor: supervisord in your menu bar",
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Visor: supervisord in your menu bar",
+    description: SITE_DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  // The favicon is icon.svg next to this file. Setting icons here replaces
+  // the automatic link, so it is listed too. The home-screen icon is a route
+  // handler (src/app/apple-touch-icon.png) so it keeps its .png extension.
+  icons: {
+    icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
 };
 
 export const viewport: Viewport = {

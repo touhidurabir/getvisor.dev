@@ -3,12 +3,16 @@ import type { Metadata } from "next";
 import { DocsShell } from "@/components/docs/DocsShell";
 import { docGroups, docHref } from "@/docs/nav";
 import { slugify } from "@/docs/slug";
+import { shareMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
+
+const description =
+  "How to install Visor on macOS and Linux, get through first run with Doctor, and use the menu bar, processes, configs, issues and settings.";
 
 export const metadata: Metadata = {
   title: { absolute: "Visor docs" },
-  description:
-    "How to install Visor on macOS and Linux, get through first run with Doctor, and use the menu bar, processes, configs, issues and settings.",
+  description,
+  ...shareMetadata({ title: "Visor docs", description, path: "/docs/" }),
 };
 
 export default function DocsHome() {

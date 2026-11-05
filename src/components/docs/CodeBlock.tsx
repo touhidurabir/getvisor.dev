@@ -13,11 +13,25 @@ type Props = {
 export function CodeBlock({ code, lang }: Props) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const preRef = useRef<HTMLPreElement>(null);
+  // A block with a line too long for the screen scrolls sideways; it then
+  // takes keyboard focus so it can be scrolled without a mouse.
+  const [scrolls, setScrolls] = useState(false);
   const shell = lang === "sh";
   const lines = code.split("\n");
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
+  }, []);
+
+  useEffect(() => {
+    const pre = preRef.current;
+    if (!pre) return;
+    const check = () => setScrolls(pre.scrollWidth > pre.clientWidth);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(pre);
+    return () => observer.disconnect();
   }, []);
 
   async function copy() {
@@ -33,7 +47,13 @@ export function CodeBlock({ code, lang }: Props) {
 
   return (
     <div className={styles.block}>
-      <pre className={styles.pre}>
+      <pre
+        ref={preRef}
+        className={styles.pre}
+        tabIndex={scrolls ? 0 : undefined}
+        role={scrolls ? "region" : undefined}
+        aria-label={scrolls ? (shell ? "Commands" : "Code") : undefined}
+      >
         <code>
           {shell
             ? lines.map((line, i) => (

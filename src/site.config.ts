@@ -22,6 +22,8 @@ export type Downloads = {
 };
 
 export type SiteConfig = {
+  /** The live origin, for canonical links, Open Graph, the sitemap and robots.txt. */
+  url: string;
   /** Shown in the nav chip, for example "v0.1.0-beta.1". */
   version: string | null;
   downloads: Downloads;
@@ -33,6 +35,7 @@ export type SiteConfig = {
 };
 
 export const site: SiteConfig = {
+  url: "https://getvisor.dev",
   version: null,
   downloads: {
     macDmg: null,

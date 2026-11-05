@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/docs/DocsShell";
 import { headings } from "@/docs/content";
 import { docPages, findDoc } from "@/docs/nav";
+import { shareMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -18,6 +19,11 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title: page.title,
     description: page.description,
+    ...shareMetadata({
+      title: `${page.title} · Visor docs`,
+      description: page.description,
+      path: page.href,
+    }),
   };
 }
 

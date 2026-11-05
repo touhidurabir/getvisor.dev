@@ -22,10 +22,29 @@ npm run build && npm run start    # build the static export into out/ and serve 
 npm run lint                      # ESLint with Next's config
 npm run typecheck                 # generate route types, then run tsc in strict mode
 npm run check:contrast            # check the colour tokens meet WCAG AA in both themes
+npm run test:install              # once: download the WebKit browser Playwright uses
+npm test                          # build, then run the Playwright tests against out/
 ```
 
 `npm run start` serves `out/` the way a static host would, so check the built
 site with it before shipping. The 404 page is `out/404.html`.
+
+## Tests
+
+`npm test` runs `next build` and then the Playwright tests in `tests/`, in
+WebKit, against `out/` served by `npm run start` on port 4173 (set `PORT` to
+change it). To run them again without rebuilding, use `npx playwright test`;
+they read `out/`, so build first after any change. The suite checks:
+
+- every route in the sitemap returns 200 and has one h1;
+- no route scrolls sideways at 390 px;
+- axe finds no WCAG 2.2 AA violation on any route, in dark and light;
+- the theme toggle switches and the choice survives a reload;
+- the docs search finds "Doctor", works from the keyboard and closes with Escape;
+- every internal link and `#anchor` in `out/` points at something that exists.
+
+A failed run leaves a trace in `test-results/`
+(`npx playwright show-trace <file>`).
 
 ## Layout
 
@@ -43,6 +62,11 @@ site with it before shipping. The 404 page is `out/404.html`.
   (`<Note>` callouts and `<Table>` are available without an import)
 - `src/components/docs/`: the docs frame, the code block with its Copy button,
   the "On this page" rail and the search dialog
+- `src/lib/metadata.ts`: the canonical link and share cards each page uses;
+  `src/app/og.png/` draws the share image and `src/app/apple-touch-icon.png/`
+  the home-screen icon at build time; `sitemap.ts` and `robots.ts` sit next
+  to them
+- `tests/`: the Playwright tests
 
 ## Docs
 
@@ -62,6 +86,23 @@ dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.
 The site follows the visitor's system light or dark setting until they pick a
 theme with the toggle. The choice is kept in `localStorage`, and a small inline
 script in `<head>` applies it before the first paint.
+
+## Before launch
+
+These are still placeholders in `src/site.config.ts`:
+
+- `version` is `null`, so the nav chip reads "beta" and file names in the docs
+  show `[VERSION]` (for example `Visor-[VERSION]-universal.dmg`);
+- every download (`macDmg`, `linuxAppImage`, `linuxDeb`, `linuxRpm`) is
+  `null`, so the download buttons read "Coming with the beta";
+- `links.changelog`, `links.reportProblem` and `links.security` are `null`, so
+  the footer shows them as plain text;
+- `url` is `https://getvisor.dev`; it feeds the canonical links, the share
+  cards, the sitemap and `robots.txt`, so change it if the site moves.
+
+Outside the config: there are no source code links yet ("Source code: soon" in
+the footer, "Open source soon" in the copy), and the Linux docs say the Linux
+build arrives with the beta.
 
 ## Deployment
 
