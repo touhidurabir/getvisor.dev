@@ -1,0 +1,133 @@
+Visor for Linux is built for Ubuntu 24.04 and later and Fedora 40 and later, on GNOME and KDE Plasma, on x86_64. Other distributions may work, but they aren’t tested.
+
+<Note title="The Linux build arrives with the beta">
+
+There’s no Linux download yet. It comes with the first beta, together with the Mac build. This page describes how it will install, so some details may still change.
+
+</Note>
+
+## Pick a package
+
+Each release has three Linux files, each with a `.sha256` checksum next to it:
+
+<Table caption="Linux packages" head={["Package", "File", "For"]}>
+  <tr><td>AppImage</td><td>`Visor-[VERSION]-x86_64.AppImage`</td><td>Any of the supported desktops. Nothing to install.</td></tr>
+  <tr><td>.deb</td><td>`visor_[VERSION]_amd64.deb`</td><td>Ubuntu and Debian</td></tr>
+  <tr><td>.rpm</td><td>`visor-[VERSION]-1.x86_64.rpm`</td><td>Fedora</td></tr>
+</Table>
+
+## Install it
+
+### AppImage
+
+Make it executable, then open it:
+
+```sh
+chmod +x Visor-[VERSION]-x86_64.AppImage
+./Visor-[VERSION]-x86_64.AppImage
+```
+
+Keep the AppImage somewhere permanent, such as your home folder. Run from `/tmp`, Visor can’t open when you log in, and Doctor says so.
+
+### Ubuntu and Debian
+
+```sh
+sudo apt install ./visor_[VERSION]_amd64.deb
+```
+
+### Fedora
+
+```sh
+sudo dnf install ./visor-[VERSION]-1.x86_64.rpm
+```
+
+To check a download first, run this in the folder you downloaded to:
+
+```sh
+sha256sum -c Visor-[VERSION]-x86_64.AppImage.sha256
+```
+
+## The tray icon on GNOME
+
+GNOME shows tray icons only with the AppIndicator extension. Ubuntu turns it on for you; Fedora doesn’t. On Fedora, install it, then turn it on in the Extensions app:
+
+```sh
+sudo dnf install gnome-shell-extension-appindicator
+```
+
+Doctor warns you when the extension is missing. Where a panel can’t open Visor’s status window with a click, the tray menu gets a first item, **Show status…**, that opens it.
+
+## Install supervisord
+
+Visor needs supervisord. Install it from your distribution:
+
+```sh
+sudo apt install supervisor
+```
+
+```sh
+sudo dnf install supervisor
+```
+
+A packaged supervisord runs as a system service. To start it now and at every boot:
+
+```sh
+sudo systemctl enable --now supervisor
+```
+
+On Fedora the service is called `supervisord`:
+
+```sh
+sudo systemctl enable --now supervisord
+```
+
+<Note title="Visor shows commands, it doesn’t run them">
+
+When supervisord is missing or stopped, Doctor shows the right command for your distribution with a Copy button. It never runs `apt`, `dnf`, `systemctl` or `sudo` for you. A supervisord that runs from your own config, not from `/etc`, still gets a **Start supervisord** button.
+
+</Note>
+
+## If supervisord runs as root
+
+This is the usual case on Linux: the packaged supervisord runs as root and its socket is closed to other users, so Visor can’t connect. Doctor shows these steps when it sees that. Open the socket to a `supervisor` group and join it:
+
+1. Under `[unix_http_server]` in supervisord.conf, set these two lines:
+
+   ```ini
+   chmod=0770
+   chown=root:supervisor
+   ```
+
+2. Create the group and add yourself to it:
+
+   ```sh
+   sudo groupadd -f supervisor && sudo usermod -aG supervisor $USER
+   ```
+
+3. Restart supervisord:
+
+   ```sh
+   sudo systemctl restart supervisor
+   ```
+
+4. Log out and back in, so your new group applies.
+
+If you’re already in the group but haven’t logged in again, Doctor tells you that instead.
+
+## Configs owned by root
+
+When root owns the folder your program configs live in, such as `/etc/supervisor/conf.d`, Visor still shows, starts, stops and tails every process. Adding, saving, applying, removing and restoring configs are off, and config pages say why. The explanation, the path checks and the diff still work.
+
+To let Visor edit them, give the folder to the same group:
+
+```sh
+sudo chgrp supervisor /etc/supervisor/conf.d && sudo chmod g+w /etc/supervisor/conf.d
+```
+
+## What’s different from macOS
+
+- Shortcuts use <kbd>Ctrl</kbd> where the Mac uses <kbd>⌘</kbd>. See [Keyboard shortcuts](/docs/shortcuts/).
+- A saved password goes to your keyring (GNOME Keyring or KWallet). With no keyring running, it lasts only until you quit Visor.
+- Settings, issues and history live in `~/.config/Visor`.
+- Launch at login adds a file to `~/.config/autostart`.
+- Notifications go through your desktop’s notification service. Visor’s own notification list works either way.

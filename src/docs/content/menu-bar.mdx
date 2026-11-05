@@ -1,0 +1,35 @@
+Visor lives in the menu bar. Its icon shows how your processes are doing at a glance, and a click opens a small window with every process and the controls you use most.
+
+## What the icon means
+
+The icon is a ring around a pulse line. A badge at its top right means something needs a look. It follows the system’s light or dark menu bar.
+
+<MenuBarIcons />
+
+An exit only counts as unexpected when its code isn’t in the program’s `exitcodes=` (by default, anything but 0). With **Show the unread count in the menu bar** on in Settings, the number of unread notifications sits beside the icon.
+
+## The popover
+
+Click the icon to open it. Press <kbd>Esc</kbd> or click elsewhere to close it.
+
+<PopoverSketch />
+
+- **The header** shows the server’s state, a *2 failing* badge when something fails, and a line such as *8 running · 2 stopped · up 1h 12m*. The bell opens your notifications and shows how many are unread.
+- **Needs attention** comes first and lists every failing process.
+- **Then each config file**, with its processes and a **Watch** switch. A watched file sends notifications when its processes fail.
+- **Each process** has a state dot, how long it’s been up, failing or stopped, and its buttons: Start for a stopped process, Stop and Restart for a running one.
+- **At the bottom**: **Restart all**, **Apply config changes** (asks first and lists what will change), and **Open Visor…** for the main window.
+
+## When supervisord isn’t answering
+
+The list gives way to a card that says what’s wrong, such as *supervisord isn’t running*, with **Open Doctor** and **Try again**. **Show details** has the exact error. Restart all and Apply config changes stay off until Visor is connected again.
+
+## The right-click menu
+
+Right-click the icon for:
+
+- **Open Visor**
+- **Preferences…** opens Settings.
+- **Notifications** opens the main window with the notification list open.
+- **Launch at login**, the same switch as in Settings.
+- **Quit**. Quitting Visor doesn’t stop your processes: supervisord keeps running them.

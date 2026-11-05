@@ -1,0 +1,42 @@
+Settings has four cards: General, Connection, Notifications, and Checking and history. Most changes save as you make them. Open it from the sidebar, with <kbd>⌘,</kbd>, or from **Preferences…** in the menu-bar icon’s menu.
+
+## General
+
+<Table caption="General settings" head={["Setting", "What it does", "Default"]}>
+  <tr><td>**Launch at login**</td><td>Opens Visor in the menu bar when you log in. Off until Visor runs from Applications. If macOS wants your OK, **Open Login Items** takes you there.</td><td>Off, or what you chose on first run</td></tr>
+  <tr><td>**Appearance**</td><td>System, Light or Dark. System follows your Mac’s light or dark setting.</td><td>System</td></tr>
+  <tr><td>**Show the unread count in the menu bar**</td><td>The number beside Visor’s menu-bar icon. The bell and the icon’s menu show it either way.</td><td>On</td></tr>
+</Table>
+
+## Connection
+
+A badge shows *Connected to supervisord [VERSION]*, *Connecting…* or *Not connected*.
+
+<Table caption="Connection settings" head={["Setting", "What it does"]}>
+  <tr><td>**Config file**</td><td>The supervisord.conf Visor reads. **Choose…** picks one; **Use auto-detect** goes back to looking in the usual Homebrew and system places.</td></tr>
+  <tr><td>**Socket**</td><td>Read from the config’s `[unix_http_server]` or `[inet_http_server]` section. You can’t edit it here.</td></tr>
+  <tr><td>**Username**</td><td>Leave it empty to use the `[supervisorctl]` username and password in the config.</td></tr>
+  <tr><td>**Password**</td><td>Kept in your Keychain, never in a file. **Change…** replaces it; **Remove password** also clears the username, so the config’s credentials apply again.</td></tr>
+</Table>
+
+Changes here wait for **Save and reconnect**, or **Cancel**. **Reconnect** connects again with what’s saved.
+
+## Notifications
+
+<Table caption="Notification settings" head={["Setting", "What it does", "Default"]}>
+  <tr><td>**Send notifications**</td><td>Only for configs you watch. Issues are recorded either way.</td><td>On</td></tr>
+  <tr><td>**A process can’t start (FATAL)**</td><td>Notify when a process can’t start.</td><td>On</td></tr>
+  <tr><td>**A process exits unexpectedly**</td><td>Notify when a process exits with a code its config doesn’t expect.</td><td>On</td></tr>
+  <tr><td>**A process keeps restarting (crash loop)**</td><td>Notify when a crash-loop issue opens.</td><td>On</td></tr>
+  <tr><td>**supervisord stops responding**</td><td>Notify when Visor can’t reach supervisord.</td><td>On</td></tr>
+  <tr><td>**macOS permission**</td><td>Whether macOS lets Visor notify you. Visor asks once, the first time it runs. **Send a test notification** checks it.</td><td>—</td></tr>
+  <tr><td>**Keep them on screen**</td><td>macOS decides how long they stay. Visor asks for Persistent; choose Temporary in System Settings → Notifications → Visor to have them slide away. **Open Notification Settings** goes there.</td><td>Persistent</td></tr>
+</Table>
+
+## Checking and history
+
+<Table caption="Checking and history settings" head={["Setting", "What it does", "Default"]}>
+  <tr><td>**Check supervisord every**</td><td>1 to 10 seconds. Shorter shows changes sooner.</td><td>2 seconds</td></tr>
+  <tr><td>**Open a crash-loop issue after**</td><td>This many restarts (2 to 100) within this many minutes (1 to 1,440). Restarts you ask for don’t count.</td><td>5 restarts within 10 minutes</td></tr>
+  <tr><td>**Keep resolved issues and process history for**</td><td>At least 7 days. Open issues are always kept. A shorter time deletes older entries once you confirm.</td><td>90 days</td></tr>
+</Table>

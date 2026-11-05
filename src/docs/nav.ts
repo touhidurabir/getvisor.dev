@@ -29,10 +29,73 @@ export const docGroups: DocGroup[] = [
           "Install Visor on macOS 13 or later, open the unsigned beta the first time, check the download and set up supervisord.",
       },
       {
+        slug: "install-linux",
+        title: "Install on Linux",
+        description:
+          "Install Visor on Ubuntu 24.04+ or Fedora 40+ from an AppImage, .deb or .rpm, show its tray icon on GNOME, and let it reach a supervisord that runs as root.",
+      },
+      {
         slug: "doctor",
         title: "First run and Doctor",
         description:
           "Doctor is the checklist Visor shows on first run and whenever it can’t connect: what each check looks at and how to fix what it finds.",
+      },
+    ],
+  },
+  {
+    title: "Use Visor",
+    pages: [
+      {
+        slug: "menu-bar",
+        title: "The menu bar",
+        description:
+          "What Visor’s menu-bar icon means, what the popover shows, and what’s in the right-click menu.",
+      },
+      {
+        slug: "processes",
+        title: "Processes and logs",
+        description:
+          "The dashboard, the ⋯ menus, a config’s page, live logs and the history of state changes.",
+      },
+      {
+        slug: "configs",
+        title: "Program configs",
+        description:
+          "Add, edit and remove program configs: the plain-English explanation, the checks before saving, the diff, backups and how applying works.",
+      },
+      {
+        slug: "issues",
+        title: "Issues and notifications",
+        description:
+          "When Visor opens an issue, the Issues page, watching a config, notifications and crash loops.",
+      },
+    ],
+  },
+  {
+    title: "Reference",
+    pages: [
+      {
+        slug: "settings",
+        title: "Settings",
+        description:
+          "Every setting in Visor: General, Connection, Notifications, and Checking and history, with the defaults.",
+      },
+      {
+        slug: "shortcuts",
+        title: "Keyboard shortcuts",
+        description: "Visor’s keyboard shortcuts on the Mac, and the Ctrl versions on Linux.",
+      },
+      {
+        slug: "troubleshooting",
+        title: "Troubleshooting",
+        description:
+          "What to do when supervisord isn’t running, the socket says permission denied, it wants a password, the config isn’t found or macOS won’t open Visor.",
+      },
+      {
+        slug: "faq",
+        title: "FAQ",
+        description:
+          "Short answers about Visor: price, open source, platforms, your configs and processes, setup and permissions.",
       },
     ],
   },
@@ -64,5 +127,7 @@ export function neighbours(slug: string): { prev?: DocEntry; next?: DocEntry } {
 export const docs = {
   home: "/docs/",
   installMac: docHref("install-macos"),
+  installLinux: docHref("install-linux"),
   doctor: docHref("doctor"),
+  faq: docHref("faq"),
 } as const;

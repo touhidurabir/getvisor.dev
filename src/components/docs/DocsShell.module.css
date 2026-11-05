@@ -162,8 +162,9 @@
   color: var(--ink);
 }
 
-.prose ul,
-.prose ol {
+/* Low specificity, so components with their own lists (tiles) win. */
+:where(.prose) ul,
+:where(.prose) ol {
   padding-left: 22px;
   display: flex;
   flex-direction: column;

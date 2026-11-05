@@ -29,7 +29,7 @@ export function Footer() {
           <span className={styles.eyebrow}>Docs</span>
           <Link href={docs.installMac}>Install</Link>
           <Link href={docs.doctor}>Doctor</Link>
-          <Link href="/#faq">FAQ</Link>
+          <Link href={docs.faq}>FAQ</Link>
         </nav>
         <nav aria-label="Project" className={styles.col}>
           <span className={styles.eyebrow}>Project</span>
