@@ -32,6 +32,7 @@ site with it before shipping. The 404 page is `out/404.html`.
 - `src/app/`: pages, the root layout, the inline theme script and the fonts
 - `src/styles/tokens.css`: the "Pulse Night" colour tokens, dark and light
 - `src/components/`: the shared shell (nav, footer, theme switch, Pulse mark)
+- `src/components/landing/`: the landing page sections and the drawn app mockups
 - `src/site.config.ts`: the download links, the version and the other links
   that are not live yet. They stay `null` until the first beta; a `null`
   download shows as "Coming with the beta"

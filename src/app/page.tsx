@@ -1,11 +1,25 @@
-import styles from "./page.module.css";
+import { ClosingCta } from "@/components/landing/ClosingCta";
+import { ComingNext } from "@/components/landing/ComingNext";
+import { Doctor } from "@/components/landing/Doctor";
+import { Explain } from "@/components/landing/Explain";
+import { Faq } from "@/components/landing/Faq";
+import { Features } from "@/components/landing/Features";
+import { Hero } from "@/components/landing/Hero";
+import { Platforms } from "@/components/landing/Platforms";
+import { TrustStrip } from "@/components/landing/TrustStrip";
 
-// Placeholder until the landing page lands.
 export default function Home() {
   return (
-    <main id="main" className={styles.main}>
-      <h1 className={`disp ${styles.title}`}>Visor</h1>
-      <p className={styles.lede}>supervisord, right in your menu bar. The site is on its way.</p>
+    <main id="main">
+      <Hero />
+      <TrustStrip />
+      <Features />
+      <Explain />
+      <Doctor />
+      <Platforms />
+      <ComingNext />
+      <Faq />
+      <ClosingCta />
     </main>
   );
 }
