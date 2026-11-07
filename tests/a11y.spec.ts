@@ -8,6 +8,8 @@ const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"]
 for (const theme of ["dark", "light"] as const) {
   for (const route of routes()) {
     test(`${route} passes axe in ${theme}`, async ({ page }) => {
+      // axe on a long page is slow in WebKit, more so on a busy machine.
+      test.slow();
       await page.emulateMedia({ colorScheme: theme });
       await page.goto(route, { waitUntil: "networkidle" });
       // Check the answers inside closed <details> too.

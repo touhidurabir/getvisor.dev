@@ -142,6 +142,20 @@
   margin: 40px 0 12px;
   letter-spacing: -0.01em;
   scroll-margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/* A mint marker before each section title, so sections stand out in a long page. */
+.prose h2::before {
+  content: "";
+  flex: none;
+  align-self: center;
+  width: 4px;
+  height: 0.85em;
+  border-radius: 2px;
+  background: linear-gradient(var(--accent), color-mix(in srgb, var(--accent) 35%, transparent));
 }
 
 .prose h3 {
@@ -157,9 +171,30 @@
   color: var(--ink2);
 }
 
-.prose strong,
 .prose em {
   color: var(--ink);
+}
+
+/*
+ * Bold text in the docs names something you see in Visor: a button, a menu
+ * item, a setting. It reads as a tinted label, so options stand out from the
+ * prose around them (links stay underlined to tell them apart).
+ */
+.prose strong {
+  /* Pulled towards the ink colour so it passes AA on its tint in both themes. */
+  color: color-mix(in srgb, var(--accent) 78%, var(--ink));
+  font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 5px;
+  padding: 0 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A label that is also a link keeps the link's look. */
+.prose a strong {
+  background: none;
+  padding: 0;
 }
 
 /* Low specificity, so components with their own lists (tiles) win. */

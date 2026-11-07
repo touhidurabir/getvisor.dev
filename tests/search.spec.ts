@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 test("the docs search finds Doctor and opens it", async ({ page }) => {
+  test.slow(); // runs axe on the open dialog
   await page.goto("/docs/install-macos/", { waitUntil: "networkidle" });
   await page.keyboard.press("ControlOrMeta+k");
 

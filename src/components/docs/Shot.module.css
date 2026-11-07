@@ -1,0 +1,22 @@
+.figure {
+  margin: 24px 0 28px;
+}
+
+.frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.img {
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--ink3);
+}

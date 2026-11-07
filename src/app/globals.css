@@ -178,3 +178,29 @@ a.btn-primary:hover {
   top: 12px;
   color: var(--accent-ink);
 }
+
+/*
+ * Screenshots come in both themes (components/docs/Shot.tsx); show the one
+ * that matches. Same selectors as the tokens: no data-theme follows the system.
+ */
+.shot-light {
+  display: none !important;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .shot-light {
+    display: block !important;
+  }
+
+  :root:not([data-theme="dark"]) .shot-dark {
+    display: none !important;
+  }
+}
+
+:root[data-theme="light"] .shot-light {
+  display: block !important;
+}
+
+:root[data-theme="light"] .shot-dark {
+  display: none !important;
+}

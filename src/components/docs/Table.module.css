@@ -28,8 +28,25 @@
   color: var(--ink);
   font-weight: 600;
   font-size: 14px;
+  background: var(--raised);
 }
 
 .table td {
   color: var(--ink2);
+}
+
+/* The first column names the thing each row is about. */
+.table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Long setting names wrap in this narrow column; a tint per line looks broken. */
+.table td:first-child strong {
+  background: none;
+  padding: 0;
+}
+
+.table tbody tr:hover td {
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
 }

@@ -7,6 +7,10 @@ const PORT = Number(process.env.PORT ?? 4173);
 export default defineConfig({
   testDir: "tests",
   fullyParallel: true,
+  // Each WebKit worker runs axe-core over a whole page, which is CPU-heavy: with
+  // one worker per core the slowest pages ran past the 30 s timeout. Four workers
+  // finish about as fast and leave headroom; CI runners have fewer cores still.
+  workers: process.env.CI ? 2 : 4,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? "github" : "list",

@@ -3,8 +3,9 @@ import Link from "next/link";
 import { isValidElement, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { CodeBlock } from "@/components/docs/CodeBlock";
 import { Faq, Q } from "@/components/docs/Faq";
-import { MenuBarIcons, PopoverSketch } from "@/components/docs/MenuBar";
+import { MenuBarIcons } from "@/components/docs/MenuBar";
 import { Note } from "@/components/docs/Note";
+import { Shot } from "@/components/docs/Shot";
 import { Table } from "@/components/docs/Table";
 import { slugify, textOf } from "@/docs/slug";
 import { withVersion } from "@/docs/version";
@@ -13,8 +14,8 @@ import { withVersion } from "@/docs/version";
  * How the docs' Markdown renders. Most styling is plain CSS on the content
  * column (DocsShell.module.css); these add behaviour: heading ids, the code
  * block's Copy button, client-side links, and the version in file names.
- * Note, Table, Faq / Q and the menu-bar drawings are available in every
- * .mdx file without an import.
+ * Note, Table, Faq / Q, Shot (a screenshot) and the menu-bar icons are
+ * available in every .mdx file without an import.
  */
 
 function H2({ children }: { children?: ReactNode }) {
@@ -65,7 +66,7 @@ const components: MDXComponents = {
   Faq,
   Q,
   MenuBarIcons,
-  PopoverSketch,
+  Shot,
 };
 
 export function useMDXComponents(): MDXComponents {

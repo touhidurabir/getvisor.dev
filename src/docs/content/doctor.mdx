@@ -10,6 +10,8 @@ Every fix ends with **Check again**, which runs all five checks from the top.
 
 Each check shows one of three words: **Done**, **Needs attention**, or **Waiting** when a check above it failed. The ring beside them reads *5 of 5 checks passed*, or how many things are left to fix.
 
+<Shot name="doctor" alt="Doctor with one thing to fix: supervisord running needs attention because nothing is listening on the socket, three checks are done and one waits, and the fix card offers Start supervisord and Check again" />
+
 <Table caption="Doctor checks" head={["Check", "What Visor looks at"]}>
   <tr><td>supervisord installed</td><td>Your PATH and Homebrew. If it isn’t there but supervisord answers anyway, this reads *Not on your PATH, but it’s running*.</td></tr>
   <tr><td>Config file found</td><td>`/opt/homebrew/etc/supervisord.conf`, `/usr/local/etc/supervisord.conf`, `/etc/supervisord.conf` and `/etc/supervisor/supervisord.conf`, or the file you chose.</td></tr>

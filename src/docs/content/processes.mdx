@@ -4,6 +4,8 @@ The dashboard shows every process supervisord runs, grouped by the config file i
 
 At the top: the server’s name and the path of its supervisord.conf, a search box (<kbd>⌘F</kbd>), **Check for changes**, **Add new** and a ⋯ menu for the whole server.
 
+<Shot name="dashboard" alt="The dashboard: a health strip saying 2 processes are failing with counts of running and stopped processes, then each config file with its processes, their state, how long, PID and a Watch bell; the two failing rows are tinted red with the reason under the name" />
+
 Under it, one line sums up health, such as *All 12 processes are running* or *1 process is failing*, with counts of running and stopped processes and a link to open issues. When something fails, **Show it** jumps to it.
 
 **Configs and processes** lists each config file and its processes, with columns for name, state, how long, PID and Watch. **Start all**, **Stop all** and **Restart all** act on every process; Stop all and Restart all ask first.

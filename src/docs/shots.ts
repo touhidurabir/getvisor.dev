@@ -1,0 +1,23 @@
+/**
+ * The app screenshots in the docs, one light and one dark file each, in
+ * public/docs/shots/<name>-<theme>.<ext>. They are real Visor windows, taken
+ * from the Playwright server-mode build against the sample sandbox (see the
+ * README). Width and height are the CSS size the window was captured at; the
+ * files are twice that, for sharp text on high-density screens.
+ */
+
+export type ShotName = "popover" | "dashboard" | "config-explain" | "doctor" | "issues";
+
+type ShotInfo = { width: number; height: number; ext: "png" | "webp" };
+
+export const shots: Record<ShotName, ShotInfo> = {
+  popover: { width: 360, height: 560, ext: "webp" },
+  dashboard: { width: 1280, height: 800, ext: "webp" },
+  "config-explain": { width: 1280, height: 800, ext: "webp" },
+  doctor: { width: 1280, height: 800, ext: "webp" },
+  issues: { width: 1280, height: 800, ext: "webp" },
+};
+
+export function shotSrc(name: ShotName, theme: "light" | "dark"): string {
+  return `/docs/shots/${name}-${theme}.${shots[name].ext}`;
+}

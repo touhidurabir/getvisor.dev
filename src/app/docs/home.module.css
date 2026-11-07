@@ -1,52 +1,198 @@
-.groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-  margin-top: 28px;
-}
+/*
+ * The docs home: getting started as a path (step cards), the everyday pages
+ * with a peek at their screen, and the reference pages as compact rows.
+ */
 
 .group {
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--surface);
+  margin-top: 44px;
 }
 
-/* Beats the content column's h2 size: these are card titles. */
+/* Beats the content column's h2 rule: these are section titles with a marker. */
 .group .groupTitle {
-  margin: 0 0 8px;
-  font-size: 20px;
+  margin: 0;
 }
 
-.group .list {
+.group .intro {
+  margin: 4px 0 18px;
+  font-size: 16px;
+}
+
+.list {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  gap: 16px;
 }
 
-.list li {
+.list > li {
+  display: flex;
+}
+
+/* Beats the content column's underlined, mint "li a" links: a card is one block. */
+.list > li > .card,
+.list > li > .card:hover {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.card {
+  flex: 1;
+  display: flex;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+.card:hover {
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.cardTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 1.3;
+}
+
+.arrow {
+  color: var(--accent);
+  transition: transform 0.15s;
+}
+
+.card:hover .arrow {
+  transform: translateX(3px);
+}
+
+.summary {
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--ink2);
+}
+
+.iconTile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ---------- get started ---------- */
+
+.steps {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+.step {
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+
+.step .iconTile {
+  margin-bottom: 6px;
+}
+
+/* ---------- use visor ---------- */
+
+.shotGrid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.shotCard {
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The screen peeks up from the bottom of a tinted panel. */
+.thumb {
+  position: relative;
+  display: block;
+  height: 168px;
+  padding: 18px 18px 0;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 60%),
+    var(--raised);
+}
+
+.thumbImg {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* The popover is tall and narrow: centre it rather than stretch it. */
+.thumbNarrow .thumbImg {
+  width: 58%;
+  margin: 0 auto;
+}
+
+.shotBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 20px 20px;
+}
+
+/* ---------- reference ---------- */
+
+.refGrid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.ref {
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+}
+
+.refText {
+  flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.list .link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 32px;
-  font-weight: 600;
-  color: var(--ink);
-  text-decoration: none;
+.ref .cardTitle {
+  font-size: 16px;
 }
 
-.list .link:hover {
-  color: var(--accent);
-}
-
-.desc {
+.ref .summary {
   font-size: 14px;
-  color: var(--ink2);
 }

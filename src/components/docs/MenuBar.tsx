@@ -1,8 +1,8 @@
 import styles from "./MenuBar.module.css";
 
 /*
- * The drawings on "The menu bar" page: the four states of the menu-bar icon
- * and a sketch of the popover, from the DocsMenuBar board.
+ * The drawing on "The menu bar" page: the four states of the menu-bar icon,
+ * from the DocsMenuBar board. The popover itself is a screenshot (<Shot>).
  */
 
 function Ring() {
@@ -92,45 +92,5 @@ export function MenuBarIcons() {
         text="Visor hasn’t heard from supervisord yet."
       />
     </ul>
-  );
-}
-
-function Row({ state, name, time }: { state: "bad" | "ok"; name: string; time: string }) {
-  return (
-    <div className={styles.row}>
-      <span className={`${styles.dot} ${state === "bad" ? styles.dotBad : styles.dotOk}`} />
-      <span className={`mono ${styles.name}`}>{name}</span>
-      <span className={state === "bad" ? styles.timeBad : styles.time}>{time}</span>
-    </div>
-  );
-}
-
-export function PopoverSketch() {
-  return (
-    <figure
-      className={styles.popover}
-      role="img"
-      aria-label="The popover: the server’s name with 1 failing, a Needs attention group, then each config file’s processes, and Restart all, Apply config changes and Open Visor at the bottom"
-    >
-      <div className={styles.head}>
-        <span className={`${styles.dot} ${styles.dotBad}`} />
-        <span className={styles.server}>Local</span>
-        <span className={styles.badge}>1 failing</span>
-      </div>
-      <div className={styles.summary}>9 running · 1 stopped · up 3h 12m</div>
-      <div className={styles.groupHead}>Needs attention</div>
-      <Row state="bad" name="mailer" time="failing 3m" />
-      <div className={styles.groupHead}>
-        <span>acme-queue.ini</span>
-        <span className={styles.watching}>Watching</span>
-      </div>
-      <Row state="ok" name="acme-queue_00" time="up 3h 12m" />
-      <Row state="ok" name="acme-queue_01" time="up 3h 12m" />
-      <div className={styles.foot}>
-        <span className={styles.chip}>Restart all</span>
-        <span className={styles.chip}>Apply config changes</span>
-        <span className={styles.open}>Open Visor… ↗</span>
-      </div>
-    </figure>
   );
 }

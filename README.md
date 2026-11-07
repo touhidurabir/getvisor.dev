@@ -46,6 +46,10 @@ they read `out/`, so build first after any change. The suite checks:
 A failed run leaves a trace in `test-results/`
 (`npx playwright show-trace <file>`).
 
+CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to
+`main`, on an Ubuntu runner: lint, typecheck, the contrast check, then the
+build and the Playwright tests in WebKit. A failed run uploads its traces.
+
 ## Layout
 
 - `src/app/`: pages, the root layout, the inline theme script and the fonts
@@ -59,7 +63,10 @@ A failed run leaves a trace in `test-results/`
   Previous / Next, the docs home, the routes and the search index all read it
 - `src/docs/content/<slug>.mdx`: one file per docs page, rendered by
   `src/app/docs/[slug]/page.tsx` with the components in `src/mdx-components.tsx`
-  (`<Note>` callouts and `<Table>` are available without an import)
+  (`<Note>` callouts, `<Table>` and `<Shot>` are available without an import)
+- `src/docs/shots.ts` and `public/docs/shots/`: the app screenshots, a light and
+  a dark file each; `<Shot name="dashboard" alt="…" />` shows the one that
+  matches the theme
 - `src/components/docs/`: the docs frame, the code block with its Copy button,
   the "On this page" rail and the search dialog
 - `src/lib/metadata.ts`: the canonical link and share cards each page uses;
@@ -77,6 +84,14 @@ text unique on its page: the ids and the "On this page" rail come from the
 heading text, and the build fails on a duplicate. Fence commands as ```` ```sh ````
 (they get a `$` prompt that is never copied) and files as ```` ```ini ````.
 `[VERSION]` in code becomes the version from `site.config.ts` once it is set.
+
+**Bold** names something you see in Visor (a button, a menu item, a setting)
+and shows as a tinted label; *italics* quote text Visor shows. Use a
+screenshot only where seeing the screen explains more than the words do.
+
+Screenshots are real Visor windows, taken from the Visor repo's Playwright
+server-mode build against its sample sandbox, at 2× and in both themes. Retake
+them when the screen they show changes.
 
 The search index is built with the site at `/docs/search-index.json`; the
 dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.
