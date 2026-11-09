@@ -22,15 +22,14 @@ function isApple() {
   return /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 }
 
-/** Wraps each query word found in the text in <mark>. */
-function highlight(text: string, query: string): React.ReactNode {
-  const ws = query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
-  if (ws.length === 0) return text;
-  const parts = text.split(new RegExp(`(${ws.join("|")})`, "gi"));
+/**
+ * Wraps each word that matched in <mark>. The search matches stems, so a word
+ * is marked when it starts with one ("restart" marks "restarting").
+ */
+function highlight(text: string, terms: string[]): React.ReactNode {
+  const stems = terms.filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  if (stems.length === 0) return text;
+  const parts = text.split(new RegExp(`\\b((?:${stems.join("|")})[\\w’']*)`, "gi"));
   return parts.map((part, i) => (i % 2 === 1 ? <mark key={i}>{part}</mark> : part));
 }
 
@@ -275,7 +274,7 @@ function SearchDialog() {
                   {r.page}
                   {r.heading ? <span className={styles.heading}> › {r.heading}</span> : null}
                 </span>
-                <span className={styles.snippet}>{highlight(r.snippet, query)}</span>
+                <span className={styles.snippet}>{highlight(r.snippet, r.terms)}</span>
               </li>
               ))}
             </ul>

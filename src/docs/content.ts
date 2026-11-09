@@ -98,13 +98,43 @@ export function headings(slug: string): Heading[] {
     .map((b) => ({ id: slugify(b.heading), text: b.heading }));
 }
 
-/** The page as search sections: the intro, then each h2 with its text. */
+/**
+ * The page as search sections: the intro, then each h2 and each h3 with its
+ * text, so a result lands on the closest heading. Each FAQ question is a
+ * section too, shown by its question and linked to the h2 it sits under.
+ */
 export function searchSections(slug: string): SearchSection[] {
-  return blocks(slug)
-    .map((b) => ({
-      id: b.level === 2 ? slugify(b.heading) : "",
-      heading: b.heading,
-      text: plain(b.lines.join("\n")),
-    }))
-    .filter((s) => s.heading || s.text);
+  const out: (SearchSection & { lines: string[] })[] = [];
+  const start = (id: string, heading: string) => out.push({ id, heading, text: "", lines: [] });
+  start("", "");
+  let fenced = false;
+  let h2 = { id: "", heading: "" };
+  for (const line of source(slug).split("\n")) {
+    if (line.trimStart().startsWith("```")) {
+      fenced = !fenced;
+      continue;
+    }
+    if (fenced) {
+      out[out.length - 1].lines.push(line);
+      continue;
+    }
+    if (/^(import|export)\s/.test(line)) continue;
+    const heading = line.match(/^(##|###)\s+(.+?)\s*$/);
+    const q = line.match(/<Q\b[^>]*\bq="([^"]*)"/);
+    if (heading) {
+      const text = plain(heading[2]);
+      if (heading[1] === "##") h2 = { id: slugify(text), heading: text };
+      start(slugify(text), text);
+    } else if (q) {
+      start(h2.id, q[1]);
+    } else if (/<\/Faq>/.test(line)) {
+      // Text after the questions belongs to the h2 again.
+      start(h2.id, h2.heading);
+    } else {
+      out[out.length - 1].lines.push(line);
+    }
+  }
+  return out
+    .map(({ id, heading, lines }) => ({ id, heading, text: plain(lines.join("\n")) }))
+    .filter((s) => s.text || (s.heading && s.id));
 }

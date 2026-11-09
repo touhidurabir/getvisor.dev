@@ -43,7 +43,7 @@ test("Escape closes the search and gives focus back", async ({ page }) => {
   await trigger.click();
   const box = page.getByRole("combobox", { name: "Search the docs" });
   await expect(box).toBeFocused();
-  await box.fill("no-such-word-anywhere");
+  await box.fill("xylophone");
   await expect(page.getByRole("dialog").getByRole("status")).toContainText("No results");
 
   // Tab stays inside the dialog.
