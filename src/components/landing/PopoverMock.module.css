@@ -1,0 +1,185 @@
+.wrap {
+  flex: 1 1 440px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.menubar {
+  width: 100%;
+  max-width: 520px;
+  height: 30px;
+  border-radius: 10px 10px 0 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  padding: 0 14px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.trayIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--line);
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bad);
+}
+
+.clock {
+  font-size: 12px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 520px;
+  border-radius: 0 0 14px 14px;
+  padding: 8px 0;
+  box-shadow: var(--shadow);
+}
+
+.group {
+  padding: 10px 18px 6px;
+}
+
+.configHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px 2px 18px;
+}
+
+/* The watch bell: filled and in the action colour while watching. */
+.bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--accent);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+}
+
+.rowBad {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: var(--bad-soft);
+}
+
+.ok {
+  background: var(--ok);
+}
+
+.bad {
+  background: var(--bad);
+}
+
+.idle {
+  background: var(--ink3);
+}
+
+.text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.name {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.copies {
+  color: var(--ink3);
+  font-weight: 400;
+}
+
+.status {
+  font-size: 13px;
+  color: var(--ink3);
+}
+
+.statusBad {
+  font-size: 13px;
+  color: var(--bad);
+  font-weight: 600;
+}
+
+/* Drawn buttons; this is a picture, not a control. */
+.mini {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex: none;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 18px 6px;
+  margin-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.grow {
+  flex: 1 1 auto;
+}
+
+@media (max-width: 480px) {
+  .row {
+    gap: 8px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .group,
+  .footer {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .configHead {
+    padding-left: 14px;
+    padding-right: 8px;
+  }
+
+  .mini {
+    padding: 0 10px;
+  }
+}

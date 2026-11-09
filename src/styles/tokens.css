@@ -1,0 +1,89 @@
+/*
+ * "Pulse Night" brand tokens, from the site design board (.site and
+ * .site[data-theme="light"]). Dark is the default.
+ *
+ * Theme rules:
+ *  - no data-theme attribute: follow prefers-color-scheme;
+ *  - data-theme="dark" or "light": the visitor picked one (stored in
+ *    localStorage and set before paint by the inline script in layout.tsx).
+ *
+ * The light values appear twice (media query and attribute) because CSS
+ * has no way to share one block between the two selectors.
+ */
+
+:root {
+  --bg: #0b1119;
+  --surface: #111925;
+  --raised: #172232;
+  --line: #243246;
+  --ink: #eaf0f7;
+  --ink2: #a9b6c7;
+  --ink3: #8d9bae;
+  --accent: #7ee0c3;
+  --accent-ink: #06261c;
+  --ok: #45d49a;
+  --bad: #ff8080;
+  --bad-soft: rgba(255, 128, 128, 0.08);
+  --warn: #f5b44a;
+  --code: #0e1520;
+  --code-ink: #d7e2ee;
+  --key: #7ee0c3;
+  --glass: #16202e;
+  --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --raised: #eef2f6;
+    --line: #dce2ea;
+    --ink: #0e1621;
+    --ink2: #45526a;
+    --ink3: #59667e;
+    --accent: #0b7a5e;
+    --accent-ink: #ffffff;
+    --ok: #0c7f55;
+    --bad: #c2302b;
+    --bad-soft: rgba(194, 48, 43, 0.07);
+    --warn: #9a5800;
+    --code: #0f1722;
+    --code-ink: #d7e2ee;
+    --key: #7ee0c3;
+    --glass: #16202e;
+    --shadow: 0 30px 60px -30px rgba(14, 22, 33, 0.25);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme="light"] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --raised: #eef2f6;
+  --line: #dce2ea;
+  --ink: #0e1621;
+  --ink2: #45526a;
+  --ink3: #59667e;
+  --accent: #0b7a5e;
+  --accent-ink: #ffffff;
+  --ok: #0c7f55;
+  --bad: #c2302b;
+  --bad-soft: rgba(194, 48, 43, 0.07);
+  --warn: #9a5800;
+  --code: #0f1722;
+  --code-ink: #d7e2ee;
+  --key: #7ee0c3;
+  --glass: #16202e;
+  --shadow: 0 30px 60px -30px rgba(14, 22, 33, 0.25);
+  color-scheme: light;
+}
+
+/* The iridescent ring is for the Pulse mark only. */
+:root {
+  --iri-1: #19b5c8;
+  --iri-2: #5b7cff;
+  --iri-3: #9b5cff;
+  --iri-4: #e86bb8;
+  --iri-5: #ffb547;
+}

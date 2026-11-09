@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { docs } from "@/docs/nav";
+import { site } from "@/site.config";
+import { DownloadButtons } from "./DownloadButtons";
+import { SectionHead } from "./SectionHead";
+import section from "./Section.module.css";
+import styles from "./Platforms.module.css";
+
+export function Platforms() {
+  const d = site.downloads;
+  return (
+    <section id="platforms" aria-labelledby="platforms-title" className={section.section}>
+      <SectionHead num="04" id="platforms-title">
+        Runs where your supervisord runs.
+      </SectionHead>
+      <div id="download" className={styles.grid}>
+        <div className={`card ${styles.card}`}>
+          <h3 className={styles.title}>macOS</h3>
+          <p className={styles.text}>
+            Apple Silicon and Intel, in one universal app. Works with Homebrew’s supervisor out of
+            the box.
+          </p>
+          <div className={styles.buttons}>
+            <DownloadButtons
+              what="Download .dmg"
+              items={[{ label: "Download .dmg", href: d.macDmg, primary: true }]}
+            />
+          </div>
+          <p className={styles.small}>
+            This beta isn’t signed by Apple yet. The first time, open it from System Settings ›
+            Privacy &amp; Security › Open Anyway.{" "}
+            <Link href={`${docs.installMac}#from-the-disk-image`} className={styles.inline}>
+              How to open it
+            </Link>
+          </p>
+        </div>
+        <div className={`card ${styles.card}`}>
+          <h3 className={styles.title}>Linux</h3>
+          <p className={styles.text}>
+            Ubuntu 24.04+ and Fedora 40+, on GNOME and KDE. x86_64 for now.
+          </p>
+          <div className={styles.buttons}>
+            <DownloadButtons
+              what="AppImage, .deb and .rpm"
+              items={[
+                { label: "AppImage", href: d.linuxAppImage, primary: true },
+                { label: ".deb", href: d.linuxDeb },
+                { label: ".rpm", href: d.linuxRpm },
+              ]}
+            />
+          </div>
+          <p className={styles.small}>Other distributions may work; tell us how it goes.</p>
+        </div>
+      </div>
+    </section>
+  );
+}

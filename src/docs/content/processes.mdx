@@ -1,0 +1,51 @@
+The dashboard shows every process supervisord runs, grouped by the config file it comes from. Each config has its own page with a plain-English overview, live logs, the file itself and a history of state changes.
+
+## The dashboard
+
+At the top: the server’s name and the path of its supervisord.conf, a search box (<kbd>⌘F</kbd>), **Check for changes**, **Add new** and a ⋯ menu for the whole server.
+
+<Shot name="dashboard" alt="The dashboard: a health strip saying 2 processes are failing with counts of running and stopped processes, then each config file with its processes, their state, how long, PID and a Watch bell; the two failing rows are tinted red with the reason under the name" />
+
+Under it, one line sums up health, such as *All 12 processes are running* or *1 process is failing*, with counts of running and stopped processes and a link to open issues. When something fails, **Show it** jumps to it.
+
+**Configs and processes** lists each config file and its processes, with columns for name, state, how long, PID and Watch. **Start all**, **Stop all** and **Restart all** act on every process; Stop all and Restart all ask first.
+
+When a config file changed on disk and supervisord still runs the old version, a banner says so with **Apply changes**. **Recently removed** at the bottom lists configs you removed, with **Restore**.
+
+## The ⋯ menus
+
+Every process, config and the server has a ⋯ menu. Each item shows the matching `supervisorctl` command in grey; copy it with the button beside it, or <kbd>⌘C</kbd>.
+
+<Table caption="Action menus" head={["Menu", "Items"]}>
+  <tr><td>Process</td><td>Start, Stop, Restart, Send signal…, View logs, Clear logs (running processes only), Copy PID</td></tr>
+  <tr><td>Config file</td><td>Start all in file, Stop all in file, Restart all in file, Open / edit config, Describe, Reveal in Finder, Open log in editor, Apply changes, Remove from supervisor</td></tr>
+  <tr><td>Server</td><td>Check for changes, Apply all changes, View supervisord log, Restart supervisord, Shut down supervisord, Server settings</td></tr>
+</Table>
+
+**Remove from supervisor** stops the file’s processes and removes them from supervisord. The file isn’t deleted: it moves to Visor’s backups folder, and **Undo** or **Restore** brings it back. Restarting or shutting down supervisord asks first, because it stops every process.
+
+## A config’s page
+
+Click a config file to open its page. The header shows its name and path, badges such as *2 failing*, *All running* or *Changed on disk*, and buttons for **Watch**, Start all, Stop all, Restart all and **Reveal in Finder**. A row of chips lists its processes; click one to pick which process the Logs and History tabs show.
+
+The page has four tabs: **Overview**, **Logs**, **Config** and **History**. Use the arrow keys to move between them.
+
+**Overview** starts with the **Last error**, when there is one: what failed, with **Restart**, the stderr log and **Open in editor**. When a line of the config caused it, it links to that line. Under it, *What this config does* explains the file program by program. See [Program configs](/docs/configs/). The **Config** tab is the editor.
+
+## The Logs tab
+
+Logs follow live: new lines appear as the process writes them.
+
+- **stdout** and **stderr** switch streams.
+- **Pause** holds the view while new lines wait, as in *Paused · 12 new lines waiting*. **Resume** shows them.
+- **Search log** (<kbd>⌘F</kbd>) highlights matches and counts them.
+- **Save…** saves the log to a file. **Open in editor** opens the log file itself.
+- **Clear** empties both the stdout and stderr logs of a running process, after you confirm. It can’t be undone.
+
+When a log is cleared or rotated, a line in the view says so and Visor carries on from the new file. If a process writes faster than Visor reads, a line marks the gap. A stream with no log file in the config shows why there’s nothing to see.
+
+## The History tab
+
+History lists the selected process’s state changes, newest first: when, the new state, and a note such as *From RUNNING*, *by you* or *Restarted by supervisord*. It shows the 200 most recent.
+
+Visor records history only while it runs. It keeps it for 90 days by default; change that under **Checking and history** in [Settings](/docs/settings/).

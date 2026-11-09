@@ -1,0 +1,46 @@
+When Visor can’t connect, the dashboard and the menu-bar popover say why in one line, and **Open Doctor** walks you through the fix (see [First run and Doctor](/docs/doctor/)). Visor keeps checking in the background, so many problems clear by themselves once fixed. **Show details** has the exact error.
+
+## supervisord isn’t running
+
+Visor says *Nothing answers at* followed by the socket or address. supervisord is stopped, so there’s nothing to connect to.
+
+1. Open [Doctor](/docs/doctor/#supervisord-isnt-running) and click **Start supervisord**. Visor starts it as you, never with sudo.
+2. If your config has `nodaemon=true`, start supervisord the way you set it up, or run the command Doctor shows.
+3. If it doesn’t start, Doctor shows what supervisord printed and the end of its log. Fix what it names, then **Check again**.
+
+If supervisord is running but slow to answer, Visor says *supervisord isn’t answering* instead, and tries again on its next check.
+
+## Permission denied on the socket
+
+Visor says *supervisord won’t let Visor in*: supervisord’s socket isn’t open to your user. Usually supervisord was started with sudo, so root owns the socket.
+
+[Doctor](/docs/doctor/#supervisord-wont-let-visor-in) offers three fixes: run supervisord as yourself (recommended), open the socket to your user under `[unix_http_server]`, or use a local port with a password. It shows the commands and lines to add; it never runs sudo or changes the files. On Linux, the fix is to open the socket to a `supervisor` group; see [Install on Linux](/docs/install-linux/#if-supervisord-runs-as-root).
+
+## supervisord wants a password
+
+supervisord is running, but it turned down the username and password Visor used. Open **Settings › Connection**, enter the ones from your supervisord.conf, and click **Save and reconnect**. Leave the username empty to use the `[supervisorctl]` credentials in the config.
+
+If Visor says *Visor can’t read the saved password*, macOS didn’t let it read your Keychain. Allow Visor to use the saved password, or enter it again in Settings.
+
+## Config not found
+
+[Doctor](/docs/doctor/#where-is-your-config) says *Where is your config?* when supervisord is installed but its config isn’t in any of the usual places:
+
+```text
+/opt/homebrew/etc/supervisord.conf
+/usr/local/etc/supervisord.conf
+/etc/supervisord.conf
+/etc/supervisor/supervisord.conf
+```
+
+Type the path or click **Choose…**, then **Use this config**. You can change it later under **Config file** in Settings. A file without any supervisord sections isn’t accepted.
+
+## Can’t add or edit configs
+
+[Doctor](/docs/doctor/#visor-can-watch-but-not-edit) says *Visor can watch, but not edit* when the folder your program files live in isn’t writable for you. Everything else works. Run the command Doctor shows to make the folder yours, or create it if it doesn’t exist, then check again.
+
+## macOS says Visor can’t be opened
+
+The beta isn’t signed with an Apple Developer ID yet, so macOS stops it the first time. Open System Settings › Privacy & Security, scroll to Security, and click **Open Anyway** next to Visor. You only do this once.
+
+If Doctor says *Move Visor to Applications first*, quit Visor, drag it into Applications and open it from there. Run from the disk image or Downloads, it can’t open when you log in.

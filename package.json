@@ -1,0 +1,43 @@
+{
+  "name": "getvisor.dev",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The getvisor.dev website for Visor, a menu-bar app for supervisord.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "serve out",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check:contrast": "node scripts/check-contrast.mjs",
+    "shots:thumbs": "node scripts/shot-thumbs.mjs",
+    "test": "next build && playwright test",
+    "test:install": "playwright install webkit"
+  },
+  "dependencies": {
+    "@mdx-js/loader": "3.1.1",
+    "@mdx-js/react": "3.1.1",
+    "@next/mdx": "16.4.5",
+    "next": "16.4.5",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@playwright/test": "1.64.1",
+    "@types/mdx": "2.0.14",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.5",
+    "serve": "14.2.6",
+    "typescript": "5.9.3"
+  },
+  "overrides": {
+    "compression": "1.8.2"
+  }
+}

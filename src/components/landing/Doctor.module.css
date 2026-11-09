@@ -1,0 +1,114 @@
+.mock {
+  flex: 1 1 520px;
+  min-width: 0;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.check:nth-last-child(2) {
+  border-bottom: 0;
+}
+
+.label {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.labelWaiting {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink2);
+}
+
+.result {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.done {
+  color: var(--ok);
+}
+
+.attention {
+  color: var(--bad);
+}
+
+.waiting {
+  color: var(--ink3);
+}
+
+.dot_done {
+  background: var(--ok);
+}
+
+.dot_attention {
+  background: var(--bad);
+}
+
+.dot_waiting {
+  background: var(--ink3);
+}
+
+.fix {
+  margin-top: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--raised);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fixTitle {
+  font-weight: 600;
+}
+
+.fixText {
+  color: var(--ink2);
+  font-size: 15px;
+}
+
+.command {
+  display: block;
+  background: var(--code);
+  color: var(--code-ink);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 13px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.fixActions {
+  display: flex;
+  gap: 8px;
+}
+
+.mini {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .mock {
+    padding: 16px 18px;
+  }
+}

@@ -1,0 +1,140 @@
+import type { DocEntry } from "@/docs/nav";
+import { site } from "@/site.config";
+import { lastModified, pageSources } from "./lastmod";
+import { OG_IMAGE, SITE_DESCRIPTION } from "./metadata";
+
+/**
+ * Schema.org structured data (JSON-LD) for search engines and AI answers.
+ * Everything here describes what the visible page already says; the version
+ * and download links come from site.config, so they appear once they're set.
+ */
+
+type Thing = Record<string, unknown>;
+
+const abs = (path: string) => new URL(path, site.url).toString();
+
+const WEBSITE_ID = abs("/#website");
+const APP_ID = abs("/#app");
+const MAKER_ID = abs("/#maker");
+
+/** The person who makes Visor, described once and referred to by id. */
+const maker: Thing = {
+  "@type": "Person",
+  "@id": MAKER_ID,
+  name: site.maker.name,
+  url: site.maker.url,
+  sameAs: [site.maker.url],
+};
+
+/** Writes one JSON-LD block. `<` is escaped so the JSON can't close the script tag. */
+export function JsonLd({ data }: { data: Thing }) {
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({ "@context": "https://schema.org", ...data }).replace(
+          /</g,
+          "\\u003c",
+        ),
+      }}
+    />
+  );
+}
+
+/** The home page: the site itself and the app it is about. */
+export function homeJsonLd(): Thing {
+  const d = site.downloads;
+  const downloads = [d.macDmg, d.linuxAppImage, d.linuxDeb, d.linuxRpm].filter(
+    (u): u is string => u !== null,
+  );
+  return {
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: abs("/"),
+        name: "Visor",
+        alternateName: "getvisor.dev",
+        description: SITE_DESCRIPTION,
+        inLanguage: "en",
+        publisher: { "@id": MAKER_ID },
+      },
+      maker,
+      {
+        "@type": "SoftwareApplication",
+        "@id": APP_ID,
+        name: "Visor",
+        description: SITE_DESCRIPTION,
+        url: abs("/"),
+        image: abs(OG_IMAGE.url),
+        applicationCategory: "DeveloperApplication",
+        applicationSubCategory: "Process manager GUI for supervisord",
+        operatingSystem: "macOS 13 or later, Ubuntu 24.04 or later, Fedora 40 or later",
+        isAccessibleForFree: true,
+        author: { "@id": MAKER_ID },
+        publisher: { "@id": MAKER_ID },
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: [
+          "Start, stop and restart supervisord processes from the menu bar",
+          "Live process logs and state history",
+          "Program configs explained in plain English",
+          "Config checks, a diff and a backup before every save",
+          "Doctor: a first-run checklist for the supervisord connection",
+          "Notifications and issues for crash loops",
+        ],
+        ...(site.version ? { softwareVersion: site.version.replace(/^v/, "") } : {}),
+        ...(downloads.length > 0 ? { downloadUrl: downloads } : {}),
+        ...(site.links.changelog ? { releaseNotes: site.links.changelog } : {}),
+      },
+    ],
+  };
+}
+
+type Crumb = { name: string; path: string };
+
+function breadcrumbs(items: Crumb[]): Thing {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((c, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: c.name,
+      item: abs(c.path),
+    })),
+  };
+}
+
+/** The docs home: its place in the site. */
+export function docsHomeJsonLd(): Thing {
+  return breadcrumbs([
+    { name: "Visor", path: "/" },
+    { name: "Docs", path: "/docs/" },
+  ]);
+}
+
+/** One docs page: a technical article about the app, and its breadcrumb trail. */
+export function docJsonLd(page: DocEntry): Thing {
+  const modified = lastModified(pageSources.doc(page.slug));
+  return {
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: page.title,
+        description: page.description,
+        url: abs(page.href),
+        inLanguage: "en",
+        articleSection: page.group,
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": APP_ID },
+        author: maker,
+        image: abs(OG_IMAGE.url),
+        ...(modified ? { dateModified: modified.toISOString() } : {}),
+      },
+      breadcrumbs([
+        { name: "Visor", path: "/" },
+        { name: "Docs", path: "/docs/" },
+        { name: page.title, path: page.href },
+      ]),
+    ],
+  };
+}

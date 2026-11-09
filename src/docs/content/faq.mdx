@@ -1,0 +1,86 @@
+Short answers to the questions people ask most. Can’t find yours? Start with [Troubleshooting](/docs/troubleshooting/).
+
+## About Visor
+
+<Faq>
+<Q q="Is Visor free?">
+
+Yes, with no account and no paid tier.
+
+</Q>
+<Q q="Is it open source?">
+
+Open source soon. The code goes public under the MIT licence.
+
+</Q>
+<Q q="Does it replace supervisord or supervisorctl?">
+
+It replaces supervisorctl for day-to-day use. supervisord keeps running your processes; Visor talks to it the same way supervisorctl does, over its socket. It never runs supervisorctl.
+
+</Q>
+<Q q="Which systems does it run on?">
+
+macOS 13 and later, on Apple Silicon and Intel. A Linux build for Ubuntu 24.04+ and Fedora 40+ arrives with the beta.
+
+</Q>
+<Q q="Is there a Windows version?">
+
+No. supervisord doesn’t run on Windows, so Visor is for macOS and Linux.
+
+</Q>
+</Faq>
+
+## Your configs and processes
+
+<Faq>
+<Q q="Will it change my supervisord.conf?">
+
+No. Visor edits program configs in your include folder, shows you the diff and keeps a backup. It never edits the `[supervisord]` section.
+
+</Q>
+<Q q="Does quitting Visor stop my processes?">
+
+No. supervisord runs them. Quit Visor and they keep running; open it again and it picks up where they are.
+
+</Q>
+<Q q="Does the config explanation use AI?">
+
+No. Visor reads the settings and words them itself, from the file. Nothing is sent anywhere to explain a config.
+
+</Q>
+<Q q="Can I undo a change?">
+
+Every save keeps a backup of the file as it was. **Restore a backup…** in the editor puts any of them back, and a config you removed from supervisor can be restored from the dashboard.
+
+</Q>
+</Faq>
+
+## Setup and permissions
+
+<Faq>
+<Q q="My supervisord runs as root. Will it work?">
+
+[Doctor](/docs/doctor/) explains your options: running supervisord as your user, opening the socket to your user, or a password-protected local port. It shows the commands and leaves running them to you.
+
+</Q>
+<Q q="Does Visor need admin rights?">
+
+No. It runs as you and never runs sudo. When a fix needs admin rights, Visor shows the command and you decide whether to run it.
+
+</Q>
+<Q q="Why does macOS warn me when I open it?">
+
+The beta isn’t signed with an Apple Developer ID yet. Open it once from System Settings › Privacy & Security, and macOS remembers your choice.
+
+</Q>
+<Q q="Where does Visor keep its data?">
+
+Settings, issues, history and config backups are in `~/Library/Application Support/Visor`. A saved supervisord password is in your login Keychain.
+
+</Q>
+<Q q="How often does Visor check supervisord?">
+
+Every 2 seconds by default. You can set 1 to 10 seconds in [Settings](/docs/settings/).
+
+</Q>
+</Faq>

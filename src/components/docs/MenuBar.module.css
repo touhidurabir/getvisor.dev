@@ -1,0 +1,34 @@
+.tiles {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.tile {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.icon {
+  color: var(--ink);
+}
+
+.tileName {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tileText {
+  font-size: 14px;
+  color: var(--ink2);
+}

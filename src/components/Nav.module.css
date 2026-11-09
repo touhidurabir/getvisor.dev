@@ -1,0 +1,77 @@
+.header {
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
+
+/* Docs pages are wider (sidebar, content, rail); the header lines up with them. */
+.nav:has([data-docs-search]) {
+  max-width: 1360px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.chip {
+  font-size: 12px;
+  color: var(--ink3);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+  font-size: 15px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+@media (max-width: 640px) {
+  /* A tighter gap keeps the logo, theme switch and Download on one row
+     down to 360 px (the empty spacer takes a gap on each side too). */
+  .nav {
+    gap: 4px 8px;
+    padding: 10px 20px 4px;
+  }
+
+  /* Second row on phones: Features, Docs, FAQ under the logo. */
+  .links {
+    order: 10;
+    flex-basis: 100%;
+    gap: 0 24px;
+  }
+}
+
+/* The narrowest phones: drop the version chip so the first row still fits. */
+@media (max-width: 359px) {
+  .chip {
+    display: none;
+  }
+}

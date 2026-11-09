@@ -1,0 +1,42 @@
+Visor runs on macOS 13 and later, on Apple Silicon and Intel. It needs supervisord installed and running; Visor finds it on its own.
+
+## From the disk image
+
+1. Download `Visor-[VERSION]-universal.dmg` from the [download page](/#download). One file works on Apple Silicon and Intel.
+2. Open it and drag Visor into Applications.
+3. Open Visor from Applications. Its icon appears in the menu bar.
+
+<Note title="The first time you open it" kind="warn">
+
+This beta isn’t signed with an Apple Developer ID yet, so macOS stops it the first time. Open System Settings › Privacy & Security, scroll to Security, and click **Open Anyway** next to Visor. You only do this once.
+
+</Note>
+
+Run Visor from Applications, not from the disk image or Downloads. From there it can’t open when you log in, and Doctor asks you to move it first.
+
+## Check the download
+
+Each release lists a SHA-256 checksum next to the disk image. In the folder you downloaded to:
+
+```sh
+shasum -a 256 -c Visor-[VERSION]-universal.dmg.sha256
+```
+
+It prints `OK` when the file is the one that was published.
+
+## If supervisord isn’t installed
+
+Install it with Homebrew and start it as your user, so Visor can reach its socket without admin rights:
+
+```sh
+brew install supervisor
+brew services start supervisor
+```
+
+[Doctor](/docs/doctor/) checks all of this on first run and tells you what’s missing. It shows these commands; it never runs them for you.
+
+## Update or remove Visor
+
+To update, quit Visor and install the new disk image the same way. Your settings stay.
+
+To remove it, quit Visor and drag it from Applications to the Trash. Its settings, issues, history and config backups stay in `~/Library/Application Support/Visor`; delete that folder too if you want them gone. If you saved a supervisord password, remove it in Settings first: it lives in your login Keychain.

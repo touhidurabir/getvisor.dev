@@ -1,0 +1,31 @@
+# dependencies
+/node_modules
+
+# next.js build and static export
+/.next/
+/out/
+/build
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# env files
+.env*
+
+# local test output and screenshots
+/test-results/
+/playwright-report/
+/screenshots/
+*.png
+!/public/**/*.png
+# Route folders that draw the share image and the home-screen icon.
+!/src/app/og.png/
+!/src/app/apple-touch-icon.png/
+
+# debug
+npm-debug.log*
+
+# misc
+.DS_Store
+*.pem

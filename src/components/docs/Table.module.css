@@ -1,0 +1,52 @@
+.wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.table {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table th {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--raised);
+}
+
+.table td {
+  color: var(--ink2);
+}
+
+/* The first column names the thing each row is about. */
+.table td:first-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Long setting names wrap in this narrow column; a tint per line looks broken. */
+.table td:first-child strong {
+  background: none;
+  padding: 0;
+}
+
+.table tbody tr:hover td {
+  background: color-mix(in srgb, var(--raised) 55%, transparent);
+}

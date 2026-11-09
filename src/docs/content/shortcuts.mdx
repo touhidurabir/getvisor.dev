@@ -1,0 +1,36 @@
+These are the shortcuts Visor has today, with the Mac keys. On Linux, use <kbd>Ctrl</kbd> wherever this page shows <kbd>⌘</kbd>.
+
+## Anywhere in the main window
+
+<Table caption="App shortcuts" head={["Keys", "What it does", "Menu"]}>
+  <tr><td><kbd>⌘N</kbd></td><td>Add a new config</td><td>File › New Config…</td></tr>
+  <tr><td><kbd>⌘,</kbd></td><td>Open Settings</td><td>Visor › Preferences…</td></tr>
+  <tr><td><kbd>⌘1</kbd></td><td>Go to the dashboard</td><td>View › Dashboard</td></tr>
+  <tr><td><kbd>⌘2</kbd></td><td>Go to Issues</td><td>View › Issues</td></tr>
+  <tr><td><kbd>⌘F</kbd></td><td>Search processes and config files on the dashboard, or search the log on the Logs tab</td><td>View › Find</td></tr>
+  <tr><td><kbd>⌘R</kbd></td><td>Check for changes: see which configs differ from what supervisord runs</td><td>Supervisor › Reload Config</td></tr>
+  <tr><td><kbd>⌘W</kbd></td><td>Close the window. Visor stays in the menu bar.</td><td>File menu</td></tr>
+  <tr><td><kbd>⌘Q</kbd></td><td>Quit Visor. supervisord keeps running your processes.</td><td>Visor menu</td></tr>
+</Table>
+
+**Restart All…** in the Supervisor menu and **Doctor** in the Visor and Help menus have no shortcut.
+
+## In ⋯ menus and dialogs
+
+<Table caption="Menu and dialog keys" head={["Keys", "What it does"]}>
+  <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Move through a ⋯ menu’s items. On the menu’s button, they open it.</td></tr>
+  <tr><td><kbd>⌘C</kbd></td><td>Copy the `supervisorctl` command of the highlighted ⋯ menu item</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Close a ⋯ menu, a dialog, the notification list or the menu-bar popover</td></tr>
+</Table>
+
+## On a config’s page
+
+<Table caption="Config page keys" head={["Keys", "What it does"]}>
+  <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Move between the Overview, Logs, Config and History tabs</td></tr>
+  <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>Jump to the first or last tab</td></tr>
+  <tr><td><kbd>⌘F</kbd></td><td>On the Logs tab, search the log</td></tr>
+</Table>
+
+## On Linux
+
+Linux has no app menu bar, so Visor handles the same shortcuts itself with <kbd>Ctrl</kbd>: <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>Ctrl</kbd>+<kbd>,</kbd>, <kbd>Ctrl</kbd>+<kbd>1</kbd>, <kbd>Ctrl</kbd>+<kbd>2</kbd>, <kbd>Ctrl</kbd>+<kbd>F</kbd>, <kbd>Ctrl</kbd>+<kbd>R</kbd>, <kbd>Ctrl</kbd>+<kbd>W</kbd> and <kbd>Ctrl</kbd>+<kbd>Q</kbd>. <kbd>Ctrl</kbd>+<kbd>C</kbd> still copies in the log view. The Linux build arrives with the beta.

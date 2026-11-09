@@ -1,0 +1,28 @@
+.toggle {
+  width: 44px;
+  padding: 0;
+}
+
+/* Dark is active: offer the sun (switch to light). */
+.moon {
+  display: none;
+}
+
+/* Light is active, either picked or from the system setting: offer the moon. */
+:global(:root[data-theme="light"]) .sun {
+  display: none;
+}
+
+:global(:root[data-theme="light"]) .moon {
+  display: block;
+}
+
+@media (prefers-color-scheme: light) {
+  :global(:root:not([data-theme="dark"])) .sun {
+    display: none;
+  }
+
+  :global(:root:not([data-theme="dark"])) .moon {
+    display: block;
+  }
+}

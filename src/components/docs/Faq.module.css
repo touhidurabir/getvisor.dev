@@ -1,0 +1,42 @@
+.faq {
+  margin: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.item {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.chev {
+  flex: none;
+  transition: transform 0.15s;
+  color: var(--ink3);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.item[open] .chev {
+  transform: rotate(45deg);
+}
+
+.answer > p {
+  margin: 6px 0 10px;
+}

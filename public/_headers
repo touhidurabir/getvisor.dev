@@ -1,0 +1,24 @@
+# Response headers for Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# Other static hosts ignore this file.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+
+# Next's build output has content hashes in its names, so it never changes.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Screenshots keep their names when they are retaken: cache for a day.
+/docs/shots/*
+  Cache-Control: public, max-age=86400
+
+# Keep preview and *.pages.dev copies out of search results; only
+# getvisor.dev should be indexed.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
