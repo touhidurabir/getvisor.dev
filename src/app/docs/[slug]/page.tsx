@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/docs/DocsShell";
 import { headings } from "@/docs/content";
 import { docPages, findDoc } from "@/docs/nav";
+import { JsonLd, docJsonLd } from "@/lib/jsonld";
 import { shareMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
@@ -16,11 +17,12 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
   const page = findDoc((await params).slug);
   if (!page) return {};
+  const title = page.metaTitle ?? page.title;
   return {
-    title: page.title,
+    title,
     description: page.description,
     ...shareMetadata({
-      title: `${page.title} · Visor docs`,
+      title: `${title} · Visor docs`,
       description: page.description,
       path: page.href,
     }),
@@ -34,6 +36,7 @@ export default async function DocPage({ params }: { params: Promise<Params> }) {
   const { default: Content } = await import(`@/docs/content/${slug}.mdx`);
   return (
     <DocsShell slug={slug} crumb={page.group} title={page.title} toc={headings(slug)}>
+      <JsonLd data={docJsonLd(page)} />
       <Content />
     </DocsShell>
   );

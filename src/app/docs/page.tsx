@@ -4,18 +4,21 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/components/docs/DocsShell";
 import { docGroups, docHref, type DocPage } from "@/docs/nav";
-import { shotSrc, shots, type ShotName } from "@/docs/shots";
+import { shots, thumbSrc, type ShotName } from "@/docs/shots";
 import { slugify } from "@/docs/slug";
+import { JsonLd, docsHomeJsonLd } from "@/lib/jsonld";
 import { shareMetadata } from "@/lib/metadata";
 import styles from "./home.module.css";
 
 const description =
   "How to install Visor on macOS and Linux, get through first run with Doctor, and use the menu bar, processes, configs, issues and settings.";
 
+const title = "Visor docs: supervisord GUI for macOS and Linux";
+
 export const metadata: Metadata = {
-  title: { absolute: "Visor docs" },
+  title: { absolute: title },
   description,
-  ...shareMetadata({ title: "Visor docs", description, path: "/docs/" }),
+  ...shareMetadata({ title, description, path: "/docs/" }),
 };
 
 /* Line icons (24 × 24, stroked), drawn to match the app's. */
@@ -131,7 +134,7 @@ function Thumb({ name }: { name: ShotName }) {
         <Image
           key={theme}
           className={`shot-${theme} ${styles.thumbImg}`}
-          src={shotSrc(name, theme)}
+          src={thumbSrc(name, theme)}
           width={s.width}
           height={s.height}
           alt=""
@@ -185,6 +188,7 @@ const listClass: Record<string, string> = {
 export default function DocsHome() {
   return (
     <DocsShell crumb="Docs" title="Visor docs">
+      <JsonLd data={docsHomeJsonLd()} />
       <p>
         How to install Visor, get it talking to supervisord, and use it day to day. New here? Pick
         the install page for your system, then let Doctor check the rest.

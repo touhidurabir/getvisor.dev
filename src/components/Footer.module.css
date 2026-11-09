@@ -24,6 +24,17 @@
   font-size: 18px;
 }
 
+/* A link inside a line of text: underlined, so it doesn't rely on colour. */
+.maker {
+  color: var(--ink2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.maker:hover {
+  color: var(--ink);
+}
+
 .col {
   display: flex;
   flex-direction: column;

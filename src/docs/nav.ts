@@ -7,8 +7,13 @@
 export type DocPage = {
   /** The URL segment and the name of the .mdx file. */
   slug: string;
-  /** The sidebar label, the h1 and the page title. */
+  /** The sidebar label and the h1. */
   title: string;
+  /**
+   * The <title> and share-card title, when it should say more than the h1:
+   * the words people search for. " · Visor docs" is added after it.
+   */
+  metaTitle?: string;
   /** The meta description. */
   description: string;
   /** One short line for the docs home's cards. */
@@ -27,6 +32,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "install-macos",
         title: "Install on macOS",
+        metaTitle: "Install Visor and supervisord on macOS",
         description:
           "Install Visor on macOS 13 or later, open the unsigned beta the first time, check the download and set up supervisord.",
         summary: "Download Visor, open the unsigned beta the first time and set up supervisord.",
@@ -34,6 +40,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "install-linux",
         title: "Install on Linux",
+        metaTitle: "Install Visor on Linux: AppImage, .deb and .rpm",
         description:
           "Install Visor on Ubuntu 24.04+ or Fedora 40+ from an AppImage, .deb or .rpm, show its tray icon on GNOME, and let it reach a supervisord that runs as root.",
         summary: "AppImage, .deb or .rpm on Ubuntu and Fedora, the GNOME tray icon and a root supervisord.",
@@ -41,6 +48,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "doctor",
         title: "First run and Doctor",
+        metaTitle: "Doctor: check your supervisord setup",
         description:
           "Doctor is the checklist Visor shows on first run and whenever it can’t connect: what each check looks at and how to fix what it finds.",
         summary: "The first-run checklist: what each check looks at and how to fix what it finds.",
@@ -53,29 +61,33 @@ export const docGroups: DocGroup[] = [
       {
         slug: "menu-bar",
         title: "The menu bar",
+        metaTitle: "The menu bar: Visor’s icon, popover and menu",
         description:
-          "What Visor’s menu-bar icon means, what the popover shows, and what’s in the right-click menu.",
+          "What Visor’s menu-bar icon and its badges mean, what the popover shows about your supervisord processes, and what’s in the right-click menu.",
         summary: "What the icon’s badges mean, the popover and the right-click menu.",
       },
       {
         slug: "processes",
         title: "Processes and logs",
+        metaTitle: "supervisord processes and live logs",
         description:
-          "The dashboard, the ⋯ menus, a config’s page, live logs and the history of state changes.",
+          "Start, stop and restart supervisord processes from the dashboard, follow their stdout and stderr live, and see each program’s history of state changes.",
         summary: "The dashboard, the ⋯ menus, a config’s page, live logs and state history.",
       },
       {
         slug: "configs",
         title: "Program configs",
+        metaTitle: "supervisord program configs in plain English",
         description:
-          "Add, edit and remove program configs: the plain-English explanation, the checks before saving, the diff, backups and how applying works.",
+          "Add, edit and remove supervisord program configs. Visor explains each in plain English, checks it, shows the diff, keeps a backup and applies it.",
         summary: "Add and edit configs, read them in plain English, and save with a diff and a backup.",
       },
       {
         slug: "issues",
         title: "Issues and notifications",
+        metaTitle: "supervisord crash loops and notifications",
         description:
-          "When Visor opens an issue, the Issues page, watching a config, notifications and crash loops.",
+          "Visor opens an issue when a supervisord process can’t start (FATAL), exits unexpectedly or keeps restarting, and notifies you about the configs you watch.",
         summary: "When Visor opens an issue, watching a config, notifications and crash loops.",
       },
     ],
@@ -86,6 +98,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "settings",
         title: "Settings",
+        metaTitle: "Visor settings and their defaults",
         description:
           "Every setting in Visor: General, Connection, Notifications, and Checking and history, with the defaults.",
         summary: "Every setting and its default.",
@@ -93,12 +106,15 @@ export const docGroups: DocGroup[] = [
       {
         slug: "shortcuts",
         title: "Keyboard shortcuts",
-        description: "Visor’s keyboard shortcuts on the Mac, and the Ctrl versions on Linux.",
+        metaTitle: "Visor keyboard shortcuts",
+        description:
+          "Visor’s keyboard shortcuts on the Mac for the dashboard, the ⋯ menus, the tabs and log search, and the Ctrl versions on Linux.",
         summary: "The keys on the Mac, and the Ctrl versions on Linux.",
       },
       {
         slug: "troubleshooting",
         title: "Troubleshooting",
+        metaTitle: "Fix supervisord not running or permission denied",
         description:
           "What to do when supervisord isn’t running, the socket says permission denied, it wants a password, the config isn’t found or macOS won’t open Visor.",
         summary: "supervisord not running, permission denied, passwords, a missing config.",
@@ -106,6 +122,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "faq",
         title: "FAQ",
+        metaTitle: "Visor FAQ",
         description:
           "Short answers about Visor: price, open source, platforms, your configs and processes, setup and permissions.",
         summary: "Price, open source, platforms and what Visor touches.",

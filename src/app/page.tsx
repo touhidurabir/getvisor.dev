@@ -8,10 +8,11 @@ import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { Platforms } from "@/components/landing/Platforms";
 import { TrustStrip } from "@/components/landing/TrustStrip";
-import { SITE_DESCRIPTION, shareMetadata } from "@/lib/metadata";
+import { JsonLd, homeJsonLd } from "@/lib/jsonld";
+import { SITE_DESCRIPTION, SITE_TITLE, shareMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = shareMetadata({
-  title: "Visor: supervisord in your menu bar",
+  title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
 });
@@ -19,6 +20,7 @@ export const metadata: Metadata = shareMetadata({
 export default function Home() {
   return (
     <main id="main">
+      <JsonLd data={homeJsonLd()} />
       <Hero />
       <TrustStrip />
       <Features />

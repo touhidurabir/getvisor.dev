@@ -1,0 +1,62 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { expect, test } from "@playwright/test";
+import { OUT, routes } from "./site";
+
+/** The built page for a route, read straight from out/. */
+function html(route: string): string {
+  return readFileSync(path.join(OUT, route, "index.html"), "utf8");
+}
+
+function jsonLd(page: string): Record<string, unknown>[] {
+  return [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
+    (m) => JSON.parse(m[1]),
+  );
+}
+
+function types(data: Record<string, unknown>[]): string[] {
+  return data.flatMap((d) =>
+    ((d["@graph"] as Record<string, unknown>[] | undefined) ?? [d]).map((t) => String(t["@type"])),
+  );
+}
+
+test("titles and descriptions are unique and fit in a search result", () => {
+  const seen = { titles: new Set<string>(), descriptions: new Set<string>() };
+  for (const route of routes()) {
+    const page = html(route);
+    const title = page.match(/<title>([^<]*)<\/title>/)?.[1] ?? "";
+    const description = page.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    expect(title.length, `${route} title "${title}"`).toBeGreaterThan(0);
+    expect(title.length, `${route} title "${title}"`).toBeLessThanOrEqual(65);
+    expect(description.length, `${route} description`).toBeGreaterThanOrEqual(70);
+    expect(description.length, `${route} description`).toBeLessThanOrEqual(160);
+    expect(seen.titles.has(title), `${route} repeats the title "${title}"`).toBe(false);
+    expect(seen.descriptions.has(description), `${route} repeats a description`).toBe(false);
+    seen.titles.add(title);
+    seen.descriptions.add(description);
+  }
+});
+
+test("every route has valid structured data", () => {
+  for (const route of routes()) {
+    const data = jsonLd(html(route));
+    expect(data.length, `${route} has no JSON-LD`).toBeGreaterThan(0);
+    for (const d of data) expect(d["@context"]).toBe("https://schema.org");
+    const t = types(data);
+    if (route === "/") expect(t).toEqual(expect.arrayContaining(["WebSite", "SoftwareApplication"]));
+    else if (route === "/docs/") expect(t).toContain("BreadcrumbList");
+    else expect(t).toEqual(expect.arrayContaining(["TechArticle", "BreadcrumbList"]));
+  }
+});
+
+test("llms.txt links every docs page and llms-full.txt holds them", () => {
+  const index = readFileSync(path.join(OUT, "llms.txt"), "utf8");
+  const full = readFileSync(path.join(OUT, "llms-full.txt"), "utf8");
+  expect(index.startsWith("# Visor\n")).toBe(true);
+  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+    expect(index, `llms.txt is missing ${route}`).toContain(`https://getvisor.dev${route})`);
+    expect(full, `llms-full.txt is missing ${route}`).toContain(`Source: https://getvisor.dev${route}`);
+  }
+  // Components are turned into Markdown, not left as JSX.
+  expect(full).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
+});

@@ -1,3 +1,4 @@
+import { menuBarStates } from "@/docs/menu-bar-states";
 import styles from "./MenuBar.module.css";
 
 /*
@@ -55,8 +56,7 @@ export function MenuBarIcons() {
             <Pulse />
           </Icon>
         }
-        name="Normal"
-        text="Every process is running or stopped on purpose."
+        {...menuBarStates[0]}
       />
       <Tile
         icon={
@@ -67,8 +67,7 @@ export function MenuBarIcons() {
             <circle cx="14.73" cy="3.27" r="2.05" fill="none" stroke="currentColor" strokeWidth="0.82" />
           </Icon>
         }
-        name="Hollow badge"
-        text="Something is starting, stopping or retrying (STARTING, STOPPING or BACKOFF)."
+        {...menuBarStates[1]}
       />
       <Tile
         icon={
@@ -79,8 +78,7 @@ export function MenuBarIcons() {
             <circle cx="14.73" cy="3.27" r="2.45" fill="currentColor" />
           </Icon>
         }
-        name="Filled badge"
-        text="A process can’t start (FATAL), one exited with a code its config doesn’t expect, or supervisord isn’t answering."
+        {...menuBarStates[2]}
       />
       <Tile
         icon={
@@ -88,8 +86,7 @@ export function MenuBarIcons() {
             <Ring />
           </Icon>
         }
-        name="Ring alone"
-        text="Visor hasn’t heard from supervisord yet."
+        {...menuBarStates[3]}
       />
     </ul>
   );

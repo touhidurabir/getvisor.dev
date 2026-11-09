@@ -1,0 +1,109 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { site } from "@/site.config";
+import { menuBarStates } from "./menu-bar-states";
+import { docGroups, docPages } from "./nav";
+import { shotSrc, type ShotName } from "./shots";
+import { withVersion } from "./version";
+
+/**
+ * The docs as plain Markdown, for /llms.txt and /llms-full.txt (llmstxt.org).
+ * Runs only while the site is built. The .mdx files keep to plain Markdown
+ * plus a few components, so each component becomes the Markdown it stands for.
+ */
+
+const CONTENT_DIR = path.join(process.cwd(), "src", "docs", "content");
+
+const abs = (p: string) => new URL(p, site.url).toString();
+
+function attr(tag: string, name: string): string | undefined {
+  return tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
+}
+
+/** `<Table caption="…" head={["A", "B"]}> <tr><td>…</td></tr> </Table>` to a Markdown table. */
+function table(open: string, body: string): string {
+  const head = [...(open.match(/\bhead=\{\[([^\]]*)\]\}/)?.[1] ?? "").matchAll(/"([^"]*)"/g)].map(
+    (m) => m[1],
+  );
+  const rows = [...body.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((r) =>
+    [...r[1].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((c) => c[1].replace(/\|/g, "\\|").trim()),
+  );
+  const caption = attr(open, "caption");
+  const line = (cells: string[]) => `| ${cells.join(" | ")} |`;
+  return [
+    caption ? `${caption}:\n` : "",
+    line(head),
+    line(head.map(() => "---")),
+    ...rows.map(line),
+  ].join("\n");
+}
+
+/** One docs page's body (without its title) as Markdown. */
+export function pageMarkdown(slug: string): string {
+  let md = readFileSync(path.join(CONTENT_DIR, `${slug}.mdx`), "utf8");
+
+  // Code is filled in with the version, like the rendered page does.
+  md = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (code) => withVersion(code));
+
+  md = md
+    .replace(/^(import|export)\s.*$/gm, "")
+    .replace(/<Table\b([^>]*)>([\s\S]*?)<\/Table>/g, (_, open: string, body: string) =>
+      table(open, body),
+    )
+    .replace(/<Shot\b[^>]*\/>/g, (tag) => {
+      const name = attr(tag, "name") as ShotName;
+      return `![${attr(tag, "alt") ?? ""}](${abs(shotSrc(name, "light"))})`;
+    })
+    .replace(/<MenuBarIcons\s*\/>/g, () =>
+      menuBarStates.map((s) => `- **${s.name}**: ${s.text}`).join("\n"),
+    )
+    .replace(/<Note\b([^>]*)>/g, (_, open: string) => `> **${attr(open, "title") ?? "Note"}**\n>`)
+    .replace(/<\/Note>/g, "")
+    .replace(/<Q\b([^>]*)>/g, (_, open: string) => `### ${attr(open, "q") ?? ""}`)
+    .replace(/<\/?(Q|Faq)\b[^>]*>/g, "")
+    .replace(/<kbd>([^<]*)<\/kbd>/g, "$1")
+    // Site links become absolute, so they work outside the site.
+    .replace(/\]\((\/[^)]*)\)/g, (_, p: string) => `](${abs(p)})`);
+
+  return md.replace(/\n{3,}/g, "\n\n").trim();
+}
+
+const INTRO = `> Visor is a free menu-bar app for macOS and Linux that manages supervisord, the process control system. It watches every process, follows its logs, explains each program config in plain English, checks configs before saving and keeps a backup of every change. Doctor, its first-run checklist, finds problems with the connection to supervisord and shows how to fix them.
+
+Visor talks to supervisord the same way supervisorctl does, over its socket or a local port. It runs on macOS 13 or later (Apple Silicon and Intel); a Linux build for Ubuntu 24.04+ and Fedora 40+ arrives with the beta. It needs no account. Downloads open with the first beta, and the source code goes public under the MIT licence soon.`;
+
+/** /llms.txt: what Visor is and an index of the docs. */
+export function llmsIndex(): string {
+  const groups = docGroups.map((g) =>
+    [
+      `## ${g.title}`,
+      "",
+      ...g.pages.map((p) => `- [${p.title}](${abs(`/docs/${p.slug}/`)}): ${p.description}`),
+    ].join("\n"),
+  );
+  return [
+    "# Visor",
+    "",
+    INTRO,
+    "",
+    `- [Home page](${abs("/")}): what Visor does, the platforms and the downloads`,
+    `- [Docs home](${abs("/docs/")}): every docs page by topic`,
+    `- [Full docs as one file](${abs("/llms-full.txt")}): every page below, in Markdown`,
+    "",
+    ...groups.flatMap((g) => [g, ""]),
+  ]
+    .join("\n")
+    .trimEnd()
+    .concat("\n");
+}
+
+/** /llms-full.txt: every docs page in reading order, in Markdown. */
+export function llmsFull(): string {
+  const pages = docPages.map((p) =>
+    [`# ${p.title}`, "", `Source: ${abs(p.href)}`, "", pageMarkdown(p.slug)].join("\n"),
+  );
+  return ["# Visor docs", "", INTRO, "", ...pages.flatMap((p) => ["---", "", p, ""])]
+    .join("\n")
+    .trimEnd()
+    .concat("\n");
+}

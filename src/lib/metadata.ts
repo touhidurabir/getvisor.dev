@@ -3,8 +3,11 @@ import type { Metadata } from "next";
 /** The hero line, shared by the home page title and the Open Graph image. */
 export const HERO_LINE = "supervisord, right in your menu bar.";
 
+/** The home page's title, also the default for any page without its own. */
+export const SITE_TITLE = "Visor: a free supervisord GUI for macOS and Linux";
+
 export const SITE_DESCRIPTION =
-  "Visor is a free menu-bar app for macOS and Linux that watches your supervisord processes, follows their logs and explains their configs in plain English.";
+  "Visor is a free supervisord GUI for the macOS and Linux menu bar. It watches your processes, follows their logs and explains their configs in plain English.";
 
 /** The share card, drawn at build time by src/app/og.png/route.tsx. */
 export const OG_IMAGE = {

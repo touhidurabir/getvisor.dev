@@ -18,6 +18,12 @@ export function Footer() {
           <span className={styles.muted}>
             A menu-bar app for supervisord. Free, and open source soon.
           </span>
+          <span className={styles.muted}>
+            Made by{" "}
+            <a href={site.maker.url} className={styles.maker} rel="author">
+              {site.maker.name}
+            </a>
+          </span>
         </div>
         <nav aria-label="Product" className={styles.col}>
           <span className={styles.eyebrow}>Product</span>

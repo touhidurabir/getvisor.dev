@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
-import { OG_IMAGE, SITE_DESCRIPTION } from "@/lib/metadata";
+import { OG_IMAGE, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/metadata";
 import { site } from "@/site.config";
 import { body, display, mono } from "./fonts";
 import { themeScript } from "./theme-script";
@@ -10,24 +10,26 @@ import { themeScript } from "./theme-script";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Visor: supervisord in your menu bar",
+    default: SITE_TITLE,
     template: "%s · Visor",
   },
   description: SITE_DESCRIPTION,
   applicationName: "Visor",
+  authors: [{ name: site.maker.name, url: site.maker.url }],
+  creator: site.maker.name,
   // Pages add their own canonical link and share cards (src/lib/metadata.ts);
   // these are the defaults for anything that doesn't.
   openGraph: {
     type: "website",
     siteName: "Visor",
     locale: "en_US",
-    title: "Visor: supervisord in your menu bar",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Visor: supervisord in your menu bar",
+    title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     images: [OG_IMAGE],
   },
