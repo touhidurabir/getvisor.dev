@@ -21,3 +21,8 @@ export const shots: Record<ShotName, ShotInfo> = {
 export function shotSrc(name: ShotName, theme: "light" | "dark"): string {
   return `/docs/shots/${name}-${theme}.${shots[name].ext}`;
 }
+
+/** The small copy the docs home's cards show; `npm run shots:thumbs` makes them. */
+export function thumbSrc(name: ShotName, theme: "light" | "dark"): string {
+  return `/docs/shots/thumbs/${name}-${theme}.webp`;
+}

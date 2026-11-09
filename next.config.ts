@@ -7,6 +7,11 @@ const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
+  experimental: {
+    // Put the CSS (about 6 kB gzipped per page) in each page's <head> instead
+    // of separate files, so the first paint doesn't wait on a CSS request.
+    inlineCss: true,
+  },
 };
 
 // The docs pages are .mdx files in src/docs/content, imported by

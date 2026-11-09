@@ -91,7 +91,9 @@ screenshot only where seeing the screen explains more than the words do.
 
 Screenshots are real Visor windows, taken from the Visor repo's Playwright
 server-mode build against its sample sandbox, at 2× and in both themes. Retake
-them when the screen they show changes.
+them when the screen they show changes, then run `npm run shots:thumbs` (it
+needs `cwebp`, from `brew install webp`) to remake the small copies in
+`public/docs/shots/thumbs/` that the docs home's cards show.
 
 The search index is built with the site at `/docs/search-index.json`; the
 dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.

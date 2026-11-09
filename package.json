@@ -13,6 +13,7 @@
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
     "check:contrast": "node scripts/check-contrast.mjs",
+    "shots:thumbs": "node scripts/shot-thumbs.mjs",
     "test": "next build && playwright test",
     "test:install": "playwright install webkit"
   },
