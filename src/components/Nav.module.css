@@ -54,8 +54,10 @@
 }
 
 @media (max-width: 640px) {
+  /* A tighter gap keeps the logo, theme switch and Download on one row
+     down to 360 px (the empty spacer takes a gap on each side too). */
   .nav {
-    gap: 4px 12px;
+    gap: 4px 8px;
     padding: 10px 20px 4px;
   }
 
@@ -64,5 +66,12 @@
     order: 10;
     flex-basis: 100%;
     gap: 0 24px;
+  }
+}
+
+/* The narrowest phones: drop the version chip so the first row still fits. */
+@media (max-width: 359px) {
+  .chip {
+    display: none;
   }
 }

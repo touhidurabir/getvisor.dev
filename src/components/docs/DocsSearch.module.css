@@ -5,8 +5,9 @@
   display: flex;
 }
 
-@media (max-width: 640px) {
-  /* Phones: its own row under the section links. */
+@media (max-width: 960px) {
+  /* Phones and tablets: its own row under the rest of the header, so the
+     theme switch and Download never wrap onto a row by themselves. */
   .search {
     order: 11;
     flex-basis: 100%;
