@@ -6,7 +6,18 @@
  * files are twice that, for sharp text on high-density screens.
  */
 
-export type ShotName = "popover" | "dashboard" | "config-explain" | "doctor" | "issues";
+export type ShotName =
+  | "popover"
+  | "dashboard"
+  | "config-explain"
+  | "config-editor"
+  | "resources"
+  | "doctor"
+  | "issues"
+  | "activity"
+  | "remote-servers"
+  | "mcp"
+  | "mcp-ask";
 
 type ShotInfo = { width: number; height: number; ext: "png" | "webp" };
 
@@ -16,6 +27,12 @@ export const shots: Record<ShotName, ShotInfo> = {
   "config-explain": { width: 1280, height: 800, ext: "webp" },
   doctor: { width: 1280, height: 800, ext: "webp" },
   issues: { width: 1280, height: 800, ext: "webp" },
+  "config-editor": { width: 1280, height: 800, ext: "webp" },
+  resources: { width: 1280, height: 800, ext: "webp" },
+  activity: { width: 1280, height: 800, ext: "webp" },
+  "remote-servers": { width: 1280, height: 800, ext: "webp" },
+  mcp: { width: 1280, height: 800, ext: "webp" },
+  "mcp-ask": { width: 1280, height: 800, ext: "webp" },
 };
 
 export function shotSrc(name: ShotName, theme: "light" | "dark"): string {
