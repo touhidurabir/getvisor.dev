@@ -1,4 +1,4 @@
-Settings has four cards: General, Connection, Notifications, and Checking and history. Most changes save as you make them. Open it from the sidebar, with <kbd>⌘,</kbd>, or from **Preferences…** in the menu-bar icon’s menu.
+Settings has five cards: General, Connection (This Mac), Notifications, Checking and history, and Changes made outside Visor (This Mac). Most changes save as you make them. Open it from the sidebar, with <kbd>⌘,</kbd>, or from **Preferences…** in the menu-bar icon’s menu.
 
 ## General
 
@@ -6,11 +6,12 @@ Settings has four cards: General, Connection, Notifications, and Checking and hi
   <tr><td>**Launch at login**</td><td>Opens Visor in the menu bar when you log in. Off until Visor runs from Applications. If macOS wants your OK, **Open Login Items** takes you there.</td><td>Off, or what you chose on first run</td></tr>
   <tr><td>**Appearance**</td><td>System, Light or Dark. System follows your Mac’s light or dark setting.</td><td>System</td></tr>
   <tr><td>**Show the unread count in the menu bar**</td><td>The number beside Visor’s menu-bar icon. The bell and the icon’s menu show it either way.</td><td>On</td></tr>
+  <tr><td>**Search the whole log file**</td><td>Off: a log search covers the lines the Logs tab has loaded (up to 5,000). On: Logs also offers *Search the whole file*, which reads the whole file every time. That is slower, and on a server it downloads the log over SSH.</td><td>Off</td></tr>
 </Table>
 
-## Connection
+## Connection (This Mac)
 
-A badge shows *Connected to supervisord [VERSION]*, *Connecting…* or *Not connected*.
+The supervisord on this computer. Each server has its own connection, in [Remote servers](/docs/remote-servers/). A badge shows *Connected to supervisord [VERSION]*, *Connecting…* or *Not connected*.
 
 <Table caption="Connection settings" head={["Setting", "What it does"]}>
   <tr><td>**Config file**</td><td>The supervisord.conf Visor reads. **Choose…** picks one; **Use auto-detect** goes back to looking in the usual Homebrew and system places.</td></tr>
@@ -40,3 +41,7 @@ Changes here wait for **Save and reconnect**, or **Cancel**. **Reconnect** conne
   <tr><td>**Open a crash-loop issue after**</td><td>This many restarts (2 to 100) within this many minutes (1 to 1,440). Restarts you ask for don’t count.</td><td>5 restarts within 10 minutes</td></tr>
   <tr><td>**Keep resolved issues and process history for**</td><td>At least 7 days. Open issues are always kept. A shorter time deletes older entries once you confirm.</td><td>90 days</td></tr>
 </Table>
+
+## Changes made outside Visor (This Mac)
+
+Under **Notify me when, outside Visor**, four switches pick which changes made outside Visor notify you: *A process is started, stopped or restarted*, *Programs are added or removed (update)*, *A config file is added, changed or removed on disk* and *supervisord restarts or shuts down*. All are on by default. Each server has its own, in **Remote servers** → **Edit** → **Notifications**. See [Activity](/docs/activity/).

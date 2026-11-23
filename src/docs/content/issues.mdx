@@ -6,10 +6,12 @@ An issue opens when a process can’t start, exits when it shouldn’t, or keeps
   <tr><td>**Can’t start**</td><td>A process reaches FATAL: supervisord gave up starting it.</td><td>By itself, once the process has stayed running for a minute.</td></tr>
   <tr><td>**Exited unexpectedly**</td><td>A process exits with a code its config doesn’t expect. A planned exit, such as a queue worker reaching its `--max-time`, opens nothing.</td><td>When you resolve it, or when its program is removed.</td></tr>
   <tr><td>**Crash loop**</td><td>supervisord restarts a process again and again: 5 times within 10 minutes by default.</td><td>When you resolve it, or when its program is removed.</td></tr>
-  <tr><td>**supervisord unreachable**</td><td>Two checks in a row get no answer, or supervisord turns down the password.</td><td>When supervisord answers again.</td></tr>
+  <tr><td>**supervisord unreachable**</td><td>Two checks in a row get no answer, or supervisord turns down the password. On a server whose SSH connection dropped, it says *Can’t reach the server over SSH* instead.</td><td>When supervisord answers again.</td></tr>
 </Table>
 
 Changes you make through Visor don’t open issues: a stop you asked for isn’t a crash. Starting a broken program still opens one.
+
+Each [server](/docs/remote-servers/) tab has its own Issues page. When its connection comes back, the notification list says *Reconnected to the server*, with how long it was down.
 
 ## The Issues page
 
@@ -40,6 +42,10 @@ supervisord not answering is about every config, so it notifies you whatever you
 A notification names the process and what happened: *mailer can’t start*, *mailer exited unexpectedly*, *mailer keeps restarting* or *supervisord isn’t responding*. A severity mark comes first. The line under it gives the config file and the reason, for a repeat with a count such as *the 3rd time in 10 minutes*.
 
 Visor shows at most one banner a minute for the same process and kind, so a flapping process doesn’t flood you. Every notification also goes into Visor’s own list: the bell in the sidebar and the popover, with **Unread**, **All** and **Mark all as read**.
+
+Notifications from a server name it, and clicking one opens its tab.
+
+Changes made outside Visor, such as a restart from `supervisorctl` or a deploy script, notify you too, grouped, and each kind can be muted. See [Activity](/docs/activity/#notifications-for-outside-changes).
 
 In [Settings](/docs/settings/), **Send notifications** turns them all off, and four boxes pick the kinds: a process can’t start, exits unexpectedly, keeps restarting, or supervisord stops responding. macOS asks for permission the first time Visor runs.
 

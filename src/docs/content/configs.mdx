@@ -34,6 +34,12 @@ Visor checks a file before it saves it. Errors block saving; warnings don’t. *
 - the `directory` and the `user` exist, and log folders exist and are writable;
 - the file name matches the include pattern, so supervisord will load it.
 
+## The editor
+
+A config’s **Config** tab is the editor, with the explanation beside it. The checks follow as you type, and a line number jumps to its line. A save bar stays at the bottom of the window with the file’s status, and its Save button says what it waits for, such as *Fix line 4 to save*. **Copy** puts the config’s text on the clipboard, with your edits.
+
+<Shot name="config-editor" alt="The Config tab for notes.ini: the editor on the left, the explanation of each line on the right, and the save bar at the bottom of the window" />
+
 ## Saving, the diff and backups
 
 Saving an edit shows **Review the change** first: a diff with removed lines marked **−** and added lines marked **+**. Confirm with **Save & apply**.
@@ -56,7 +62,11 @@ Applying is the same as `supervisorctl update`. Visor asks supervisord to re-rea
 - **Changed**: stops it, removes it and adds it again, so it restarts with the new settings.
 - **Removed**: stops it and removes it.
 
-Before it applies, Visor shows what will happen, for example *Changed: acme-queue. They restart with the new settings.* Afterwards it reports what it did, such as *Applied: 1 added, 2 restarted.* **Check for changes** (<kbd>⌘R</kbd>) only looks, like `supervisorctl reread`. **Apply changes** on one config touches only that file’s programs; everything else keeps running.
+Before it applies, Visor shows what will happen, for example *Changed: acme-queue. They restart with the new settings.* Afterwards it reports what it did, such as *Applied: 1 added, 2 restarted.* When the file has a `[group:]` section, the save preview says so: supervisord restarts a changed group as a whole, so every process in it restarts. **Check for changes** (<kbd>⌘R</kbd>) only looks, like `supervisorctl reread`. **Apply changes** on one config touches only that file’s programs; everything else keeps running.
+
+## Configs on a server
+
+On a [server’s tab](/docs/remote-servers/#configs-on-a-server), configs work the same way: the checks look on the server, and the backups stay on your computer. A **Production** server asks before a change applies, and a **Read only** server changes nothing.
 
 ## What Visor never edits
 

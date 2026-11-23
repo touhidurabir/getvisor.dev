@@ -20,12 +20,22 @@ It replaces supervisorctl for day-to-day use. supervisord keeps running your pro
 </Q>
 <Q q="Which systems does it run on?">
 
-macOS 13 and later, on Apple Silicon and Intel. A Linux build for Ubuntu 24.04+ and Fedora 40+ arrives with the beta.
+macOS 13 and later, on Apple Silicon and Intel, and Linux: Ubuntu 24.04+ and Fedora 40+, on GNOME and KDE Plasma, on x86_64.
 
 </Q>
 <Q q="Is there a Windows version?">
 
 No. supervisord doesn’t run on Windows, so Visor is for macOS and Linux.
+
+</Q>
+<Q q="Can Visor manage supervisord on my servers?">
+
+Yes, on Linux servers over SSH, with your own keys and `~/.ssh/config`. Nothing is installed on the server, and each server opens in its own tab. See [Remote servers](/docs/remote-servers/).
+
+</Q>
+<Q q="Does it work with Claude Code or Codex?">
+
+Yes, through its MCP server, which is off by default. Claude Code, Codex, Cursor and other AI tools can then read and manage supervisord, and you choose what they may do on each machine. See [AI tools (MCP)](/docs/mcp/).
 
 </Q>
 </Faq>
@@ -48,6 +58,11 @@ No. supervisord runs them. Quit Visor and they keep running; open it again and i
 No. Visor reads the settings and words them itself, from the file. Nothing is sent anywhere to explain a config.
 
 </Q>
+<Q q="Do my logs go to an AI?">
+
+Only to the AI tool you connect, and only from machines you allow. Logs and configs it reads go to that tool’s AI provider. Environment values in configs stay hidden unless you allow them.
+
+</Q>
 <Q q="Can I undo a change?">
 
 Every save keeps a backup of the file as it was. **Restore a backup…** in the editor puts any of them back, and a config you removed from supervisor can be restored from the dashboard.
@@ -65,7 +80,7 @@ Every save keeps a backup of the file as it was. **Restore a backup…** in the 
 </Q>
 <Q q="Does Visor need admin rights?">
 
-No. It runs as you and never runs sudo. When a fix needs admin rights, Visor shows the command and you decide whether to run it.
+No. It runs as you and never runs sudo on your computer. When a fix needs admin rights, Visor shows the command and you decide whether to run it. On a server, sudo runs only when you turn on **Use sudo** for it.
 
 </Q>
 <Q q="Why does macOS warn me when I open it?">
@@ -75,7 +90,7 @@ The beta isn’t signed with an Apple Developer ID yet. Open it once from System
 </Q>
 <Q q="Where does Visor keep its data?">
 
-Settings, issues, history and config backups are in `~/Library/Application Support/Visor`. A saved supervisord password is in your login Keychain.
+Settings, issues, history, activity, saved servers and config backups are in `~/Library/Application Support/Visor` on macOS, or `~/.config/Visor` on Linux. Backups of configs on a server stay there too. Passwords and the MCP token are in your Keychain or keyring.
 
 </Q>
 <Q q="How often does Visor check supervisord?">
