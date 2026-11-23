@@ -3,15 +3,15 @@ import styles from "./TrustStrip.module.css";
 const facts = [
   {
     title: "Talks to supervisord directly",
-    text: "Over the same XML-RPC socket supervisorctl uses. Nothing to install next to supervisord.",
+    text: "Over the same XML-RPC socket supervisorctl uses, and on servers over SSH. Nothing to install next to supervisord.",
   },
   {
     title: "Never runs sudo for you",
-    text: "When something needs admin rights, Doctor shows the command and why. You run it.",
+    text: "When something needs admin rights, Doctor shows the command and why. You run it. On a server, sudo runs only if you turn on Use sudo.",
   },
   {
     title: "Your data stays on your machine",
-    text: "No account, no telemetry. Passwords live in the Keychain or your keyring.",
+    text: "No account, no telemetry. Passwords live in the Keychain or your keyring. AI tools see only the machines you allow, and what they read goes to your AI provider.",
   },
 ];
 

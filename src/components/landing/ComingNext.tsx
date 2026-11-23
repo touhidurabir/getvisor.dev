@@ -5,18 +5,18 @@ import styles from "./ComingNext.module.css";
 const items = [
   {
     when: "Planned",
-    title: "Remote servers",
-    text: "Connect to supervisord on your servers over SSH, with your own keys. See what that user can and can’t do.",
-  },
-  {
-    when: "Planned",
-    title: "For coding agents",
-    text: "An MCP server so Claude Code and Codex can check and restart your processes, with your say-so.",
+    title: "Automatic updates",
+    text: "Visor keeps itself up to date, with no trip back to the download page.",
   },
   {
     when: "Later",
-    title: "CPU and memory",
-    text: "Small graphs of what each process uses, and automatic updates.",
+    title: "Memory and CPU warnings",
+    text: "A heads-up when workers use too much, such as “Workers use 3.4 GB of 3.8 GB”.",
+  },
+  {
+    when: "Planned",
+    title: "A signed Mac build",
+    text: "Signed and notarized by Apple, so macOS opens Visor without the first-run warning.",
   },
 ];
 
