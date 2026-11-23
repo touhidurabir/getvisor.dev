@@ -1,3 +1,6 @@
+/* Hallmark · checked · redesign: polish · the system and stamp are in src/app/globals.css */
+/* Hallmark · dismissed 56 · .side and .rail are sticky in two different grid columns, side by side, so neither slides under the other */
+/* Hallmark · dismissed 44b · a docs page is a reading page with no hero action; the download lives on the home page */
 /*
  * The docs frame, from the Docs board: sidebar, content column and the
  * "On this page" rail. Wide screens get three columns; tablets drop the
@@ -63,10 +66,8 @@
 
 .groupTitle {
   margin: 0;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink3);
   padding: 16px 12px 6px;
 }
@@ -141,6 +142,7 @@
   line-height: 1.25;
   margin: 40px 0 12px;
   letter-spacing: -0.01em;
+  text-wrap: balance;
   scroll-margin-top: 16px;
   display: flex;
   align-items: baseline;
@@ -304,10 +306,8 @@
 
 .railTitle {
   margin: 0 0 10px;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink3);
 }
 

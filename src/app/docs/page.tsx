@@ -120,7 +120,6 @@ function StepCard({ page }: { page: DocPage }) {
         <span className={styles.eyebrow}>{steps[page.slug]}</span>
         <span className={styles.cardTitle}>
           {page.title}
-          <Arrow />
         </span>
         <span className={styles.summary}>{page.summary}</span>
       </Link>
@@ -156,8 +155,7 @@ function ShotCard({ page }: { page: DocPage }) {
         <span className={styles.shotBody}>
           <span className={styles.cardTitle}>
             {page.title}
-            <Arrow />
-          </span>
+            </span>
           <span className={styles.summary}>{page.summary}</span>
         </span>
       </Link>
