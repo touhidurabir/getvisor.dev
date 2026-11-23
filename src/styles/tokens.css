@@ -87,3 +87,61 @@
   --iri-4: #e86bb8;
   --iri-5: #ffb547;
 }
+
+/* Fixed-dark surfaces: code blocks stay dark in both themes. */
+:root {
+  --code-muted: #8d9bae;
+  --code-line: #2c3b52;
+  --code-raised: #172232;
+  --code-focus: #7ee0c3;
+  --backdrop: rgba(6, 10, 16, 0.6);
+  --thumb-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+}
+
+/* The scale: spacing, type sizes, the page canvas and motion. */
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.5625rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.25rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 24px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 20px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}

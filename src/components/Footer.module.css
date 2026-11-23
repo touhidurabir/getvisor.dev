@@ -1,27 +1,119 @@
+/* Hallmark · checked · redesign: full · the system and stamp are in src/app/globals.css */
+/* A statement footer: one closing sentence large, the links beneath, a colophon line. */
+
 .footer {
   border-top: 1px solid var(--line);
 }
 
+/* Two columns: the brand on the left 30%, centred; the statement and links on the right 70%. */
 .inner {
-  max-width: 1200px;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 40px 24px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 32px 64px;
+  padding: var(--space-3xl) var(--gutter);
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  gap: var(--space-2xl) var(--gap-columns);
   font-size: 15px;
 }
 
+.brand {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+
+.brand p {
+  margin: 0;
+  max-width: 30ch;
+}
+
 .about {
-  flex: 1 1 240px;
+  color: var(--ink2);
+}
+
+.main {
+  display: grid;
+  gap: var(--space-2xl);
+  align-content: center;
+}
+
+@media (max-width: 60rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brand {
+    order: 1;
+    padding: var(--space-xl) 0 0;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.statement {
+  margin: 0;
+  max-width: 22ch;
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.statementLine {
+  display: block;
+  margin-top: var(--space-md);
+  max-width: 40ch;
+  font-family: var(--font-body);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg) var(--gap-columns);
+  max-width: 864px;
+}
+
+@media (max-width: 40rem) {
+  .cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.col {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+}
+
+/* 44px rows keep every footer link an easy target. */
+.col > a,
+.col > span:not(.label) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink3);
+  padding-bottom: var(--space-2xs);
 }
 
 .name {
   font-weight: 700;
-  font-size: 18px;
+  color: var(--ink);
 }
 
 /* A link inside a line of text: underlined, so it doesn't rely on colour. */
@@ -33,29 +125,6 @@
 
 .maker:hover {
   color: var(--ink);
-}
-
-.col {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* 44px rows keep every footer link an easy target. */
-.col > a,
-.col > span:not(.eyebrow) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--ink3);
-  padding-bottom: 4px;
 }
 
 .muted {

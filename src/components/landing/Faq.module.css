@@ -1,10 +1,11 @@
+/* Hallmark · checked · redesign: full · the system and stamp are in src/app/globals.css */
 .list {
   border-bottom: 1px solid var(--line);
 }
 
 .item {
   border-top: 1px solid var(--line);
-  padding: 10px 0;
+  padding: var(--space-xs) 0;
 }
 
 .summary {
@@ -14,9 +15,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  min-height: 44px;
+  min-height: 56px;
   font-weight: 600;
-  font-size: 17px;
+  font-size: var(--text-lead);
 }
 
 .summary::-webkit-details-marker {
@@ -29,7 +30,7 @@
 
 .chev {
   flex: none;
-  transition: transform 0.15s;
+  transition: transform var(--dur-short) var(--ease-out);
   color: var(--ink3);
   font-size: 22px;
   line-height: 1;
@@ -40,6 +41,7 @@
 }
 
 .answer {
-  margin: 6px 0 10px;
+  margin: var(--space-2xs) 0 var(--space-sm);
+  max-width: 65ch;
   color: var(--ink2);
 }

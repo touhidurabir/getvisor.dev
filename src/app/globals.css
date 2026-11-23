@@ -1,3 +1,9 @@
+/* Hallmark · shape: Conversational FAQ · genre: modern-minimal · theme: brand · redesign: full (/), polish (/docs) · draw: f09208
+ * paper: #0b1119 (dark), #f7f8fa (light) · accent: #7ee0c3 / #0b7a5e · display: Bricolage Grotesque · body: Inter · hero: Settled · nav: banner over the bar · footer: statement · signature: the real menu-bar popover, captured, as the hero
+ * axes: dark/grotesk-sans/chromatic-mint · posture: Restrained · contrast: pass · fold: pass · job: try · imagery: screenshots 8 (Visor's own, e2e sandbox) · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, a question-led page fits many dev tools; each answer is a real Visor screen, and the before and after uses supervisorctl's own error */
+/* Hallmark · dropped the card and strip headings (Health at a glance, Live logs, Configs in plain English, Safe edits, Issues and notifications, Your servers too, CPU and memory, Works with your AI tools, Doctor, the three trust facts, Coming next, Keep an eye on supervisord) · their text is kept as tab panels, question sections, FAQ answers and the footer statement, because the shape asks each section as a question */
+/* Hallmark · dropped 10:42 and the drawn mocks · the popover, config and Doctor drawings gave way to Visor's own captures (84) */
 @import "../styles/tokens.css";
 
 *,
@@ -9,6 +15,17 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-color: var(--ink3) var(--bg);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 28%, transparent);
+  color: var(--ink);
 }
 
 body {
@@ -20,6 +37,7 @@ body {
   font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  caret-color: var(--accent);
 }
 
 a {
@@ -40,6 +58,7 @@ h1,
 h2,
 h3 {
   margin: 0;
+  text-wrap: balance;
 }
 
 .disp {
@@ -73,7 +92,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-xs);
   min-height: 44px;
   padding: 0 18px;
   border-radius: 10px;
@@ -93,6 +112,10 @@ h3 {
 .btn:hover {
   color: var(--ink);
   border-color: var(--ink3);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn-primary,
@@ -125,11 +148,10 @@ a.btn-primary:hover {
   border-radius: 14px;
 }
 
+/* A small label: the body face a step smaller, sentence case, untracked. */
 .eyebrow {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--ink3);
 }
 
@@ -167,7 +189,7 @@ a.btn-primary:hover {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--space-md);
   border-radius: 10px;
   background: var(--accent);
   color: var(--accent-ink);

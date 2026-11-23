@@ -1,57 +1,43 @@
-import section from "./Section.module.css";
-import styles from "./Doctor.module.css";
+import Link from "next/link";
+import { docs } from "@/docs/nav";
+import { Screen } from "./Screen";
+import styles from "./Landing.module.css";
 
-type Check = { label: string; state: "done" | "attention" | "waiting" };
-
-const checks: Check[] = [
-  { label: "supervisord is installed", state: "done" },
-  { label: "Config found", state: "done" },
-  { label: "Socket reachable", state: "attention" },
-  { label: "Include folder writable", state: "waiting" },
-];
-
-const stateText = { done: "Done", attention: "Needs attention", waiting: "Waiting" } as const;
-
-function DoctorMock() {
-  return (
-    <div className={`card ${styles.mock}`} role="img" aria-label="Doctor’s checks with one fix">
-      {checks.map((c) => (
-        <div key={c.label} className={styles.check}>
-          <span className={`dot ${styles[`dot_${c.state}`]}`} />
-          <span className={c.state === "waiting" ? styles.labelWaiting : styles.label}>{c.label}</span>
-          <span className={`${styles.result} ${styles[c.state]}`}>{stateText[c.state]}</span>
-        </div>
-      ))}
-      <div className={styles.fix}>
-        <div className={styles.fixTitle}>supervisord isn’t running</div>
-        <div className={styles.fixText}>Start it as your user so Visor can reach its socket:</div>
-        <code className={`mono ${styles.command}`}>brew services start supervisor</code>
-        <div className={styles.fixActions}>
-          <span className={styles.mini}>Copy</span>
-          <span className={styles.mini}>Check again</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
+/** What supervisorctl says when it can't connect, beside what Doctor shows. */
 export function Doctor() {
   return (
-    <section
-      aria-labelledby="doctor-title"
-      className={`${section.section} ${section.split} ${section.splitReverse}`}
-    >
-      <DoctorMock />
-      <div className={section.copy}>
-        <span className="num">03</span>
-        <h2 id="doctor-title" className={`disp ${section.title}`}>
-          When it won’t connect, Doctor says why.
-        </h2>
-        <p className={section.lede}>
-          A missing install, a config in an odd place, a socket owned by root, a password it
-          needs: each check names the problem and the fix in plain words. Visor never runs sudo
-          behind your back.
-        </p>
+    <section aria-labelledby="doctor-title" className={`${styles.section} ${styles.band}`}>
+      <div className={`${styles.container} ${styles.split}`}>
+        <div className={styles.splitText}>
+          <h2 id="doctor-title" className={`disp ${styles.h2}`}>
+            What if it won’t connect?
+          </h2>
+          <p className={styles.lead}>
+            A missing install, a config in an odd place, a socket owned by root, a password it
+            needs: each check names the problem and the fix in plain words. Visor never runs sudo
+            behind your back.
+          </p>
+          <figure className={styles.before}>
+            <pre className={`mono ${styles.terminal}`}>
+              <code>
+                <span className={styles.prompt}>$ </span>supervisorctl status{"\n"}
+                unix:///tmp/supervisor.sock no such file
+              </code>
+            </pre>
+            <figcaption>supervisorctl, when the socket isn’t there.</figcaption>
+          </figure>
+          <Link className={styles.more} href={docs.doctor}>
+            How Doctor works
+          </Link>
+        </div>
+        <figure className={styles.after}>
+          <Screen
+            name="doctor"
+            className={styles.splitShot}
+            alt="Visor’s Doctor: the five setup checks beside the lens, each one passing"
+          />
+          <figcaption>Doctor checks the install, the config, the socket and its permissions.</figcaption>
+        </figure>
       </div>
     </section>
   );

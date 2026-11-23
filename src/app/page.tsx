@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { ClosingCta } from "@/components/landing/ClosingCta";
+import { AiTools } from "@/components/landing/AiTools";
 import { ComingNext } from "@/components/landing/ComingNext";
 import { Doctor } from "@/components/landing/Doctor";
-import { Explain } from "@/components/landing/Explain";
 import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
 import { Hero } from "@/components/landing/Hero";
 import { Platforms } from "@/components/landing/Platforms";
-import { TrustStrip } from "@/components/landing/TrustStrip";
+import { Servers } from "@/components/landing/Servers";
 import { JsonLd, homeJsonLd } from "@/lib/jsonld";
 import { SITE_DESCRIPTION, SITE_TITLE, shareMetadata } from "@/lib/metadata";
 
@@ -17,19 +16,19 @@ export const metadata: Metadata = shareMetadata({
   path: "/",
 });
 
+/** The page reads as questions a supervisorctl user asks, each answered with a real screen. */
 export default function Home() {
   return (
     <main id="main">
       <JsonLd data={homeJsonLd()} />
       <Hero />
-      <TrustStrip />
       <Features />
-      <Explain />
+      <Servers />
       <Doctor />
-      <Platforms />
+      <AiTools />
       <ComingNext />
       <Faq />
-      <ClosingCta />
+      <Platforms />
     </main>
   );
 }
