@@ -145,6 +145,8 @@ const ALIASES: Record<string, string[]> = {
   cost: ["free", "price"],
   price: ["free"],
   license: ["licence", "open", "source"],
+  gpl: ["agpl", "licence"],
+  mit: ["licence"],
   github: ["source"],
 };
 
@@ -299,7 +301,13 @@ const B = 0.75;
 const HEADING_BOOST = 2.5;
 const TITLE_BOOST = 1.2;
 
-function snippetAround(text: string, stems: string[], radius = 70): string {
+/**
+ * A piece of a section's text around the first match, cut at whole words,
+ * with "…" where it was cut.
+ */
+export function snippetAround(raw: string, stems: string[], radius = 70): string {
+  // List items reach the index as " - item"; the dash means nothing out of its list.
+  const text = raw.replace(/(^|\s)[-*] /g, "$1");
   const lower = normalize(text);
   let at = -1;
   for (const s of stems) {
@@ -308,10 +316,14 @@ function snippetAround(text: string, stems: string[], radius = 70): string {
   }
   // normalize() drops apostrophes, so the index can run a few characters
   // ahead of the original text; the radius absorbs it.
-  if (at < 0) return text.length > radius * 2 ? `${text.slice(0, radius * 2).trimEnd()}…` : text;
-  const start = Math.max(0, at - radius);
-  const end = Math.min(text.length, at + radius * 1.5);
-  return `${start > 0 ? "…" : ""}${text.slice(start, end).trim()}${end < text.length ? "…" : ""}`;
+  let start = at < 0 ? 0 : Math.max(0, at - radius);
+  let end = Math.min(text.length, at < 0 ? radius * 2 : at + radius * 1.5);
+  // Never start or stop in the middle of a word.
+  if (start > 0) start = text.indexOf(" ", start) + 1 || start;
+  if (end < text.length) end = text.lastIndexOf(" ", end) > start ? text.lastIndexOf(" ", end) : end;
+  let piece = text.slice(start, end).trim();
+  if (end < text.length) piece = `${piece.replace(/[\s.,;:!?]+$/, "")}…`;
+  return start > 0 ? `…${piece}` : piece;
 }
 
 /** The best sections for a query, best first. */

@@ -39,6 +39,34 @@ Type the path or click **Choose…**, then **Use this config**. You can change i
 
 [Doctor](/docs/doctor/#visor-can-watch-but-not-edit) says *Visor can watch, but not edit* when the folder your program files live in isn’t writable for you. Everything else works. Run the command Doctor shows to make the folder yours, or create it if it doesn’t exist, then check again.
 
+## A server refuses the login
+
+The report says *The server refused the login for deploy. Check the user, password or key.* The user, password or key on the [Add a server](/docs/remote-servers/#add-a-server) form doesn’t work on that server. Try the same login with `ssh` in a terminal, then fix the form and click **Test** again.
+
+## A key needs its passphrase
+
+The report says *The key file is locked with a passphrase.* Enter the passphrase on the server’s form, or add the key to your SSH agent:
+
+```sh
+ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+```
+
+On Linux, leave out `--apple-use-keychain`. Visor only blames the passphrase when your SSH agent doesn’t hold that key.
+
+## A changed host key
+
+Visor refuses a server whose host key changed since you trusted it, because that is what a man-in-the-middle looks like. If the server was rebuilt or its key was replaced on purpose, run the command Visor shows to remove the old key, such as:
+
+```sh
+ssh-keygen -R 'staging.example.com' -f '~/.ssh/known_hosts'
+```
+
+Then connect again and check the new fingerprint before you trust it.
+
+## The server’s socket is closed to its user
+
+The issue says *this user isn’t allowed to open its socket (permission denied)*. A Linux package’s supervisord keeps its socket for root. Turn on **Use sudo** for the server, or follow the group fix in the server report: let a group use the socket, add the SSH user to it, restart supervisord and check again. Each connection is a new SSH login, so nobody needs to log out.
+
 ## macOS says Visor can’t be opened
 
 The beta isn’t signed with an Apple Developer ID yet, so macOS stops it the first time. Open System Settings › Privacy & Security, scroll to Security, and click **Open Anyway** next to Visor. You only do this once.

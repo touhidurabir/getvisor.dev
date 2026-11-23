@@ -5,14 +5,14 @@ function ComingSoon({ what }: { what: string }) {
   return (
     <button type="button" className="btn" aria-disabled="true">
       <span className="sr-only">{what}: </span>
-      Coming with the beta
+      Coming soon
     </button>
   );
 }
 
 /**
  * Download links from site.config. While none of a platform's files are out,
- * the row shows one "Coming with the beta" placeholder instead of several.
+ * the row shows one "Coming soon" placeholder instead of several.
  */
 export function DownloadButtons({ items, what }: { items: Item[]; what: string }) {
   if (items.every((i) => i.href === null)) return <ComingSoon what={what} />;

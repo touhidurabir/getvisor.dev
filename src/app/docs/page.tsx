@@ -91,6 +91,9 @@ const pageShots: Record<string, ShotName> = {
   processes: "dashboard",
   configs: "config-explain",
   issues: "issues",
+  "remote-servers": "remote-servers",
+  activity: "activity",
+  mcp: "mcp",
 };
 
 const intros: Record<string, string> = {

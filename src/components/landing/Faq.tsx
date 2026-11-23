@@ -5,11 +5,23 @@ import styles from "./Faq.module.css";
 const questions = [
   {
     q: "Is Visor free?",
-    a: "Yes, with no account and no paid tier. The source code goes public under the MIT licence soon.",
+    a: "Yes, with no account and no paid tier. The source code goes public under the AGPL-3.0 licence soon.",
   },
   {
     q: "Does it replace supervisord or supervisorctl?",
     a: "It replaces supervisorctl for day-to-day use. supervisord keeps running your processes; Visor talks to it the same way supervisorctl does.",
+  },
+  {
+    q: "Can Visor manage supervisord on my servers?",
+    a: "Yes, on Linux servers over SSH, with your own keys. Nothing is installed on the server, and each server opens in its own tab.",
+  },
+  {
+    q: "Does it work with Claude Code or Codex?",
+    a: "Yes, through its MCP server, which is off by default. You choose what AI tools may do on each machine, and Visor can ask you before each change.",
+  },
+  {
+    q: "Do my logs go to an AI?",
+    a: "Only to the AI tool you connect, and only from machines you allow. Environment values in configs stay hidden unless you allow them.",
   },
   {
     q: "Will it change my supervisord.conf?",

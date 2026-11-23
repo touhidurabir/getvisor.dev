@@ -37,11 +37,42 @@ const features: Feature[] = [
   },
   {
     title: "Issues and notifications",
-    text: "Hear about a fatal start, an unexpected exit or a crash loop as it happens, with every issue kept in one list.",
+    text: "Hear about a fatal start, an unexpected exit or a crash loop as it happens, with every issue kept in one list, and a record of who changed what, inside or outside Visor.",
     icon: (
       <>
         <path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8" />
         <path d="M10 20a2 2 0 0 0 4 0" />
+      </>
+    ),
+  },
+  {
+    title: "Your servers too",
+    text: "supervisord on your Linux servers over SSH, each in its own tab. Nothing to install there, and production servers ask first.",
+    icon: (
+      <>
+        <rect x="3" y="4" width="18" height="7" rx="2" />
+        <rect x="3" y="13" width="18" height="7" rx="2" />
+        <path d="M7 7.5h.01M7 16.5h.01" />
+      </>
+    ),
+  },
+  {
+    title: "CPU and memory",
+    text: "See what each process uses with the workers it starts, now and over the last hour.",
+    icon: (
+      <>
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <path d="M10 10h4v4h-4zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+      </>
+    ),
+  },
+  {
+    title: "Works with your AI tools",
+    text: "An MCP server for Claude Code, Codex and Cursor. You choose what each machine allows, and Visor asks before changes.",
+    icon: (
+      <>
+        <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
+        <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
       </>
     ),
   },

@@ -7,7 +7,7 @@ export const HERO_LINE = "supervisord, right in your menu bar.";
 export const SITE_TITLE = "Visor: a free supervisord GUI for macOS and Linux";
 
 export const SITE_DESCRIPTION =
-  "Visor is a free supervisord GUI for the macOS and Linux menu bar. It watches your processes, follows their logs and explains their configs in plain English.";
+  "Visor is a free supervisord GUI for the macOS and Linux menu bar and your servers. It watches processes, follows logs and explains configs in plain English.";
 
 /** The share card, drawn at build time by src/app/og.png/route.tsx. */
 export const OG_IMAGE = {

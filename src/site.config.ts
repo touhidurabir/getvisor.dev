@@ -1,9 +1,10 @@
 /**
  * Links and facts that are not live yet.
  *
- * Everything here stays null (or a placeholder) until Milestone 6 is ready
- * for the first beta. Set these then, and the site picks them up:
- *  - a null download renders as a disabled-looking "Coming with the beta";
+ * The downloads and links stay null while the source repository is private:
+ * release files there only open for collaborators. Set them when it goes
+ * public, and the site picks them up:
+ *  - a null download renders as a disabled-looking "Coming soon";
  *  - a null footer link renders as plain text instead of a link;
  *  - the version chip reads "beta" until `version` is set.
  *
@@ -39,7 +40,7 @@ export type SiteConfig = {
 export const site: SiteConfig = {
   url: "https://getvisor.dev",
   maker: { name: "Touhidur Rahman", url: "https://github.com/touhidurabir" },
-  version: null,
+  version: "v0.1.0-beta.2",
   downloads: {
     macDmg: null,
     linuxAppImage: null,

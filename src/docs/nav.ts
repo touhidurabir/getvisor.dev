@@ -75,6 +75,14 @@ export const docGroups: DocGroup[] = [
         summary: "The dashboard, the ⋯ menus, a config’s page, live logs and state history.",
       },
       {
+        slug: "remote-servers",
+        title: "Remote servers",
+        metaTitle: "Manage supervisord on remote servers over SSH",
+        description:
+          "Manage supervisord on your Linux servers over SSH, each in a tab, with nothing installed there: adding a server, the report, host keys, sudo and configs.",
+        summary: "supervisord on your Linux servers over SSH, each in its own tab.",
+      },
+      {
         slug: "configs",
         title: "Program configs",
         metaTitle: "supervisord program configs in plain English",
@@ -89,6 +97,22 @@ export const docGroups: DocGroup[] = [
         description:
           "Visor opens an issue when a supervisord process can’t start (FATAL), exits unexpectedly or keeps restarting, and notifies you about the configs you watch.",
         summary: "When Visor opens an issue, watching a config, notifications and crash loops.",
+      },
+      {
+        slug: "activity",
+        title: "Activity",
+        metaTitle: "Activity: who changed supervisord",
+        description:
+          "Activity records every start, stop, restart, config change and supervisord restart, marked By Visor or Outside Visor, and notifies you of outside changes.",
+        summary: "Every change to supervisord, and whether Visor or someone else made it.",
+      },
+      {
+        slug: "mcp",
+        title: "AI tools (MCP)",
+        metaTitle: "supervisord MCP server for Claude Code and Codex",
+        description:
+          "Visor’s MCP server lets Claude Code, Codex, Cursor and other AI tools read and manage supervisord, with access per machine and Visor asking before changes.",
+        summary: "Let Claude Code, Codex and Cursor read and manage supervisord, with your say-so.",
       },
     ],
   },

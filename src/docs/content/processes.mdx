@@ -2,13 +2,15 @@ The dashboard shows every process supervisord runs, grouped by the config file i
 
 ## The dashboard
 
-At the top: the server’s name and the path of its supervisord.conf, a search box (<kbd>⌘F</kbd>), **Check for changes**, **Add new** and a ⋯ menu for the whole server.
+Above it, a tab bar holds **This Mac** and each [server](/docs/remote-servers/) you open; every tab has its own dashboard. At the top of the dashboard: the server’s name and the path of its supervisord.conf, a search box (<kbd>⌘F</kbd>), **Check for changes**, **Add new** and a ⋯ menu for the whole server.
 
-<Shot name="dashboard" alt="The dashboard: a health strip saying 2 processes are failing with counts of running and stopped processes, then each config file with its processes, their state, how long, PID and a Watch bell; the two failing rows are tinted red with the reason under the name" />
+<Shot name="dashboard" alt="The dashboard: tabs for This Mac and staging, a strip with the latest change made outside Visor, a health line with counts, then each config file with its processes, their state, CPU and memory with a small chart, how long, PID and a Watch bell; failing rows are tinted red with the reason under the name" />
 
 Under it, one line sums up health, such as *All 12 processes are running* or *1 process is failing*, with counts of running and stopped processes and a link to open issues. When something fails, **Show it** jumps to it.
 
-**Configs and processes** lists each config file and its processes, with columns for name, state, how long, PID and Watch. **Start all**, **Stop all** and **Restart all** act on every process; Stop all and Restart all ask first.
+A strip above it shows the latest change made outside Visor, such as a restart from `supervisorctl`. It links to [Activity](/docs/activity/).
+
+**Configs and processes** lists each config file and its processes, with columns for name, state, **Usage**, how long, PID and Watch. **Start all**, **Stop all** and **Restart all** act on every process; Stop all and Restart all ask first.
 
 When a config file changed on disk and supervisord still runs the old version, a banner says so with **Apply changes**. **Recently removed** at the bottom lists configs you removed, with **Restore**.
 
@@ -18,11 +20,24 @@ Every process, config and the server has a ⋯ menu. Each item shows the matchin
 
 <Table caption="Action menus" head={["Menu", "Items"]}>
   <tr><td>Process</td><td>Start, Stop, Restart, Send signal…, View logs, Clear logs (running processes only), Copy PID</td></tr>
-  <tr><td>Config file</td><td>Start all in file, Stop all in file, Restart all in file, Open / edit config, Describe, Reveal in Finder, Open log in editor, Apply changes, Remove from supervisor</td></tr>
+  <tr><td>Config file</td><td>Start all in file, Stop all in file, Restart all in file, Open / edit config, Describe, Reveal in Finder (**Download a copy** on a server), Open log in editor, Apply changes, Remove from supervisor</td></tr>
   <tr><td>Server</td><td>Check for changes, Apply all changes, View supervisord log, Restart supervisord, Shut down supervisord, Server settings</td></tr>
 </Table>
 
 **Remove from supervisor** stops the file’s processes and removes them from supervisord. The file isn’t deleted: it moves to Visor’s backups folder, and **Undo** or **Restore** brings it back. Restarting or shutting down supervisord asks first, because it stops every process.
+
+## CPU and memory
+
+The **Usage** column shows each process’s CPU and memory, such as *4.1 % · 182 MB*. 100 % is one core, and memory is resident memory. Both count the children a process starts, such as Horizon’s workers or the program behind an `sh -c`. Wide windows add a small chart of the last 10 minutes of CPU.
+
+- *…* means the CPU figure comes with the next sample.
+- *–* means the process isn’t running, or can’t be measured (on macOS, another user’s process).
+
+Visor samples every 10 seconds and keeps the last hour in memory. Nothing is written to disk. On a server it reads `/proc` over the connection, with nothing installed. A worker started through Docker shows the Docker client’s figures, not the container’s.
+
+A config’s Overview has a **Resources** card: each process’s CPU and memory now, the hour’s peak and average, and a one-hour chart of either. A gap in the chart is time the process wasn’t running.
+
+<Shot name="resources" alt="The Resources card on a config’s Overview: app-queue’s CPU and memory now, with the peak and average over the last hour, and a chart of CPU over the hour" />
 
 ## A config’s page
 
@@ -30,7 +45,7 @@ Click a config file to open its page. The header shows its name and path, badges
 
 The page has four tabs: **Overview**, **Logs**, **Config** and **History**. Use the arrow keys to move between them.
 
-**Overview** starts with the **Last error**, when there is one: what failed, with **Restart**, the stderr log and **Open in editor**. When a line of the config caused it, it links to that line. Under it, *What this config does* explains the file program by program. See [Program configs](/docs/configs/). The **Config** tab is the editor.
+**Overview** starts with the **Last error**, when there is one: what failed, with **Restart**, the stderr log and **Open in editor**. When a line of the config caused it, it links to that line. Under it, *What this config does* explains the file program by program, and **Resources** shows CPU and memory. See [Program configs](/docs/configs/). The **Config** tab is the editor.
 
 ## The Logs tab
 
@@ -38,7 +53,7 @@ Logs follow live: new lines appear as the process writes them.
 
 - **stdout** and **stderr** switch streams.
 - **Pause** holds the view while new lines wait, as in *Paused · 12 new lines waiting*. **Resume** shows them.
-- **Search log** (<kbd>⌘F</kbd>) highlights matches and counts them.
+- **Search log** (<kbd>⌘F</kbd>) highlights matches and counts them in the lines the tab has loaded. With **Search the whole log file** on in [Settings](/docs/settings/), **Search the whole file** reads all of it, newest first.
 - **Save…** saves the log to a file. **Open in editor** opens the log file itself.
 - **Clear** empties both the stdout and stderr logs of a running process, after you confirm. It can’t be undone.
 

@@ -12,7 +12,7 @@ An exit only counts as unexpected when its code isn’t in the program’s `exit
 
 Click the icon to open it. Press <kbd>Esc</kbd> or click elsewhere to close it.
 
-<Shot name="popover" width={360} alt="The menu-bar popover: the server with a failing badge and its counts, a Needs attention group, then each config file with its bell and its processes, each with Start, Stop or Restart buttons" />
+<Shot name="popover" width={360} alt="The menu-bar popover: a header saying This Mac and 1 server, This Mac’s section unfolded with a Needs attention group, then each config file with its bell and its processes, each with Start, Stop or Restart buttons" />
 
 - **The header** shows the server’s state, a *2 failing* badge when something fails, and a line such as *8 running · 2 stopped · up 1h 12m*. The bell opens your notifications and shows how many are unread.
 - **Needs attention** comes first and lists every failing process.
@@ -20,6 +20,12 @@ Click the icon to open it. Press <kbd>Esc</kbd> or click elsewhere to close it.
 - **Each process** has a state dot, its name over its state and how long (*Running · 3h 12m*), and only the buttons that apply: **Start** for a stopped process, **Stop** and **Restart** for a running one.
 - **Copies of one program** (`numprocs` above 1) share a row, such as *mailer-worker ×2*. Its buttons act on every copy; click the name to unfold the copies and control them one by one.
 - **At the bottom**: **Restart all**, **Apply changes** (applies config files changed on disk; asks first and lists what will change), and **Open Visor…** for the main window.
+
+## Servers in the popover
+
+With [servers](/docs/remote-servers/) open, the popover has a section for each one, and the header names them all, such as *This Mac and 2 servers*. Every section starts folded; click one to unfold it. A server’s section has its state, its processes, **Restart all** on that server and **Open tab**.
+
+The icon shows the worst state across all tabs, so a failing process on a server badges it too.
 
 ## When supervisord isn’t answering
 

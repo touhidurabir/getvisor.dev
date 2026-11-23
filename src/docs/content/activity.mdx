@@ -1,0 +1,30 @@
+**Activity** records what changed on a tab’s supervisord and who changed it: processes started, stopped or restarted, programs added or removed, config files changed on disk, and supervisord restarted or down. Every tab has its own, on this computer and on each server.
+
+<Shot name="activity" alt="The Activity page: today’s changes, newest first, each with a time, an icon for its kind, what happened and a By Visor or Outside Visor label, with filters above the list" />
+
+## Who made a change
+
+Each change is marked:
+
+- **By Visor**: you, from Visor’s window or the menu-bar popover.
+- **Outside Visor**: `supervisorctl`, a deploy script, another person, or supervisord itself. supervisord doesn’t say who made a change, so Visor can only tell it wasn’t Visor.
+- **via Claude Code** (or another AI tool’s name), for a change an AI tool made through [Visor’s MCP server](/docs/mcp/).
+
+Changes are grouped by day, newest first. Filter them by who (**All**, **Outside Visor** or **By Visor**), by kind and by process. **Open config** takes you to the config’s page.
+
+Activity is kept as long as process history, which you set under **Checking and history** in [Settings](/docs/settings/).
+
+## On the dashboard
+
+The dashboard shows the latest change made outside Visor in a strip above the processes. Hide it with its ×, and it stays hidden until something else changes.
+
+## Notifications for outside changes
+
+Changes made outside Visor notify you, grouped, such as *3 processes restarted outside Visor on staging*. Each kind can be muted:
+
+- *A process is started, stopped or restarted*
+- *Programs are added or removed (update)*
+- *A config file is added, changed or removed on disk*
+- *supervisord restarts or shuts down*
+
+All are on by default. For this computer, they’re under **Changes made outside Visor (This Mac)** in [Settings](/docs/settings/). Each server has its own, in **Remote servers** → **Edit** → **Notifications**. Changes made by AI tools don’t notify.

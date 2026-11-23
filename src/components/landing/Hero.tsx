@@ -11,8 +11,8 @@ export function Hero() {
         </h1>
         <p className={styles.lede}>
           Visor watches every process, follows its logs and explains its config in plain
-          English. Start, stop and fix things without remembering a single supervisorctl
-          flag.
+          English, on your Mac or Linux desktop and on your servers. Start, stop and fix
+          things without remembering a single supervisorctl flag.
         </p>
         <div className={styles.actions}>
           <a className="btn btn-primary" href="#download">
