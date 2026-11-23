@@ -5,7 +5,7 @@ import styles from "./Faq.module.css";
 const questions = [
   {
     q: "Is Visor free?",
-    a: "Yes, with no account and no paid tier. The source code goes public under the MIT licence soon.",
+    a: "Yes, with no account and no paid tier. The source code goes public under the AGPL-3.0 licence soon.",
   },
   {
     q: "Does it replace supervisord or supervisorctl?",

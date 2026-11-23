@@ -145,6 +145,8 @@ const ALIASES: Record<string, string[]> = {
   cost: ["free", "price"],
   price: ["free"],
   license: ["licence", "open", "source"],
+  gpl: ["agpl", "licence"],
+  mit: ["licence"],
   github: ["source"],
 };
 

@@ -71,6 +71,7 @@ export function homeJsonLd(): Thing {
         applicationSubCategory: "Process manager GUI for supervisord",
         operatingSystem: "macOS 13 or later, Ubuntu 24.04 or later, Fedora 40 or later",
         isAccessibleForFree: true,
+        license: "https://www.gnu.org/licenses/agpl-3.0.html",
         author: { "@id": MAKER_ID },
         publisher: { "@id": MAKER_ID },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
