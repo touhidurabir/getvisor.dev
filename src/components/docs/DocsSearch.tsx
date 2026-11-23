@@ -54,10 +54,16 @@ function SearchDialog() {
   const listId = `search-list-${id}`;
   const titleId = `search-title-${id}`;
 
-  const results: SearchResult[] = useMemo(
-    () => (index ? search(index, query) : []),
-    [index, query],
-  );
+  // Results of one page sit together under its title, in the order of each
+  // page's best hit; `results` is that order, which the arrow keys follow.
+  const groups = useMemo(() => {
+    const byPage = new Map<string, SearchResult[]>();
+    for (const r of index ? search(index, query) : []) {
+      byPage.set(r.page, [...(byPage.get(r.page) ?? []), r]);
+    }
+    return [...byPage].map(([page, items]) => ({ page, items }));
+  }, [index, query]);
+  const results: SearchResult[] = useMemo(() => groups.flatMap((g) => g.items), [groups]);
   const current = results.length > 0 ? Math.min(active, results.length - 1) : -1;
 
   const loadIndex = useCallback(async () => {
@@ -165,8 +171,7 @@ function SearchDialog() {
   if (failed) status = "The search index didn’t load. Check your connection and try again.";
   else if (!index && query) status = "Loading…";
   else if (query.trim() && results.length === 0) status = `No results for “${query.trim()}”.`;
-  else if (results.length > 0)
-    status = `${results.length} result${results.length === 1 ? "" : "s"}. Use the up and down arrows to choose one.`;
+  else if (results.length > 0) status = `${results.length} result${results.length === 1 ? "" : "s"}`;
 
   return (
     <div className={styles.search} data-docs-search="">
@@ -259,30 +264,65 @@ function SearchDialog() {
           </div>
 
           {results.length > 0 ? (
-            <ul id={listId} role="listbox" aria-label="Search results" className={styles.list}>
-              {results.map((r, i) => (
-              <li
-                key={r.key}
-                id={`${listId}-${i}`}
-                role="option"
-                aria-selected={i === current}
-                className={styles.option}
-                onClick={() => go(r)}
-                onMouseMove={() => i !== current && setActive(i)}
-              >
-                <span className={styles.where}>
-                  {r.page}
-                  {r.heading ? <span className={styles.heading}> › {r.heading}</span> : null}
-                </span>
-                <span className={styles.snippet}>{highlight(r.snippet, r.terms)}</span>
-              </li>
+            <div id={listId} role="listbox" aria-label="Search results" className={styles.list}>
+              {groups.map((g, gi) => (
+                <div key={g.page} role="group" aria-labelledby={`${listId}-g${gi}`} className={styles.group}>
+                  <div id={`${listId}-g${gi}`} className={styles.page}>
+                    {g.page}
+                  </div>
+                  {g.items.map((r) => {
+                    const i = results.indexOf(r);
+                    return (
+                      <div
+                        key={r.key}
+                        id={`${listId}-${i}`}
+                        role="option"
+                        aria-selected={i === current}
+                        className={styles.option}
+                        onClick={() => go(r)}
+                        onMouseMove={() => i !== current && setActive(i)}
+                      >
+                        <span className={styles.title}>
+                          <span className="sr-only">{r.page}: </span>
+                          {r.heading ? highlight(r.heading, r.terms) : "Introduction"}
+                        </span>
+                        <span className={styles.snippet}>{highlight(r.snippet, r.terms)}</span>
+                        <svg
+                          className={styles.enter}
+                          width="16"
+                          height="16"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                          focusable="false"
+                        >
+                          <path d="M20 5v7a3 3 0 0 1-3 3H5M9 11l-4 4 4 4" />
+                        </svg>
+                      </div>
+                    );
+                  })}
+                </div>
               ))}
-            </ul>
+            </div>
           ) : null}
 
-          <p className={styles.status} role="status">
-            {status}
-          </p>
+          <div className={styles.foot}>
+            <p className={styles.status} role="status">
+              {status}
+              {results.length > 0 ? <span className="sr-only">. Use the up and down arrows to choose one.</span> : null}
+            </p>
+            {results.length > 0 ? (
+              <p className={styles.keys} aria-hidden="true">
+                <span><kbd>↑</kbd><kbd>↓</kbd> to choose</span>
+                <span><kbd>↵</kbd> to open</span>
+                <span><kbd>esc</kbd> to close</span>
+              </p>
+            ) : null}
+          </div>
         </div>
       </dialog>
     </div>

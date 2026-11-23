@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, test } from "@playwright/test";
-import { search, type SearchDoc } from "../src/docs/search";
+import { search, snippetAround, type SearchDoc } from "../src/docs/search";
 import { OUT } from "./site";
 
 /**
@@ -43,4 +43,10 @@ for (const [query, expected] of cases) {
 
 test("a word that isn't in the docs finds nothing", () => {
   expect(search(index, "xylophone")).toEqual([]);
+});
+
+test("snippets cut at whole words and drop list dashes", () => {
+  const text = "Production servers ask first. - Read only servers show no actions and change no config at all, ever, anywhere.";
+  const snip = snippetAround(text, ["action"], 20);
+  expect(snip).toBe("…servers show no actions and change no config…");
 });
