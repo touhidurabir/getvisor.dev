@@ -1,6 +1,7 @@
 import type { DocEntry } from "@/docs/nav";
 import { site } from "@/site.config";
-import { lastModified, pageSources } from "./lastmod";
+import { shotSrc, type ShotName } from "@/docs/shots";
+import { firstPublished, lastModified, pageSources } from "./lastmod";
 import { OG_IMAGE, SITE_DESCRIPTION } from "./metadata";
 
 /**
@@ -25,6 +26,13 @@ const maker: Thing = {
   url: site.maker.url,
   sameAs: [site.maker.url],
 };
+
+/** Real Visor windows, in the light theme, for the app's screenshot list. */
+const SCREENSHOTS: { name: ShotName; caption: string }[] = [
+  { name: "popover", caption: "The Visor popover in the macOS menu bar" },
+  { name: "dashboard", caption: "Visor's main window with every supervisord process" },
+  { name: "doctor", caption: "Doctor checking the supervisord connection" },
+];
 
 /** Writes one JSON-LD block. `<` is escaped so the JSON can't close the script tag. */
 export function JsonLd({ data }: { data: Thing }) {
@@ -67,6 +75,11 @@ export function homeJsonLd(): Thing {
         description: SITE_DESCRIPTION,
         url: abs("/"),
         image: abs(OG_IMAGE.url),
+        screenshot: SCREENSHOTS.map(({ name, caption }) => ({
+          "@type": "ImageObject",
+          url: abs(shotSrc(name, "light")),
+          caption,
+        })),
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: "Process manager GUI for supervisord",
         operatingSystem: "macOS 13 or later, Ubuntu 24.04 or later, Fedora 40 or later",
@@ -120,6 +133,7 @@ export function docsHomeJsonLd(): Thing {
 /** One docs page: a technical article about the app, and its breadcrumb trail. */
 export function docJsonLd(page: DocEntry): Thing {
   const modified = lastModified(pageSources.doc(page.slug));
+  const published = firstPublished(pageSources.doc(page.slug));
   return {
     "@graph": [
       {
@@ -133,6 +147,7 @@ export function docJsonLd(page: DocEntry): Thing {
         about: { "@id": APP_ID },
         author: maker,
         image: abs(OG_IMAGE.url),
+        ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),
       },
       breadcrumbs([

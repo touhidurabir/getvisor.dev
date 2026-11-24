@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { site } from "@/site.config";
 import { menuBarStates } from "./menu-bar-states";
-import { docGroups, docPages } from "./nav";
+import { type DocEntry, docGroups, docPages } from "./nav";
 import { shotSrc, type ShotName } from "./shots";
 import { withVersion } from "./version";
 
@@ -90,6 +90,9 @@ export function llmsIndex(): string {
     `- [Docs home](${abs("/docs/")}): every docs page by topic`,
     `- [Full docs as one file](${abs("/llms-full.txt")}): every page below, in Markdown`,
     "",
+    "Each docs page is also served as Markdown: add `index.md` to its address, for example " +
+      `${abs(markdownPath("/docs/doctor/"))}.`,
+    "",
     ...groups.flatMap((g) => [g, ""]),
   ]
     .join("\n")
@@ -97,11 +100,25 @@ export function llmsIndex(): string {
     .concat("\n");
 }
 
+/** The Markdown path of a docs page, served beside its HTML for AI tools. */
+export const markdownPath = (href: string) => `${href}index.md`;
+
+/** One whole docs page as Markdown: title, summary, source link and body. */
+export function docMarkdown(p: DocEntry): string {
+  return [
+    `# ${p.title}`,
+    "",
+    `> ${p.description}`,
+    "",
+    `Source: ${abs(p.href)}`,
+    "",
+    pageMarkdown(p.slug),
+  ].join("\n");
+}
+
 /** /llms-full.txt: every docs page in reading order, in Markdown. */
 export function llmsFull(): string {
-  const pages = docPages.map((p) =>
-    [`# ${p.title}`, "", `Source: ${abs(p.href)}`, "", pageMarkdown(p.slug)].join("\n"),
-  );
+  const pages = docPages.map(docMarkdown);
   return ["# Visor docs", "", INTRO, "", ...pages.flatMap((p) => ["---", "", p, ""])]
     .join("\n")
     .trimEnd()

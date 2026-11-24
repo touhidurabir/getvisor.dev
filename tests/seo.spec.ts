@@ -60,3 +60,21 @@ test("llms.txt links every docs page and llms-full.txt holds them", () => {
   // Components are turned into Markdown, not left as JSX.
   expect(full).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
 });
+
+test("each docs page has a Markdown copy, linked from its head", () => {
+  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+    const md = readFileSync(path.join(OUT, route, "index.md"), "utf8");
+    expect(md, `${route}index.md`).toMatch(/^# .+\n\n> .+\n\nSource: https:\/\/getvisor\.dev/);
+    expect(md).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
+    expect(html(route)).toContain(
+      `<link rel="alternate" type="text/markdown" href="https://getvisor.dev${route}index.md"/>`,
+    );
+  }
+});
+
+test("robots.txt lets every crawler in and points to the sitemap", () => {
+  const robots = readFileSync(path.join(OUT, "robots.txt"), "utf8");
+  expect(robots).toContain("User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\n");
+  expect(robots).not.toMatch(/Disallow:\s*\//);
+  expect(robots).toContain("Sitemap: https://getvisor.dev/sitemap.xml");
+});

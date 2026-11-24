@@ -71,8 +71,11 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
   the "On this page" rail and the search dialog
 - `src/lib/metadata.ts`: the canonical link and share cards each page uses;
   `src/app/og.png/` draws the share image and `src/app/apple-touch-icon.png/`
-  the home-screen icon at build time; `sitemap.ts` and `robots.ts` sit next
+  the home-screen icon at build time; `sitemap.ts` and `robots.txt/` sit next
   to them
+- For AI tools: `/llms.txt` (a map of the docs), `/llms-full.txt` (every page
+  in one file) and `/docs/<slug>/index.md` (each page as Markdown, linked from
+  its head), all built from the `.mdx` files by `src/docs/markdown.ts`
 - `tests/`: the Playwright tests
 
 ## Docs

@@ -24,6 +24,8 @@ type PageMeta = {
   description: string;
   /** The page's path, e.g. "/docs/settings/"; made absolute with metadataBase. */
   path: string;
+  /** The page's Markdown copy, linked as rel="alternate" for AI tools. */
+  markdown?: string;
 };
 
 /**
@@ -31,9 +33,12 @@ type PageMeta = {
  * page's openGraph replaces the layout's whole openGraph object, so every
  * page sets all of it here, the image included.
  */
-export function shareMetadata({ title, description, path }: PageMeta): Metadata {
+export function shareMetadata({ title, description, path, markdown }: PageMeta): Metadata {
   return {
-    alternates: { canonical: path },
+    alternates: {
+      canonical: path,
+      ...(markdown ? { types: { "text/markdown": markdown } } : {}),
+    },
     openGraph: {
       type: "website",
       siteName: "Visor",

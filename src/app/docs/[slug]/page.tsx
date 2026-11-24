@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/docs/DocsShell";
 import { headings } from "@/docs/content";
+import { markdownPath } from "@/docs/markdown";
 import { docPages, findDoc } from "@/docs/nav";
 import { JsonLd, docJsonLd } from "@/lib/jsonld";
 import { shareMetadata } from "@/lib/metadata";
@@ -25,6 +26,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       title: `${title} · Visor docs`,
       description: page.description,
       path: page.href,
+      markdown: markdownPath(page.href),
     }),
   };
 }

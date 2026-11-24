@@ -16,17 +16,24 @@ function git(args: string[]): string {
 
 let fullHistory: boolean | undefined;
 
-export function lastModified(paths: string[]): Date | undefined {
+function commitDate(paths: string[], first: boolean): Date | undefined {
   try {
     fullHistory ??= git(["rev-parse", "--is-shallow-repository"]) === "false";
     if (!fullHistory) return undefined;
-    const iso = git(["log", "-1", "--format=%cI", "--", ...paths]);
+    const iso = first
+      ? git(["log", "--reverse", "--format=%cI", "--", ...paths]).split("\n")[0]
+      : git(["log", "-1", "--format=%cI", "--", ...paths]);
     return iso ? new Date(iso) : undefined;
   } catch {
     // Not a git checkout (for example a source download): leave dates out.
     return undefined;
   }
 }
+
+export const lastModified = (paths: string[]) => commitDate(paths, false);
+
+/** When a page was first published: the date of the first commit of its sources. */
+export const firstPublished = (paths: string[]) => commitDate(paths, true);
 
 /** The sources of each kind of page. */
 export const pageSources = {
