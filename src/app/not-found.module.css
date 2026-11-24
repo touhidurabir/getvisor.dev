@@ -1,16 +1,17 @@
+/* Hallmark · checked · redesign: polish · the system and stamp are in src/app/globals.css */
 .main {
   max-width: 720px;
   margin: 0 auto;
-  padding: 96px 24px 120px;
+  padding: var(--space-3xl) var(--space-lg) var(--section-gap-s);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-md);
   text-align: center;
 }
 
 .code {
-  margin: 8px 0 0;
+  margin: var(--space-xs) 0 0;
   font-size: 13px;
   color: var(--accent);
 }
@@ -32,6 +33,6 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  margin-top: 8px;
+  gap: var(--space-sm);
+  margin-top: var(--space-xs);
 }

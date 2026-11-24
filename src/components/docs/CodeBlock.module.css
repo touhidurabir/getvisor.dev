@@ -1,3 +1,4 @@
+/* Hallmark · checked · redesign: polish · the system and stamp are in src/app/globals.css */
 .block {
   position: relative;
   margin: 14px 0;
@@ -26,7 +27,7 @@
 }
 
 .prompt {
-  color: #8d9bae;
+  color: var(--code-muted);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -39,9 +40,9 @@
   min-width: 64px;
   padding: 0 10px;
   border-radius: 8px;
-  border: 1px solid #2c3b52;
-  background: #172232;
-  color: #d7e2ee;
+  border: 1px solid var(--code-line);
+  background: var(--code-raised);
+  color: var(--code-ink);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -49,11 +50,11 @@
 }
 
 .copy:hover {
-  border-color: #8d9bae;
+  border-color: var(--code-muted);
 }
 
 .copy:focus-visible {
-  outline: 2px solid #7ee0c3;
+  outline: 2px solid var(--code-focus);
   outline-offset: 2px;
 }
 

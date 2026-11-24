@@ -1,3 +1,5 @@
+/* Hallmark · checked · redesign: polish · the system and stamp are in src/app/globals.css */
+/* Hallmark · dismissed 62 · .enter is the selected result's decorative return mark, shown by aria-selected in CSS, not content waiting for a script */
 /* The header's search field: a button dressed as an input (Docs board). */
 .search {
   flex: 1 1 240px;
@@ -58,8 +60,8 @@
 /* ---------- dialog ---------- */
 
 .dialog {
-  width: min(640px, calc(100vw - 32px));
-  max-width: none;
+  width: calc(100% - 32px);
+  max-width: 640px;
   max-height: min(600px, calc(100dvh - 48px));
   margin: max(48px, 10vh) auto auto;
   padding: 0;
@@ -72,7 +74,7 @@
 }
 
 .dialog::backdrop {
-  background: rgba(6, 10, 16, 0.6);
+  background: var(--backdrop);
 }
 
 @media (max-width: 640px) {

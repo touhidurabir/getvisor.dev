@@ -1,3 +1,4 @@
+/* Hallmark · checked · redesign: polish · the system and stamp are in src/app/globals.css */
 /*
  * The docs home: getting started as a path (step cards), the everyday pages
  * with a peek at their screen, and the reference pages as compact rows.
@@ -99,10 +100,8 @@
 }
 
 .eyebrow {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -126,6 +125,11 @@
 
 .shotGrid {
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* An odd card out spans the row instead of standing alone on it. */
+.shotGrid > li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 
 .shotCard {
@@ -152,7 +156,7 @@
   border: 1px solid var(--line);
   border-bottom: 0;
   border-radius: 8px 8px 0 0;
-  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.45);
+  box-shadow: var(--thumb-shadow);
 }
 
 /* The popover is tall and narrow: centre it rather than stretch it. */

@@ -51,7 +51,6 @@ function PrevNext({ slug }: { slug?: string }) {
         <Link href={prev.href} className={styles.pn} rel="prev">
           <span className={styles.pnLabel}>Previous</span>
           <span className={styles.pnTitle}>
-            <span aria-hidden="true">← </span>
             {prev.title}
           </span>
         </Link>
@@ -63,7 +62,6 @@ function PrevNext({ slug }: { slug?: string }) {
           <span className={styles.pnLabel}>Next</span>
           <span className={styles.pnTitle}>
             {next.title}
-            <span aria-hidden="true"> →</span>
           </span>
         </Link>
       ) : null}

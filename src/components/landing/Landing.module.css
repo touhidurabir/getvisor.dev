@@ -1,0 +1,433 @@
+/* Hallmark · checked · redesign: full · the system and stamp are in src/app/globals.css */
+/*
+ * The landing page: a twelve-column canvas, capped at --container and centred,
+ * with sections that read as questions, each answered with a real screen.
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- type ---------- */
+
+.display {
+  margin: 0;
+  max-width: 12ch;
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.h2 {
+  margin: 0;
+  max-width: 18ch;
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.h3 {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lead {
+  margin: 0;
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: 1.45;
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+
+.body {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--ink2);
+  text-wrap: pretty;
+}
+
+.small {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--text-sm);
+  color: var(--ink3);
+}
+
+.body a,
+.small a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.body a:hover,
+.small a:hover {
+  color: var(--accent);
+}
+
+.body code {
+  font-size: 0.92em;
+  color: var(--ink);
+}
+
+/* A typographic link with a verb, inside an answer. */
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.more:hover {
+  color: var(--ink);
+}
+
+.actions,
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+
+/* ---------- a screenshot ---------- */
+
+.screen {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+
+/* The inset keyline sits above the picture, so light shots keep an edge on light paper. */
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  pointer-events: none;
+}
+
+.screen img {
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding-block: calc(var(--section-gap-s) / 2);
+}
+
+.sectionL {
+  padding-block: calc(var(--section-gap-l) / 2);
+}
+
+/* A change of paper, edge to edge. */
+.band {
+  padding-block: var(--section-gap-s);
+  margin-block: calc(var(--section-gap-s) / 2);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+/* ---------- hero (Settled: text on six columns, the popover on six) ---------- */
+
+.hero {
+  display: grid;
+  align-items: center;
+  min-height: min(calc(100svh - 112px), 820px);
+  padding-block: var(--space-2xl);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.heroText {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+.heroText .actions {
+  margin-top: var(--space-xs);
+}
+
+/* The popover open over Visor's main window, as it is on screen. */
+.heroStage {
+  display: grid;
+  grid-template-areas: "stage";
+  align-items: start;
+}
+
+.heroStage > * {
+  grid-area: stage;
+}
+
+.heroBack {
+  width: 92%;
+  margin-top: var(--space-3xl);
+}
+
+.popover {
+  justify-self: end;
+  width: clamp(260px, 25vw, 340px);
+  box-shadow: var(--shadow);
+}
+
+/* ---------- the tour: tabs over one screen ---------- */
+
+.tabs {
+  display: flex;
+  gap: var(--space-2xs);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--space-xl);
+  scrollbar-width: none;
+}
+
+.tab {
+  flex: none;
+  min-height: 48px;
+  padding: 0 var(--space-md);
+  border: 0;
+  background: transparent;
+  color: var(--ink3);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: inset 0 -2px 0 transparent;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    box-shadow var(--dur-micro) var(--ease-out);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--gap-columns);
+  align-items: center;
+}
+
+.panel[hidden] {
+  display: none;
+}
+
+.panelText {
+  display: grid;
+  gap: var(--space-md);
+  font-size: 17px;
+  color: var(--ink2);
+}
+
+.panelText p {
+  margin: 0;
+}
+
+/* ---------- a split: text on five columns, the screen on seven ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.splitFlip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.splitText {
+  display: grid;
+  gap: var(--space-lg);
+  justify-items: start;
+}
+
+/* ---------- before and after: the error beside Doctor ---------- */
+
+.before,
+.after {
+  margin: 0;
+  display: grid;
+  gap: var(--space-sm);
+  width: 100%;
+}
+
+.before figcaption,
+.after figcaption {
+  font-size: var(--text-sm);
+  color: var(--ink3);
+}
+
+.terminal {
+  margin: 0;
+  padding: var(--space-lg);
+  border-radius: 12px;
+  background: var(--code);
+  color: var(--code-ink);
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.prompt {
+  color: var(--code-muted);
+}
+
+/* ---------- what's next: three across, parted by hairlines ---------- */
+
+.next {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-xl) var(--gap-columns);
+}
+
+.nextItem {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line);
+}
+
+.planned,
+.later {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.planned {
+  color: var(--accent);
+}
+
+.later {
+  color: var(--ink3);
+}
+
+/* ---------- questions: the head held beside the rows ---------- */
+
+.rowsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--space-lg) var(--gap-columns);
+  align-items: start;
+}
+
+.rowsHead {
+  display: grid;
+  gap: var(--space-md);
+  position: sticky;
+  top: var(--space-lg);
+}
+
+/* ---------- the close: downloads beside one last screen ---------- */
+
+.close {
+  padding-bottom: var(--section-gap-s);
+}
+
+.close .split {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+}
+
+.platforms {
+  display: grid;
+  width: 100%;
+}
+
+.platform {
+  display: grid;
+  gap: var(--space-sm);
+  padding-block: var(--space-lg);
+  border-top: 1px solid var(--line);
+}
+
+.platform .buttons {
+  margin-block: var(--space-2xs);
+}
+
+/* ---------- narrow screens: everything stacks in reading order ---------- */
+
+@media (max-width: 60rem) {
+  .hero {
+    min-height: 0;
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .heroGrid,
+  .panel,
+  .split,
+  .splitFlip,
+  .close .split,
+  .rowsLayout,
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .heroBack {
+    display: none;
+  }
+
+  .popover {
+    justify-self: start;
+    width: min(320px, 100%);
+  }
+
+  /* The text comes before its screen. */
+  .splitFlip .splitText {
+    order: -1;
+  }
+
+  .rowsHead {
+    position: static;
+  }
+}
