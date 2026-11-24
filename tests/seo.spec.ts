@@ -78,3 +78,10 @@ test("robots.txt lets every crawler in and points to the sitemap", () => {
   expect(robots).not.toMatch(/Disallow:\s*\//);
   expect(robots).toContain("Sitemap: https://getvisor.dev/sitemap.xml");
 });
+
+test("security.txt names a contact and hasn't expired", () => {
+  const txt = readFileSync(path.join(OUT, ".well-known", "security.txt"), "utf8");
+  expect(txt).toContain("Contact: mailto:security@getvisor.dev");
+  const expires = new Date(txt.match(/^Expires: (.+)$/m)?.[1] ?? "");
+  expect(expires.getTime()).toBeGreaterThan(Date.now());
+});

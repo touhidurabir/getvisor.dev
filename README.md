@@ -76,6 +76,8 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
 - For AI tools: `/llms.txt` (a map of the docs), `/llms-full.txt` (every page
   in one file) and `/docs/<slug>/index.md` (each page as Markdown, linked from
   its head), all built from the `.mdx` files by `src/docs/markdown.ts`
+- `/.well-known/security.txt` (RFC 9116): where to report a security problem;
+  its expiry is a year from the build, so every deploy renews it
 - `tests/`: the Playwright tests
 
 ## Docs
