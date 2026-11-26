@@ -26,6 +26,9 @@ export function Nav() {
           <Link href="/#features">Features</Link>
           <Link href={docs.home}>Docs</Link>
           <Link href="/#faq">FAQ</Link>
+          <a href={site.links.source} target="_blank" rel="noopener noreferrer">
+            GitHub<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
         <ThemeSwitch />
         <Link className="btn btn-primary" href="/#download">

@@ -1,14 +1,12 @@
 /**
  * Links and facts that are not live yet.
  *
- * The downloads and links stay null while the source repository is private:
- * release files there only open for collaborators. Set them when it goes
- * public, and the site picks them up:
+ * The downloads stay null while the source repository is private: release
+ * files there only open for collaborators. Set them when it goes public, and
+ * the site picks them up:
  *  - a null download renders as a disabled-looking "Coming soon";
  *  - a null footer link renders as plain text instead of a link;
  *  - the version chip reads "beta" until `version` is set.
- *
- * The source repository is private, so there are no GitHub links yet.
  */
 
 export type Downloads = {
@@ -31,9 +29,12 @@ export type SiteConfig = {
   version: string | null;
   downloads: Downloads;
   links: {
+    /** The GitHub repository, linked from the header. */
+    source: string;
     changelog: string | null;
     reportProblem: string | null;
     security: string | null;
+    contributing: string | null;
   };
 };
 
@@ -48,9 +49,11 @@ export const site: SiteConfig = {
     linuxRpm: null,
   },
   links: {
-    changelog: null,
-    reportProblem: null,
-    security: null,
+    source: "https://github.com/touhidurabir/visor",
+    changelog: "https://github.com/touhidurabir/visor/blob/main/CHANGELOG.md",
+    reportProblem: "https://github.com/touhidurabir/visor/issues/new/choose",
+    security: "https://github.com/touhidurabir/visor/blob/main/SECURITY.md",
+    contributing: "https://github.com/touhidurabir/visor/blob/main/CONTRIBUTING.md",
   },
 };
 

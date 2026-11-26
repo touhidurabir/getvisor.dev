@@ -117,14 +117,15 @@ These are still placeholders in `src/site.config.ts`:
   show `[VERSION]` (for example `Visor-[VERSION]-universal.dmg`);
 - every download (`macDmg`, `linuxAppImage`, `linuxDeb`, `linuxRpm`) is
   `null`, so the download buttons read "Coming with the beta";
-- `links.changelog`, `links.reportProblem` and `links.security` are `null`, so
-  the footer shows them as plain text;
 - `url` is `https://getvisor.dev`; it feeds the canonical links, the share
   cards, the sitemap and `robots.txt`, so change it if the site moves.
 
-Outside the config: there are no source code links yet ("Source code: soon" in
-the footer, "Open source soon" in the copy), and the Linux docs say the Linux
-build arrives with the beta.
+The links in `src/site.config.ts` point to the Visor repository on GitHub: the
+header's GitHub link (it opens in a new tab), and the footer's Changelog,
+Report a problem, Security and Contribute. The repository is still private, so
+they only open for collaborators until it goes public. The copy still says
+"Open source soon", and the Linux docs say the Linux build arrives with the
+beta.
 
 ## Deployment
 
