@@ -39,7 +39,35 @@ brew install supervisor
 brew services start supervisor
 ```
 
-[Doctor](/docs/doctor/) checks all of this on first run and tells you what’s missing. It shows these commands; it never runs them for you.
+Homebrew’s supervisord keeps its files under Homebrew’s folder: `/opt/homebrew` on Apple Silicon, `/usr/local` on Intel (`brew --prefix` prints yours).
+
+<Table caption="Where Homebrew’s supervisord keeps its files" head={["What", "Where"]}>
+  <tr><td>The main config</td><td>`$(brew --prefix)/etc/supervisord.conf`</td></tr>
+  <tr><td>Program configs</td><td>`$(brew --prefix)/etc/supervisor.d/*.ini`</td></tr>
+  <tr><td>The socket</td><td>`$(brew --prefix)/var/run/supervisor.sock`</td></tr>
+  <tr><td>supervisord’s log</td><td>`$(brew --prefix)/var/log/supervisord.log`</td></tr>
+</Table>
+
+A program config is a short `.ini` file in that folder. For example, a Laravel queue worker:
+
+```ini
+[program:acme-queue]
+command=php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+directory=/Users/you/Sites/acme
+autorestart=true
+stopwaitsecs=3600
+```
+
+Load the new file into supervisord, then check that it’s running:
+
+```sh
+supervisorctl update
+supervisorctl status
+```
+
+Visor does the same from **Add new**, with templates for Laravel and other programs. See [Program configs](/docs/configs/).
+
+[Doctor](/docs/doctor/) checks all of this on first run and tells you what’s missing. It shows these commands; it never runs them for you. If Visor still can’t reach supervisord, see [Troubleshooting](/docs/troubleshooting/).
 
 ## Update or remove Visor
 

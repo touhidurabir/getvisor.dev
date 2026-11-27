@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useRef, useState } from "react";
 import type { ShotName } from "@/docs/shots";
 import { Screen } from "./Screen";
@@ -10,6 +11,8 @@ type Moment = {
   shot: ShotName;
   alt: string;
   text: string[];
+  /** The docs page that covers it, and the link's words. */
+  more: { href: string; label: string };
 };
 
 const moments: Moment[] = [
@@ -21,6 +24,7 @@ const moments: Moment[] = [
       "The menu-bar icon shows when something is starting, failing or stuck in a crash loop. One click starts, stops or restarts it, or sends it a signal, and each menu shows the supervisorctl command it stands for.",
       "Follow stdout and stderr as they’re written, with errors and warnings marked. Pause, search, clear or save them, with rotation handled for you.",
     ],
+    more: { href: "/docs/processes/", label: "Read about processes and logs" },
   },
   {
     tab: "Configs",
@@ -29,13 +33,16 @@ const moments: Moment[] = [
     text: [
       "Every program and every line explained, straight from the file. No AI, no guessing, and the paths it points to are checked on disk.",
       "Add, edit, copy, import or remove a program config. Visor checks it, shows the diff, keeps a backup and applies it the way supervisorctl update does.",
+      "Start from a template for a Laravel queue worker, Laravel Horizon, the Laravel scheduler, a Node app or any script.",
     ],
+    more: { href: "/docs/configs/", label: "Read about configs" },
   },
   {
     tab: "CPU and memory",
     shot: "resources",
     alt: "The Resources card: a worker’s CPU and memory now, with the peak and average over the last hour, and a chart of the hour",
     text: ["See what each process uses with the workers it starts, now and over the last hour."],
+    more: { href: "/docs/processes/#cpu-and-memory", label: "Read about CPU and memory" },
   },
   {
     tab: "Issues",
@@ -44,12 +51,14 @@ const moments: Moment[] = [
     text: [
       "Hear about a fatal start, an unexpected exit or a crash loop as it happens, with every issue kept in one list.",
     ],
+    more: { href: "/docs/issues/", label: "Read about issues" },
   },
   {
     tab: "Activity",
     shot: "activity",
     alt: "The Activity page: today’s changes, each marked By Visor or Outside Visor",
     text: ["A record of who changed what: Visor, someone outside it, or an AI tool."],
+    more: { href: "/docs/activity/", label: "Read about Activity" },
   },
 ];
 
@@ -81,7 +90,10 @@ export function Features() {
           <h2 id="features-title" className={`disp ${styles.h2}`}>
             What does Visor show you?
           </h2>
-          <p className={styles.lead}>Everything supervisorctl does, and the parts it doesn’t.</p>
+          <p className={styles.lead}>
+            Everything supervisorctl does, and the parts it doesn’t, for whatever supervisord runs: Laravel
+            queue workers and Horizon, Celery, Gunicorn or Node apps.
+          </p>
         </div>
 
         <div role="tablist" aria-label="What Visor shows" className={styles.tabs}>
@@ -119,6 +131,9 @@ export function Features() {
               {m.text.map((t) => (
                 <p key={t}>{t}</p>
               ))}
+              <Link className={styles.more} href={m.more.href}>
+                {m.more.label}
+              </Link>
             </div>
             <Screen name={m.shot} alt={m.alt} sizes="(min-width: 60rem) 864px, 100vw" />
           </div>

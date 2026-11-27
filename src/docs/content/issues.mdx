@@ -54,3 +54,5 @@ In [Settings](/docs/settings/), **Send notifications** turns them all off, and f
 A crash loop is a process that keeps dying and coming back. Visor counts the restarts supervisord makes on its own, and opens an issue after 5 within 10 minutes. Change both numbers under **Open a crash-loop issue after** in Settings: from 2 to 100 restarts, within 1 minute to 24 hours.
 
 Restarts you ask for don’t count, and neither do restarts after someone stops a process on purpose with supervisorctl. While the loop goes on, the same issue counts each new restart instead of opening another.
+
+To find out why a program won’t start, see [Troubleshooting](/docs/troubleshooting/).

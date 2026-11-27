@@ -59,6 +59,8 @@ test("llms.txt links every docs page and llms-full.txt holds them", () => {
   }
   // Components are turned into Markdown, not left as JSX.
   expect(full).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
+  // Shell lines starting with "export" stay in code blocks.
+  expect(full).toContain("export VISOR_TOKEN=<token>\ncodex mcp add visor");
   // A Note's body stays inside its blockquote.
   expect(full).toContain("> **The AppImage on Ubuntu 23.10 and later**\n>\n> Ubuntu 23.10 and later");
 });
@@ -87,4 +89,14 @@ test("security.txt names a contact and hasn't expired", () => {
   expect(txt).toContain("Policy: https://github.com/touhidurabir/visor/security/policy");
   const expires = new Date(txt.match(/^Expires: (.+)$/m)?.[1] ?? "");
   expect(expires.getTime()).toBeGreaterThan(Date.now());
+});
+
+test("each docs page shares its own card, and the home page the main one", () => {
+  expect(html("/")).toContain('<meta property="og:image" content="https://getvisor.dev/og.png"/>');
+  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+    const page = html(route);
+    expect(page, route).toContain(`<meta property="og:image" content="https://getvisor.dev${route}og.png"/>`);
+    expect(page, route).toContain('<meta property="og:type" content="article"/>');
+    expect(readFileSync(path.join(OUT, route, "og.png")).subarray(1, 4).toString(), route).toBe("PNG");
+  }
 });

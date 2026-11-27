@@ -21,6 +21,8 @@ next-env.d.ts
 !/public/**/*.png
 # Route folders that draw the share image and the home-screen icon.
 !/src/app/og.png/
+!/src/app/og.png/*.png
+!/src/app/docs/\[slug\]/og.png/
 !/src/app/apple-touch-icon.png/
 
 # debug
