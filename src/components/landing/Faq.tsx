@@ -7,7 +7,7 @@ import styles from "./Faq.module.css";
 const questions = [
   {
     q: "Is Visor free?",
-    a: "Yes, with no account and no paid tier. The source code goes public under the AGPL-3.0 licence soon.",
+    a: "Yes, with no account and no paid tier. It’s open source, under the GNU AGPL-3.0.",
   },
   {
     q: "Does it replace supervisord or supervisorctl?",
@@ -15,7 +15,7 @@ const questions = [
   },
   {
     q: "Will it change my supervisord.conf?",
-    a: "No. Visor edits program configs in your include folder, shows you the diff and keeps a backup. It never edits the [supervisord] section.",
+    a: "No. Visor never edits supervisord.conf. It only writes the program configs in your include folder, after showing you the diff, and keeps a backup.",
   },
   {
     q: "Does it need anything installed next to supervisord?",
@@ -31,7 +31,7 @@ const questions = [
   },
   {
     q: "Why does macOS warn me when I open it?",
-    a: "The beta isn’t signed with an Apple Developer ID yet. Open it once from System Settings › Privacy & Security, and macOS remembers your choice.",
+    a: "Visor isn’t signed by Apple yet. Open it once from System Settings › Privacy & Security, and macOS remembers your choice.",
   },
 ];
 

@@ -59,6 +59,8 @@ test("llms.txt links every docs page and llms-full.txt holds them", () => {
   }
   // Components are turned into Markdown, not left as JSX.
   expect(full).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
+  // A Note's body stays inside its blockquote.
+  expect(full).toContain("> **The AppImage on Ubuntu 23.10 and later**\n>\n> Ubuntu 23.10 and later");
 });
 
 test("each docs page has a Markdown copy, linked from its head", () => {
@@ -81,7 +83,8 @@ test("robots.txt lets every crawler in and points to the sitemap", () => {
 
 test("security.txt names a contact and hasn't expired", () => {
   const txt = readFileSync(path.join(OUT, ".well-known", "security.txt"), "utf8");
-  expect(txt).toContain("Contact: mailto:security@getvisor.dev");
+  expect(txt).toContain("Contact: https://github.com/touhidurabir/visor/security/advisories/new");
+  expect(txt).toContain("Policy: https://github.com/touhidurabir/visor/security/policy");
   const expires = new Date(txt.match(/^Expires: (.+)$/m)?.[1] ?? "");
   expect(expires.getTime()).toBeGreaterThan(Date.now());
 });

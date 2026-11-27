@@ -20,22 +20,26 @@ Every process, config and the server has a ⋯ menu. Each item shows the matchin
 
 <Table caption="Action menus" head={["Menu", "Items"]}>
   <tr><td>Process</td><td>Start, Stop, Restart, Send signal…, View logs, Clear logs (running processes only), Copy PID</td></tr>
-  <tr><td>Config file</td><td>Start all in file, Stop all in file, Restart all in file, Open / edit config, Describe, Reveal in Finder (**Download a copy** on a server), Open log in editor, Apply changes, Remove from supervisor</td></tr>
+  <tr><td>Config file</td><td>Start all in file, Stop all in file, Restart all in file, Open / edit config (**Open config** on a server), Describe, Reveal in Finder (**Download a copy** on a server), Open log in editor (not on a server), Load into supervisord (when it hasn’t loaded the file), Apply changes, Remove from supervisor</td></tr>
   <tr><td>Server</td><td>Check for changes, Apply all changes, View supervisord log, Restart supervisord, Shut down supervisord, Server settings</td></tr>
 </Table>
 
-**Remove from supervisor** stops the file’s processes and removes them from supervisord. The file isn’t deleted: it moves to Visor’s backups folder, and **Undo** or **Restore** brings it back. Restarting or shutting down supervisord asks first, because it stops every process.
+When supervisord hasn’t loaded a file yet, for example one added outside Visor, its programs show as *Not loaded* rows with a **Load** button. The file’s menu then has **Load into supervisord**, and Start all in file becomes **Load and start all in file**. The config’s page shows a banner with **Load** too.
+
+**Remove from supervisor** stops the file’s processes and removes them from supervisord. On this computer the file isn’t deleted: it moves to Visor’s backups folder. On a server, Visor deletes the file there and keeps a copy in its backups on this computer. Either way, **Undo** or **Restore** brings it back. Restarting or shutting down supervisord asks first, because it stops every process.
 
 ## CPU and memory
 
 The **Usage** column shows each process’s CPU and memory, such as *4.1 % · 182 MB*. 100 % is one core, and memory is resident memory. Both count the children a process starts, such as Horizon’s workers or the program behind an `sh -c`. Wide windows add a small chart of the last 10 minutes of CPU.
 
 - *…* means the CPU figure comes with the next sample.
-- *–* means the process isn’t running, or can’t be measured (on macOS, another user’s process).
+- *–* means the process isn’t running, or can’t be measured: on macOS, another user’s process; on a server mounted with `hidepid`, a process the SSH user isn’t allowed to see.
+
+Memory counts pages shared between processes once per process, as `top` does, so a program that forks workers, such as PHP-FPM or Gunicorn, shows more than it really uses. On macOS, when Visor can’t read a process, the processes it started are left out too, even ones Visor could read.
 
 Visor samples every 10 seconds and keeps the last hour in memory. Nothing is written to disk. On a server it reads `/proc` over the connection, with nothing installed. A worker started through Docker shows the Docker client’s figures, not the container’s.
 
-A config’s Overview has a **Resources** card: each process’s CPU and memory now, the hour’s peak and average, and a one-hour chart of either. A gap in the chart is time the process wasn’t running.
+A config’s Overview has a **Resources** card: each process’s CPU and memory now, and the hour’s peak and average. Under them, two one-hour charts, **CPU %** and **Memory**, show one process; with more than one, pick it in the **Chart** select. A gap in a chart is time the process wasn’t running.
 
 <Shot name="resources" alt="The Resources card on a config’s Overview: app-queue’s CPU and memory now, with the peak and average over the last hour, and a chart of CPU over the hour" />
 
@@ -54,7 +58,8 @@ Logs follow live: new lines appear as the process writes them.
 - **stdout** and **stderr** switch streams.
 - **Pause** holds the view while new lines wait, as in *Paused · 12 new lines waiting*. **Resume** shows them.
 - **Search log** (<kbd>⌘F</kbd>) highlights matches and counts them in the lines the tab has loaded. With **Search the whole log file** on in [Settings](/docs/settings/), **Search the whole file** reads all of it, newest first.
-- **Save…** saves the log to a file. **Open in editor** opens the log file itself.
+- Lines are coloured by level. Level chips, such as **Errors** and **Warnings** with their counts, show only the lines of the levels you pick.
+- **Save…** saves the log to a file. **Open in editor** opens the log file itself, on this computer only.
 - **Clear** empties both the stdout and stderr logs of a running process, after you confirm. It can’t be undone.
 
 When a log is cleared or rotated, a line in the view says so and Visor carries on from the new file. If a process writes faster than Visor reads, a line marks the gap. A stream with no log file in the config shows why there’s nothing to see.

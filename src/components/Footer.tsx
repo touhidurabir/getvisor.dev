@@ -24,7 +24,7 @@ export function Footer() {
             .
           </p>
           <p className={styles.muted}>For macOS and Linux, and your servers over SSH.</p>
-          <p className={styles.muted}>Open source soon, under the GNU AGPL-3.0.</p>
+          <p className={styles.muted}>Open source, under the GNU AGPL-3.0.</p>
         </div>
         <div className={styles.main}>
           <p className={`disp ${styles.statement}`}>
@@ -46,9 +46,9 @@ export function Footer() {
             </nav>
             <nav aria-label="Project" className={styles.col}>
               <span className={styles.label}>Project</span>
-              <span className={styles.muted}>Source code: soon</span>
               <MaybeLink href={site.links.reportProblem}>Report a problem</MaybeLink>
               <MaybeLink href={site.links.security}>Security</MaybeLink>
+              <MaybeLink href={site.links.contributing}>Contribute</MaybeLink>
             </nav>
           </div>
         </div>

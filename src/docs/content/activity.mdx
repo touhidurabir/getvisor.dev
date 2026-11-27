@@ -8,7 +8,9 @@ Each change is marked:
 
 - **By Visor**: you, from Visor’s window or the menu-bar popover.
 - **Outside Visor**: `supervisorctl`, a deploy script, another person, or supervisord itself. supervisord doesn’t say who made a change, so Visor can only tell it wasn’t Visor.
-- **via Claude Code** (or another AI tool’s name), for a change an AI tool made through [Visor’s MCP server](/docs/mcp/).
+- **via Claude Code** (or another AI tool’s name, such as Codex, OpenCode or Cursor), for a change an AI tool made through [Visor’s MCP server](/docs/mcp/).
+
+Visor names the tool for a change that comes within about 15 seconds of that tool changing the same process or config. So a change you make by hand in that time can show the tool’s name. It is always a tool you connected yourself.
 
 Changes are grouped by day, newest first. Filter them by who (**All**, **Outside Visor** or **By Visor**), by kind and by process. **Open config** takes you to the config’s page.
 

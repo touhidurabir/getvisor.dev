@@ -39,7 +39,7 @@ supervisord not answering is about every config, so it notifies you whatever you
 
 ## Notifications
 
-A notification names the process and what happened: *mailer can’t start*, *mailer exited unexpectedly*, *mailer keeps restarting* or *supervisord isn’t responding*. A severity mark comes first. The line under it gives the config file and the reason, for a repeat with a count such as *the 3rd time in 10 minutes*.
+A notification names the process and what happened: *mailer can’t start*, *mailer exited unexpectedly*, *mailer keeps restarting* or *supervisord isn’t responding*. When supervisord turns down the password, it says *supervisord wants a password*; when a server’s SSH connection dropped, *Can’t reach the server over SSH*. A severity mark comes first. The line under it gives the config file and the reason, for a repeat with a count such as *the 3rd time in 10 minutes*.
 
 Visor shows at most one banner a minute for the same process and kind, so a flapping process doesn’t flood you. Every notification also goes into Visor’s own list: the bell in the sidebar and the popover, with **Unread**, **All** and **Mark all as read**.
 

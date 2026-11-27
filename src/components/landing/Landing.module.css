@@ -368,23 +368,21 @@
   top: var(--space-lg);
 }
 
-/* ---------- the close: downloads beside one last screen ---------- */
+/* ---------- the close: the downloads, macOS and Linux side by side ---------- */
 
 .close {
   padding-bottom: var(--section-gap-s);
 }
 
-.close .split {
-  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-}
-
 .platforms {
   display: grid;
-  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--gap-columns);
 }
 
 .platform {
   display: grid;
+  align-content: start;
   gap: var(--space-sm);
   padding-block: var(--space-lg);
   border-top: 1px solid var(--line);
@@ -392,6 +390,17 @@
 
 .platform .buttons {
   margin-block: var(--space-2xs);
+}
+
+.checksums {
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line);
+  max-width: none;
+}
+
+.small code {
+  font-size: 0.92em;
+  color: var(--ink2);
 }
 
 /* ---------- narrow screens: everything stacks in reading order ---------- */
@@ -406,7 +415,7 @@
   .panel,
   .split,
   .splitFlip,
-  .close .split,
+  .platforms,
   .rowsLayout,
   .next {
     grid-template-columns: minmax(0, 1fr);

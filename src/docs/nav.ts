@@ -34,8 +34,8 @@ export const docGroups: DocGroup[] = [
         title: "Install on macOS",
         metaTitle: "Install Visor and supervisord on macOS",
         description:
-          "Install Visor on macOS 13 or later, open the unsigned beta the first time, check the download and set up supervisord.",
-        summary: "Download Visor, open the unsigned beta the first time and set up supervisord.",
+          "Install Visor on macOS 13 or later, open it past Gatekeeper the first time, check the download and set up supervisord.",
+        summary: "Download Visor, open it the first time and set up supervisord.",
       },
       {
         slug: "install-linux",
@@ -71,8 +71,8 @@ export const docGroups: DocGroup[] = [
         title: "Processes and logs",
         metaTitle: "supervisord processes and live logs",
         description:
-          "Start, stop and restart supervisord processes from the dashboard, follow their stdout and stderr live, and see each program’s history of state changes.",
-        summary: "The dashboard, the ⋯ menus, a config’s page, live logs and state history.",
+          "Start, stop and restart supervisord processes, see their CPU and memory, follow their stdout and stderr live, and see each program’s history of state changes.",
+        summary: "The dashboard, CPU and memory, the ⋯ menus, a config’s page, live logs and state history.",
       },
       {
         slug: "remote-servers",

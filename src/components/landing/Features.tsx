@@ -18,8 +18,8 @@ const moments: Moment[] = [
     shot: "dashboard",
     alt: "Visor’s dashboard: a health line, then each config file with its processes, their state, CPU and memory, how long, PID and a Watch bell; failing rows are tinted red",
     text: [
-      "The menu-bar icon shows when something is starting, failing or stuck in a crash loop. One click starts, stops or restarts it.",
-      "Follow stdout and stderr as they’re written. Pause, search, clear or save them, with rotation handled for you.",
+      "The menu-bar icon shows when something is starting, failing or stuck in a crash loop. One click starts, stops or restarts it, or sends it a signal, and each menu shows the supervisorctl command it stands for.",
+      "Follow stdout and stderr as they’re written, with errors and warnings marked. Pause, search, clear or save them, with rotation handled for you.",
     ],
   },
   {
@@ -28,7 +28,7 @@ const moments: Moment[] = [
     alt: "A config open in Visor’s editor, with each line explained in plain English beside it and the save bar at the bottom",
     text: [
       "Every program and every line explained, straight from the file. No AI, no guessing, and the paths it points to are checked on disk.",
-      "Add, edit, copy or remove a program config. Visor checks it, shows the diff, keeps a backup and applies it the way supervisorctl update does.",
+      "Add, edit, copy, import or remove a program config. Visor checks it, shows the diff, keeps a backup and applies it the way supervisorctl update does.",
     ],
   },
   {
@@ -49,7 +49,7 @@ const moments: Moment[] = [
     tab: "Activity",
     shot: "activity",
     alt: "The Activity page: today’s changes, each marked By Visor or Outside Visor",
-    text: ["A record of who changed what, inside or outside Visor."],
+    text: ["A record of who changed what: Visor, someone outside it, or an AI tool."],
   },
 ];
 

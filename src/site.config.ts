@@ -1,14 +1,11 @@
 /**
- * Links and facts that are not live yet.
+ * The release, its downloads and the project links.
  *
- * The downloads and links stay null while the source repository is private:
- * release files there only open for collaborators. Set them when it goes
- * public, and the site picks them up:
- *  - a null download renders as a disabled-looking "Coming soon";
- *  - a null footer link renders as plain text instead of a link;
- *  - the version chip reads "beta" until `version` is set.
- *
- * The source repository is private, so there are no GitHub links yet.
+ * Everything points at the Visor repository on GitHub. Until that repository
+ * is public, these URLs return 404 for anyone but its collaborators; they
+ * don't change when it goes public. The download URLs name the version, so
+ * update them with `version` on each release. A null download renders as a
+ * "Coming soon" placeholder, and a null footer link as plain text.
  */
 
 export type Downloads = {
@@ -27,30 +24,40 @@ export type SiteConfig = {
   url: string;
   /** Who makes Visor: the footer credit, the author meta tag and the structured data. */
   maker: { name: string; url: string };
-  /** Shown in the nav chip, for example "v0.1.0-beta.1". */
+  /** Shown in the nav chip and filled into file names in the docs, for example "v1.0.0". */
   version: string | null;
   downloads: Downloads;
   links: {
+    /** The GitHub repository, linked from the header. */
+    source: string;
+    /** The release the downloads come from, with each file's checksum. */
+    release: string;
     changelog: string | null;
     reportProblem: string | null;
     security: string | null;
+    contributing: string | null;
   };
 };
+
+const RELEASE = "https://github.com/touhidurabir/visor/releases/download/v1.0.0";
 
 export const site: SiteConfig = {
   url: "https://getvisor.dev",
   maker: { name: "Touhidur Rahman", url: "https://github.com/touhidurabir" },
-  version: "v0.1.0-beta.2",
+  version: "v1.0.0",
   downloads: {
-    macDmg: null,
-    linuxAppImage: null,
-    linuxDeb: null,
-    linuxRpm: null,
+    macDmg: `${RELEASE}/Visor-1.0.0-universal.dmg`,
+    linuxAppImage: `${RELEASE}/Visor-1.0.0-x86_64.AppImage`,
+    linuxDeb: `${RELEASE}/visor_1.0.0_amd64.deb`,
+    linuxRpm: `${RELEASE}/visor-1.0.0-1.x86_64.rpm`,
   },
   links: {
-    changelog: null,
-    reportProblem: null,
-    security: null,
+    source: "https://github.com/touhidurabir/visor",
+    release: "https://github.com/touhidurabir/visor/releases/tag/v1.0.0",
+    changelog: "https://github.com/touhidurabir/visor/blob/main/CHANGELOG.md",
+    reportProblem: "https://github.com/touhidurabir/visor/issues/new/choose",
+    security: "https://github.com/touhidurabir/visor/security/policy",
+    contributing: "https://github.com/touhidurabir/visor/blob/main/CONTRIBUTING.md",
   },
 };
 

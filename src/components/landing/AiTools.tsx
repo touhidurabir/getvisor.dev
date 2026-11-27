@@ -16,7 +16,7 @@ export function AiTools() {
             Can my AI tools help?
           </h2>
           <p className={styles.lead}>
-            An MCP server for Claude Code, Codex and Cursor. You choose what each machine allows,
+            An MCP server with 26 tools for Claude Code, Codex and Cursor. You choose what each machine allows,
             and Visor asks before changes.
           </p>
           <p className={styles.body}>

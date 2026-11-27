@@ -12,7 +12,8 @@ export function GET() {
   const expires = new Date(Date.now() + YEAR_MS);
   expires.setUTCHours(0, 0, 0, 0);
   const body = [
-    "Contact: mailto:security@getvisor.dev",
+    "Contact: https://github.com/touhidurabir/visor/security/advisories/new",
+    "Policy: https://github.com/touhidurabir/visor/security/policy",
     `Expires: ${expires.toISOString()}`,
     "Preferred-Languages: en",
     `Canonical: ${new URL("/.well-known/security.txt", site.url)}`,

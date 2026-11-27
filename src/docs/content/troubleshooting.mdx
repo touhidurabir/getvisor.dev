@@ -55,11 +55,13 @@ On Linux, leave out `--apple-use-keychain`. Visor only blames the passphrase whe
 
 ## A changed host key
 
-Visor refuses a server whose host key changed since you trusted it, because that is what a man-in-the-middle looks like. If the server was rebuilt or its key was replaced on purpose, run the command Visor shows to remove the old key, such as:
+Visor refuses a server whose host key changed since you trusted it, because that is what a man-in-the-middle looks like. If the server was rebuilt or its key was replaced on purpose, run the command Visor shows to remove the old key. It names the file that holds the old key, with its full path, such as:
 
 ```sh
-ssh-keygen -R 'staging.example.com' -f '~/.ssh/known_hosts'
+ssh-keygen -R 'staging.example.com' -f '/Users/you/.ssh/known_hosts'
 ```
+
+The old key can be in your own `~/.ssh/known_hosts` or in Visor’s list of keys you trusted, `known_hosts` in its data folder (`~/Library/Application Support/Visor` on macOS, `~/.config/Visor` on Linux). Visor shows the right one.
 
 Then connect again and check the new fingerprint before you trust it.
 
@@ -69,6 +71,25 @@ The issue says *this user isn’t allowed to open its socket (permission denied)
 
 ## macOS says Visor can’t be opened
 
-The beta isn’t signed with an Apple Developer ID yet, so macOS stops it the first time. Open System Settings › Privacy & Security, scroll to Security, and click **Open Anyway** next to Visor. You only do this once.
+Visor isn’t signed by Apple yet, so the first time you open it, macOS says it can’t check it for malicious software. Open it once in one of these ways, and macOS remembers your choice:
+
+- On macOS 15 and later, choose **Done**, then open System Settings › Privacy & Security, scroll to *“Visor” was blocked*, click **Open Anyway** and confirm.
+- On macOS 13 and 14, Control-click Visor in Applications, choose **Open**, then **Open** again.
+- Or remove the quarantine flag in Terminal:
+
+  ```sh
+  xattr -dr com.apple.quarantine /Applications/Visor.app
+  ```
 
 If Doctor says *Move Visor to Applications first*, quit Visor, drag it into Applications and open it from there. Run from the disk image or Downloads, it can’t open when you log in.
+
+## Known limits
+
+A few things don’t work everywhere yet:
+
+- A supervisord run by another user, such as `deploy`, can’t be managed in this computer’s tab. Add it as a server instead: **Remote servers** › **Add a server**, with host `localhost` and user `deploy`.
+- If you turn off Visor’s notifications in macOS, nothing is lost: the bell in the sidebar and the popover still show what’s unread.
+- On Wayland, the desktop decides where the popover opens, so it can’t sit under the tray icon.
+- Workers started through Docker show the Docker client’s CPU and memory, not the container’s.
+
+The full list is in Visor’s [known issues](https://github.com/touhidurabir/visor/blob/main/docs/known-issues.md).
