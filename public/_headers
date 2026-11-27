@@ -1,4 +1,5 @@
-# Response headers for Cloudflare Pages (https://developers.cloudflare.com/pages/configuration/headers/).
+# Response headers for Cloudflare Workers Static Assets
+# (https://developers.cloudflare.com/workers/static-assets/headers/).
 # Other static hosts ignore this file.
 
 /*
@@ -15,10 +16,3 @@
 # Screenshots keep their names when they are retaken: cache for a day.
 /docs/shots/*
   Cache-Control: public, max-age=86400
-
-# Keep preview and *.pages.dev copies out of search results; only
-# getvisor.dev should be indexed.
-https://:project.pages.dev/*
-  X-Robots-Tag: noindex
-https://:version.:project.pages.dev/*
-  X-Robots-Tag: noindex

@@ -123,4 +123,6 @@ collaborators; the URLs don't change when it goes public.
 
 ## Deployment
 
-Not set up yet; it comes later. For now the site is built and checked locally.
+The site runs on Cloudflare Workers at https://getvisor.dev. Every push to
+`main` that passes CI deploys it. [DEPLOYMENT.md](DEPLOYMENT.md) has the setup,
+deploying and rolling back by hand, and the live-site checks.
