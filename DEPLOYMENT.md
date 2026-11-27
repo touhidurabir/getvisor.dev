@@ -120,9 +120,15 @@ the hostname to have no other A, AAAA or CNAME record.
 ### 3. Auto-deploy from GitHub Actions
 
 1. Cloudflare › **My Profile** › **API Tokens** › **Create Token** › template
-   **Edit Cloudflare Workers**:
-   - **Account Resources**: include your account;
-   - **Zone Resources**: include the zone `getvisor.dev`;
+   **Edit Cloudflare Workers**. Keep the template's permissions, and narrow
+   where they apply:
+   - **Zone policy** (pencil): **Workers Routes Write** on the specific zone
+     `getvisor.dev` only;
+   - **Account policy** (pencil): your own account only;
+   - **User policy**: leave as it is;
+   - **Token expiration**: 1 year, with a reminder to replace it;
+   - **Client IP address filtering**: leave empty, because GitHub's runners
+     change IP addresses;
    - then **Continue to summary** › **Create Token**, and copy the token.
      It's shown only once.
 2. Save it as a repo secret. Paste the token when asked:
