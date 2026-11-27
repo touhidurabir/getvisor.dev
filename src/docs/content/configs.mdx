@@ -2,16 +2,23 @@ Visor adds, edits and removes the program files in your include folder, the fold
 
 ## Add a new config
 
-Click **Add new** on the dashboard or press <kbd>⌘N</kbd>. There are two ways to write it:
+Click **Add new** on the dashboard or press <kbd>⌘N</kbd>. There are three ways to add it:
 
 - **Write it**: type the file in an editor with INI highlighting, and name it. The explanation beside it follows as you type.
 - **Fill a form**: fields grouped as Basics, Starting and restarting, Stopping, and Logs and environment. The file it will write shows as you go. **Switch to writing it by hand** keeps what you entered.
+- **Import files**: bring in config files you already have, from a repo or written by an assistant. See [Import files](/docs/configs/#import-files) below.
 
 The form can start from a template: **Laravel queue worker**, **Laravel Horizon**, **Laravel scheduler**, **Node app** or **Any script**. Paths under `/srv/acme` and the names are placeholders; change them to match your project.
 
 **Copy an existing config…** starts from one of your files. Its programs get new names, with `-copy`, so both can run, and **Check the copy** lists anything to look at. Nothing is written until you save.
 
 **Save & apply** writes the file and loads its programs into supervisord in one step.
+
+### Import files
+
+Click **Choose files…**, or drop `.ini` or `.conf` files anywhere on Visor’s window, which opens this page too. Each file gets a card with the name it will have, its status and **Edit**, which opens it in the editor with the explanation beside it. Visor checks the files together, then adds them in one go. Tick **Start them after adding** to start their programs too. The originals are only read.
+
+A file is renamed to the extension your include folder uses, so `web.conf` becomes `web.ini` when supervisord loads `*.ini` files. A file you pick gets the usual permissions, `0644`. A dropped file, or a copy of an existing config, keeps its original’s permissions, except that Visor’s copy is always readable and writable by you and never writable by the group or others.
 
 ## What this config does
 

@@ -1,4 +1,4 @@
-Visor runs on macOS 13 and later, on Apple Silicon and Intel. It needs supervisord installed and running; Visor finds it on its own.
+Visor runs on macOS 13 and later, on Apple Silicon and Intel. It needs supervisord 4.x installed and running; Visor finds it on its own.
 
 ## From the disk image
 
@@ -6,13 +6,19 @@ Visor runs on macOS 13 and later, on Apple Silicon and Intel. It needs superviso
 2. Open it and drag Visor into Applications.
 3. Open Visor from Applications. Its icon appears in the menu bar.
 
-<Note title="The first time you open it" kind="warn">
-
-This beta isn’t signed with an Apple Developer ID yet, so macOS stops it the first time. Open System Settings › Privacy & Security, scroll to Security, and click **Open Anyway** next to Visor. You only do this once.
-
-</Note>
-
 Run Visor from Applications, not from the disk image or Downloads. From there it can’t open when you log in, and Doctor asks you to move it first.
+
+## Open it the first time
+
+Visor isn’t signed by Apple yet, so the first time you open it, macOS says it can’t check it for malicious software. Open it once in one of these ways, and macOS remembers your choice:
+
+- On macOS 15 and later, choose **Done**, then open System Settings › Privacy & Security, scroll to *“Visor” was blocked*, click **Open Anyway** and confirm.
+- On macOS 13 and 14, Control-click Visor in Applications, choose **Open**, then **Open** again.
+- Or remove the quarantine flag in Terminal:
+
+  ```sh
+  xattr -dr com.apple.quarantine /Applications/Visor.app
+  ```
 
 ## Check the download
 

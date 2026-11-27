@@ -2,7 +2,7 @@ Visor manages supervisord on your Linux servers over SSH, each in a tab beside t
 
 ## The Remote servers page
 
-Open **Remote servers** in the sidebar, just above Settings. **Saved servers** lists every server with how it connects and its status: *Connected*, *Disconnected*, *Can’t connect* or *Not open*. **Connected at once, at most** sets how many servers can be open together (3 by default).
+Open **Remote servers** in the sidebar, just above Settings. **Saved servers** lists every server with how it connects and its status: *Connected*, *Disconnected*, *Can’t connect* or *Not open*. **Connected at once, at most** sets how many servers can be open together, from 1 to 10 (3 by default). This computer doesn’t count.
 
 <Shot name="remote-servers" alt="The Remote servers page: a Saved servers table with the server staging, the user it connects as, its options and a Connected status, with Add a server… above it" />
 
@@ -15,7 +15,7 @@ Click **Add a server…** and fill in the form:
 - **User**, then a **Password**, an **SSH key**, or both. Leave the key empty to use `~/.ssh/config` and your SSH agent, 1Password’s included.
 - **Use sudo**, for a supervisord that only root can reach. Its password can be the same as the SSH password, a different one, or none (NOPASSWD).
 - **Read only**: watch only, with no start, stop, restart or other changes from Visor.
-- Under **Advanced: config path, jump host, notifications**: the path of supervisord.conf when Visor can’t find it, a **Jump host**, and which changes made outside Visor notify you.
+- Under **Advanced: config path, jump host, notifications**: the path of supervisord.conf when Visor can’t find it, a **Jump host**, and which changes made outside Visor notify you. A jump host logs in with a key or your SSH agent, never with this server’s password.
 
 Passwords and passphrases go in your Keychain (or your keyring on Linux). `servers.json` holds none.
 
@@ -45,19 +45,20 @@ This computer’s tab, **This Mac**, comes first and is always open. Servers ope
 
 <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> move between tabs. <kbd>⌘W</kbd> (<kbd>Ctrl</kbd>+<kbd>W</kbd> on Linux) closes a server’s tab.
 
-A server tab has everything this computer’s dashboard has: processes and groups, their actions, CPU and memory, logs, Issues, Activity, notifications, the supervisord log and its configs. Its breadcrumb names the server, and the server’s ⋯ menu has **Download a copy** in place of Reveal in Finder.
+A server tab has everything this computer’s dashboard has: processes and groups, their actions, CPU and memory, logs, Issues, Activity, notifications, the supervisord log and its configs. Its breadcrumb names the server. A config file’s ⋯ menu and its page header have **Download a copy** in place of Reveal in Finder, the menu’s config item reads **Open config**, and **Open log in editor** isn’t there.
 
 In the [menu-bar popover](/docs/menu-bar/#servers-in-the-popover), each open server has its own section, and the icon shows the worst state across all tabs. Notifications name the server and open its tab.
 
 ## Configs on a server
 
-Configs on a server change the way this computer’s do: **Save** with the diff preview, the checks and a backup, **Add new** (form, templates or by hand), **Duplicate**, **Import**, **Load**, **Apply changes**, **Remove from supervisor** and **Restore**. See [Program configs](/docs/configs/).
+Configs on a server change the way this computer’s do: **Save** with the diff preview, the checks and a backup, **Add new** (form, templates or by hand), **Copy an existing config…**, **Import files**, **Load**, **Apply changes**, **Remove from supervisor** and **Restore**. See [Program configs](/docs/configs/).
 
 - Visor writes through its helper on the server, as the SSH user, or as root with **Use sudo**. The file must still be what you opened, so an edit made on the server meanwhile is never overwritten. A dropped connection leaves the old file or the new one, never half of one.
 - **Backups stay on your computer**, in the server’s own folder in Visor’s state. Nothing extra is left on the server.
 - **The checks look on the server**: whether the command exists and can run, the working folder, the user and the log folder.
 - When the SSH user can’t write the include folder, the config pages say so, such as *deploy can’t write /etc/supervisor/conf.d on the server*, and link to the server report.
+- **A config restored with Use sudo comes back owned by root.** supervisord reads it as before. To edit it later without sudo, give it back to your user with `sudo chown`.
 
 ## When the connection drops
 
-The server’s tab and Remote servers say **Disconnected**, and Visor reconnects on its own, after 2 seconds and then less often, up to once a minute. **Retry** on Remote servers tries at once. Meanwhile an issue says *Can’t reach the server over SSH*. Once it’s back, the notification list says *Reconnected to the server*, with how long it was down.
+The server’s tab and Remote servers say **Disconnected**, and Visor reconnects on its own, after 2 seconds and then less often, up to once a minute. **Retry** on Remote servers tries at once. Meanwhile an issue says *Can’t reach the server over SSH*. Once it’s back, the notification list says *Reconnected to the server*, with how long it was down. Visor stops reconnecting when the server refuses the password or its host key has changed, so it can’t lock the account or trust the wrong server.

@@ -1,33 +1,16 @@
-Visor for Linux is built for Ubuntu 24.04 and later and Fedora 40 and later, on GNOME and KDE Plasma, on x86_64. Other distributions may work, but they aren’t tested.
-
-<Note title="Visor is in beta">
-
-The Linux build ships with each beta, together with the Mac build. Public downloads open soon.
-
-</Note>
+Visor for Linux is built for Ubuntu 24.04 and later and Fedora 40 and later, on GNOME and KDE Plasma, on x86_64. Other distributions may work, but they aren’t tested. It needs supervisord 4.x.
 
 ## Pick a package
 
-Each release has three Linux files, each with a `.sha256` checksum next to it:
+Each release has three Linux files, each with a `.sha256` checksum next to it. Pick the one for your system on the [download page](/#download):
 
-<Table caption="Linux packages" head={["Package", "File", "For"]}>
-  <tr><td>AppImage</td><td>`Visor-[VERSION]-x86_64.AppImage`</td><td>Any of the supported desktops. Nothing to install.</td></tr>
-  <tr><td>.deb</td><td>`visor_[VERSION]_amd64.deb`</td><td>Ubuntu and Debian</td></tr>
-  <tr><td>.rpm</td><td>`visor-[VERSION]-1.x86_64.rpm`</td><td>Fedora</td></tr>
+<Table caption="Linux packages" head={["Button", "File", "Notes"]}>
+  <tr><td>Ubuntu / Debian (.deb)</td><td>`visor_[VERSION]_amd64.deb`</td><td>The one to pick on Ubuntu. It installs the AppArmor profile Visor needs.</td></tr>
+  <tr><td>Fedora (.rpm)</td><td>`visor-[VERSION]-1.x86_64.rpm`</td><td>Fedora</td></tr>
+  <tr><td>Other distros (AppImage)</td><td>`Visor-[VERSION]-x86_64.AppImage`</td><td>Any distribution. Nothing to install.</td></tr>
 </Table>
 
 ## Install it
-
-### AppImage
-
-Make it executable, then open it:
-
-```sh
-chmod +x Visor-[VERSION]-x86_64.AppImage
-./Visor-[VERSION]-x86_64.AppImage
-```
-
-Keep the AppImage somewhere permanent, such as your home folder. Run from `/tmp`, Visor can’t open when you log in, and Doctor says so.
 
 ### Ubuntu and Debian
 
@@ -41,21 +24,42 @@ sudo apt install ./visor_[VERSION]_amd64.deb
 sudo dnf install ./visor-[VERSION]-1.x86_64.rpm
 ```
 
-To check a download first, run this in the folder you downloaded to:
+### Other distros (AppImage)
+
+Make it executable, then open it:
 
 ```sh
-sha256sum -c Visor-[VERSION]-x86_64.AppImage.sha256
+chmod +x Visor-[VERSION]-x86_64.AppImage
+./Visor-[VERSION]-x86_64.AppImage
 ```
+
+Keep the AppImage somewhere it can stay, such as `~/Applications`. Run from `/tmp`, Visor can’t open when you log in, and Doctor says so.
+
+<Note title="The AppImage on Ubuntu 23.10 and later">
+
+Ubuntu 23.10 and later only let a program use the sandbox Visor’s window needs when an AppArmor profile allows it. The `.deb` installs that profile for you. The AppImage can’t, so the first time it stops before its window opens and prints two `sudo` commands that add the profile. They’re also saved in `~/.config/Visor/apparmor-fix.txt`. Run them once, then open Visor again.
+
+</Note>
+
+### Check the download
+
+To check a file, run `sha256sum -c` on the `.sha256` file next to it, in the folder you downloaded to. For the `.deb`:
+
+```sh
+sha256sum -c visor_[VERSION]_amd64.deb.sha256
+```
+
+It prints `OK` when the file is the one that was published.
 
 ## The tray icon on GNOME
 
-GNOME shows tray icons only with the AppIndicator extension. Ubuntu turns it on for you; Fedora doesn’t. On Fedora, install it, then turn it on in the Extensions app:
+GNOME shows tray icons only with the AppIndicator extension. Ubuntu turns it on for you; Fedora doesn’t. On Fedora, install it, turn it on in the Extensions app, then log out and back in:
 
 ```sh
 sudo dnf install gnome-shell-extension-appindicator
 ```
 
-Doctor warns you when the extension is missing. Where a panel can’t open Visor’s status window with a click, the tray menu gets a first item, **Show status…**, that opens it.
+Doctor warns you when the extension is missing. On GNOME, a click on the tray icon opens Visor’s menu, not the popover: choose **Show status…**, the menu’s first item, to open it. On KDE Plasma, a click opens the popover.
 
 ## Install supervisord
 
@@ -104,10 +108,16 @@ This is the usual case on Linux: the packaged supervisord runs as root and its s
    sudo groupadd -f supervisor && sudo usermod -aG supervisor $USER
    ```
 
-3. Restart supervisord:
+3. Restart supervisord. On Ubuntu and Debian:
 
    ```sh
    sudo systemctl restart supervisor
+   ```
+
+   On Fedora, the service is called `supervisord`:
+
+   ```sh
+   sudo systemctl restart supervisord
    ```
 
 4. Log out and back in, so your new group applies.

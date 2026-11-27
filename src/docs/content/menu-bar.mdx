@@ -40,3 +40,12 @@ Right-click the icon for:
 - **Notifications** opens the main window with the notification list open.
 - **Launch at login**, the same switch as in Settings.
 - **Quit**. Quitting Visor doesn’t stop your processes: supervisord keeps running them.
+
+## On Linux
+
+Visor sits in the tray. GNOME needs the AppIndicator extension to show it: see [Install on Linux](/docs/install-linux/#the-tray-icon-on-gnome).
+
+- **The icon** is in colour and looks the same on a dark or a light panel. A warning or an error is an orange or red dot at its top right. The ring stays grey until Visor hears from supervisord.
+- **The count** is drawn on the icon, in a badge of the same colour (blue when all is well): 1 to 9, then *9+*. **Show the unread count on the tray icon** in Settings turns it off.
+- **On GNOME**, a click opens the menu, which starts with **Show status…**. That opens the popover. On KDE, a click opens the popover itself.
+- **The popover** stays open when you click elsewhere. Close it with <kbd>Esc</kbd>, its close button, or **Show status…** again. On X11 it opens beside the pointer; on Wayland the desktop decides where it goes.

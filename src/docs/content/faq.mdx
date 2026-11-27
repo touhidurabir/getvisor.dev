@@ -10,7 +10,7 @@ Yes, with no account and no paid tier.
 </Q>
 <Q q="Is it open source?">
 
-Open source soon. The code goes public under the GNU Affero General Public License v3.0 (AGPL-3.0), version 3 or any later version. Using Visor, or changing it for your own use, needs nothing more. If you share a changed Visor, or run it as a service for others, you share your changes under the same licence. The first two betas, v0.1.0-beta.1 and beta.2, came out under the MIT licence and stay under it.
+Yes. The code is [on GitHub](https://github.com/touhidurabir/visor) under the GNU Affero General Public License v3.0 (AGPL-3.0), version 3 or any later version. Using Visor, or changing it for your own use, needs nothing more. If you share a changed Visor, or run it as a service for others, you share your changes under the same licence.
 
 </Q>
 <Q q="Does it replace supervisord or supervisorctl?">
@@ -40,7 +40,7 @@ Yes, through its MCP server, which is off by default. Claude Code, Codex, Cursor
 </Q>
 <Q q="How do I report a security problem?">
 
-Email security@getvisor.dev, and please don’t post it anywhere public. Say what you found, how to reproduce it and which Visor version you use. You’ll hear back within a week, and the problem stays private until a fixed release is out.
+Please don’t post it anywhere public, such as in an issue. Follow the [security policy](https://github.com/touhidurabir/visor/security/policy): it says how to report a problem privately and what happens next.
 
 </Q>
 </Faq>
@@ -50,7 +50,7 @@ Email security@getvisor.dev, and please don’t post it anywhere public. Say wha
 <Faq>
 <Q q="Will it change my supervisord.conf?">
 
-No. Visor edits program configs in your include folder, shows you the diff and keeps a backup. It never edits the `[supervisord]` section.
+No. Visor never edits `supervisord.conf`. It only writes the program configs in your include folder, after showing you the diff, and keeps a backup.
 
 </Q>
 <Q q="Does quitting Visor stop my processes?">
@@ -90,7 +90,7 @@ No. It runs as you and never runs sudo on your computer. When a fix needs admin 
 </Q>
 <Q q="Why does macOS warn me when I open it?">
 
-The beta isn’t signed with an Apple Developer ID yet. Open it once from System Settings › Privacy & Security, and macOS remembers your choice.
+Visor isn’t signed by Apple yet. Open it once from System Settings › Privacy & Security, or Control-click it and choose **Open** on macOS 13 and 14, and macOS remembers your choice. See [Install on macOS](/docs/install-macos/#open-it-the-first-time).
 
 </Q>
 <Q q="Where does Visor keep its data?">
