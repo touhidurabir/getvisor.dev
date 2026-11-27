@@ -153,13 +153,24 @@ certificate. A Redirect Rule sends it to `getvisor.dev` before the Worker runs:
 1. Cloudflare › `getvisor.dev` › **Rules** › **Overview** › **Create rule** ›
    **Redirect Rule**.
 2. Pick the template **Redirect from WWW to root**. It matches
-   `https://www.*` and redirects to `https://${1}` with a 301, keeping the query
-   string.
-3. **Deploy**, then check: `curl -sI https://www.getvisor.dev/docs/` shows
+   `https://www.*` and redirects to `https://${1}` with a 301; `${1}` is
+   everything after `www.`, path included. Tick **Preserve query string**
+   (it's off by default), so links keep parameters such as `?utm_source=`.
+3. **Deploy**. Cloudflare warns *This rule may not apply to your traffic*,
+   because it doesn't count the Worker's own DNS record as proxied. Choose
+   **Ignore and deploy rule anyway**. Don't create a new proxied DNS record: it
+   would clash with the custom domain.
+4. Check it: `curl -sI https://www.getvisor.dev/docs/` shows
    `301` and `location: https://getvisor.dev/docs/`.
 
 Until the rule exists, `www` serves the site too. The canonical links keep
 search engines on `getvisor.dev`.
+
+Then turn on **Always Use HTTPS**: `getvisor.dev` › **SSL/TLS** › **Edge
+Certificates** › **Always Use HTTPS**. Browsers already use HTTPS for every
+`.dev` site, but scripts and some crawlers ask for `http://`, and without this
+they get the site unencrypted, with a 200. Check:
+`curl -sI http://getvisor.dev/` shows a `301` to `https://getvisor.dev/`.
 
 ### 5. After launch
 
