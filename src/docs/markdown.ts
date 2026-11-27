@@ -57,8 +57,12 @@ export function pageMarkdown(slug: string): string {
     .replace(/<MenuBarIcons\s*\/>/g, () =>
       menuBarStates.map((s) => `- **${s.name}**: ${s.text}`).join("\n"),
     )
-    .replace(/<Note\b([^>]*)>/g, (_, open: string) => `> **${attr(open, "title") ?? "Note"}**\n>`)
-    .replace(/<\/Note>/g, "")
+    // A Note becomes a blockquote: its title in bold, then every line of its body quoted.
+    .replace(/<Note\b([^>]*)>([\s\S]*?)<\/Note>/g, (_, open: string, body: string) =>
+      [`**${attr(open, "title") ?? "Note"}**`, "", ...body.trim().split("\n")]
+        .map((line) => (line ? `> ${line}` : ">"))
+        .join("\n"),
+    )
     .replace(/<Q\b([^>]*)>/g, (_, open: string) => `### ${attr(open, "q") ?? ""}`)
     .replace(/<\/?(Q|Faq)\b[^>]*>/g, "")
     .replace(/<kbd>([^<]*)<\/kbd>/g, "$1")
@@ -70,7 +74,7 @@ export function pageMarkdown(slug: string): string {
 
 const INTRO = `> Visor is a free menu-bar app for macOS and Linux that manages supervisord, the process control system. It watches every process, follows its logs, explains each program config in plain English, checks configs before saving and keeps a backup of every change. Doctor, its first-run checklist, finds problems with the connection to supervisord and shows how to fix them.
 
-Visor talks to supervisord the same way supervisorctl does, over its socket or a local port. It also manages supervisord on Linux servers over SSH, each in a tab, with nothing installed on the server. It shows each process's CPU and memory, records who changed what in Activity, and has an MCP server so AI tools such as Claude Code, Codex and Cursor can read and manage supervisord, with access set per machine. It runs on macOS 13 or later (Apple Silicon and Intel) and on Linux (Ubuntu 24.04+ and Fedora 40+, x86_64). It needs no account. Public downloads open soon, and the source code goes public under the GNU AGPL-3.0 (or later) licence soon.`;
+Visor talks to supervisord the same way supervisorctl does, over its socket or a local port. It also manages supervisord on Linux servers over SSH, each in a tab, with nothing installed on the server. It shows each process's CPU and memory, records who changed what in Activity, and has an MCP server so AI tools such as Claude Code, Codex and Cursor can read and manage supervisord, with access set per machine. It runs on macOS 13 or later (Apple Silicon and Intel) and on Linux (Ubuntu 24.04+ and Fedora 40+, x86_64). It needs no account. It is open source under the GNU AGPL-3.0 (or later), at https://github.com/touhidurabir/visor, and the downloads are on the release page there.`;
 
 /** /llms.txt: what Visor is and an index of the docs. */
 export function llmsIndex(): string {

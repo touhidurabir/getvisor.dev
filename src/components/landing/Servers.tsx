@@ -16,7 +16,7 @@ export function Servers() {
           </p>
           <p className={styles.body}>
             Visor uses your own keys, your SSH agent and <code className="mono">~/.ssh/config</code>.
-            On a server, sudo runs only if you turn on <strong>Use sudo</strong>.
+            On a server, sudo runs only if you turn on <strong>Use sudo</strong>, and a <strong>Read only</strong> server changes nothing.
           </p>
           <Link className={styles.more} href="/docs/remote-servers/">
             Add your first server

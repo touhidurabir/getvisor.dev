@@ -1,9 +1,9 @@
 import { site } from "@/site.config";
 
 /**
- * File names in the docs say `[VERSION]` until site.config has a version.
- * Then code shows the real one: "v0.1.0-beta.1" becomes
- * `Visor-0.1.0-beta.1-universal.dmg`. Only code (inline and blocks) is
+ * `[VERSION]` in the docs' code becomes the version from site.config:
+ * "v1.0.0" turns `Visor-[VERSION]-universal.dmg` into
+ * `Visor-1.0.0-universal.dmg`. Only code (inline and blocks) is
  * filled in; "[VERSION]" in prose, such as supervisord's own version in a
  * badge, stays as it is.
  */

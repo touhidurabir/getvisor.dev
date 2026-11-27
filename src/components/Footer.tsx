@@ -24,7 +24,7 @@ export function Footer() {
             .
           </p>
           <p className={styles.muted}>For macOS and Linux, and your servers over SSH.</p>
-          <p className={styles.muted}>Open source soon, under the GNU AGPL-3.0.</p>
+          <p className={styles.muted}>Open source, under the GNU AGPL-3.0.</p>
         </div>
         <div className={styles.main}>
           <p className={`disp ${styles.statement}`}>

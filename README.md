@@ -55,10 +55,9 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
 - `src/app/`: pages, the root layout, the inline theme script and the fonts
 - `src/styles/tokens.css`: the "Pulse Night" colour tokens, dark and light
 - `src/components/`: the shared shell (nav, footer, theme switch, Pulse mark)
-- `src/components/landing/`: the landing page sections and the drawn app mockups
-- `src/site.config.ts`: the download links, the version and the other links
-  that are not live yet. They stay `null` until the first beta; a `null`
-  download shows as "Coming with the beta"
+- `src/components/landing/`: the landing page sections, shown with real Visor screens
+- `src/site.config.ts`: the version, the download links and the GitHub
+  links (see Releases below)
 - `src/docs/nav.ts`: the docs groups, page order and titles; the sidebar,
   Previous / Next, the docs home, the routes and the search index all read it
 - `src/docs/content/<slug>.mdx`: one file per docs page, rendered by
@@ -109,23 +108,18 @@ The site follows the visitor's system light or dark setting until they pick a
 theme with the toggle. The choice is kept in `localStorage`, and a small inline
 script in `<head>` applies it before the first paint.
 
-## Before launch
+## Releases
 
-These are still placeholders in `src/site.config.ts`:
+`src/site.config.ts` holds the release the site offers: `version` (the nav
+chip, and `[VERSION]` in the docs' file names), the four download URLs and
+`links.release`. They all name the version, so update them together for each
+Visor release, using the file names on the release page. `url` is
+`https://getvisor.dev`; it feeds the canonical links, the share cards, the
+sitemap and `robots.txt`.
 
-- `version` is `null`, so the nav chip reads "beta" and file names in the docs
-  show `[VERSION]` (for example `Visor-[VERSION]-universal.dmg`);
-- every download (`macDmg`, `linuxAppImage`, `linuxDeb`, `linuxRpm`) is
-  `null`, so the download buttons read "Coming with the beta";
-- `url` is `https://getvisor.dev`; it feeds the canonical links, the share
-  cards, the sitemap and `robots.txt`, so change it if the site moves.
-
-The links in `src/site.config.ts` point to the Visor repository on GitHub: the
-header's GitHub link (it opens in a new tab), and the footer's Changelog,
-Report a problem, Security and Contribute. The repository is still private, so
-they only open for collaborators until it goes public. The copy still says
-"Open source soon", and the Linux docs say the Linux build arrives with the
-beta.
+The downloads and the header and footer links point to the Visor repository on
+GitHub. Until that repository is public they return 404 for anyone but its
+collaborators; the URLs don't change when it goes public.
 
 ## Deployment
 
