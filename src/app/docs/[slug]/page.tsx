@@ -5,7 +5,8 @@ import { headings } from "@/docs/content";
 import { markdownPath } from "@/docs/markdown";
 import { docPages, findDoc } from "@/docs/nav";
 import { JsonLd, docJsonLd } from "@/lib/jsonld";
-import { shareMetadata } from "@/lib/metadata";
+import { firstPublished, lastModified, pageSources } from "@/lib/lastmod";
+import { ogImageFor, shareMetadata } from "@/lib/metadata";
 
 type Params = { slug: string };
 
@@ -27,6 +28,12 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       description: page.description,
       path: page.href,
       markdown: markdownPath(page.href),
+      article: {
+        image: ogImageFor(page.slug),
+        alt: `${page.title}, in the Visor docs`,
+        published: firstPublished(pageSources.doc(page.slug)),
+        modified: lastModified(pageSources.doc(page.slug)),
+      },
     }),
   };
 }

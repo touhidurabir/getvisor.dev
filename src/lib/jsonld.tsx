@@ -2,7 +2,7 @@ import type { DocEntry } from "@/docs/nav";
 import { site } from "@/site.config";
 import { shotSrc, type ShotName } from "@/docs/shots";
 import { firstPublished, lastModified, pageSources } from "./lastmod";
-import { OG_IMAGE, SITE_DESCRIPTION } from "./metadata";
+import { OG_IMAGE, SITE_DESCRIPTION, ogImageFor } from "./metadata";
 
 /**
  * Schema.org structured data (JSON-LD) for search engines and AI answers.
@@ -12,11 +12,15 @@ import { OG_IMAGE, SITE_DESCRIPTION } from "./metadata";
 
 type Thing = Record<string, unknown>;
 
+/** AGPL-3.0, version 3 or any later version, as SPDX names it. */
+const LICENSE = "https://spdx.org/licenses/AGPL-3.0-or-later.html";
+
 const abs = (path: string) => new URL(path, site.url).toString();
 
 const WEBSITE_ID = abs("/#website");
 const APP_ID = abs("/#app");
 const MAKER_ID = abs("/#maker");
+const SOURCE_ID = abs("/#source");
 
 /** The person who makes Visor, described once and referred to by id. */
 const maker: Thing = {
@@ -82,9 +86,12 @@ export function homeJsonLd(): Thing {
         })),
         applicationCategory: "DeveloperApplication",
         applicationSubCategory: "Process manager GUI for supervisord",
-        operatingSystem: "macOS 13 or later, Ubuntu 24.04 or later, Fedora 40 or later",
+        operatingSystem: ["macOS 13 or later", "Ubuntu 24.04 or later", "Fedora 40 or later"],
+        softwareRequirements: "supervisord 4.x",
+        softwareHelp: { "@type": "CreativeWork", url: abs("/docs/") },
         isAccessibleForFree: true,
-        license: "https://www.gnu.org/licenses/agpl-3.0.html",
+        license: LICENSE,
+        sameAs: [site.links.source],
         author: { "@id": MAKER_ID },
         publisher: { "@id": MAKER_ID },
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -101,8 +108,19 @@ export function homeJsonLd(): Thing {
           "An MCP server for Claude Code, Codex and Cursor, with access per machine",
         ],
         ...(site.version ? { softwareVersion: site.version.replace(/^v/, "") } : {}),
+        ...(site.released ? { datePublished: site.released } : {}),
         ...(downloads.length > 0 ? { downloadUrl: downloads } : {}),
         ...(site.links.changelog ? { releaseNotes: site.links.changelog } : {}),
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": SOURCE_ID,
+        name: "Visor source code",
+        codeRepository: site.links.source,
+        programmingLanguage: ["Go", "TypeScript", "Vue"],
+        license: LICENSE,
+        author: { "@id": MAKER_ID },
+        targetProduct: { "@id": APP_ID },
       },
     ],
   };
@@ -146,7 +164,9 @@ export function docJsonLd(page: DocEntry): Thing {
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": APP_ID },
         author: maker,
-        image: abs(OG_IMAGE.url),
+        publisher: maker,
+        mainEntityOfPage: abs(page.href),
+        image: abs(ogImageFor(page.slug)),
         ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),
       },

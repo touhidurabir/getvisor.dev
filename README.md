@@ -69,7 +69,10 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
 - `src/components/docs/`: the docs frame, the code block with its Copy button,
   the "On this page" rail and the search dialog
 - `src/lib/metadata.ts`: the canonical link and share cards each page uses;
-  `src/app/og.png/` draws the share image and `src/app/apple-touch-icon.png/`
+  `src/lib/og.tsx` draws the share cards: `src/app/og.png/` for the home page
+  (with the real popover; `popover-dark.png` beside it is a PNG copy, since the
+  card can't draw WebP) and `src/app/docs/[slug]/og.png/` for each docs page;
+  `src/app/apple-touch-icon.png/` draws
   the home-screen icon at build time; `sitemap.ts` and `robots.txt/` sit next
   to them
 - For AI tools: `/llms.txt` (a map of the docs), `/llms-full.txt` (every page
@@ -97,7 +100,8 @@ Screenshots are real Visor windows, taken from the Visor repo's Playwright
 server-mode build against its sample sandbox, at 2× and in both themes. Retake
 them when the screen they show changes, then run `npm run shots:thumbs` (it
 needs `cwebp`, from `brew install webp`) to remake the small copies in
-`public/docs/shots/thumbs/` that the docs home's cards show.
+`public/docs/shots/thumbs/` that the docs home's cards show. When the popover changes, also remake the share
+card's copy: `sips -s format png public/docs/shots/popover-dark.webp --out src/app/og.png/popover-dark.png`.
 
 The search index is built with the site at `/docs/search-index.json`; the
 dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.

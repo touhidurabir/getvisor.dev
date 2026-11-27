@@ -46,7 +46,8 @@ export function pageMarkdown(slug: string): string {
   md = md.replace(/```[\s\S]*?```|`[^`\n]+`/g, (code) => withVersion(code));
 
   md = md
-    .replace(/^(import|export)\s.*$/gm, "")
+    // MDX import/export lines go, but not the same words inside a code block (`export VISOR_TOKEN=…`).
+    .replace(/```[\s\S]*?```|^(?:import|export)\s.*$/gm, (m) => (m.startsWith("```") ? m : ""))
     .replace(/<Table\b([^>]*)>([\s\S]*?)<\/Table>/g, (_, open: string, body: string) =>
       table(open, body),
     )
@@ -72,7 +73,7 @@ export function pageMarkdown(slug: string): string {
   return md.replace(/\n{3,}/g, "\n\n").trim();
 }
 
-const INTRO = `> Visor is a free menu-bar app for macOS and Linux that manages supervisord, the process control system. It watches every process, follows its logs, explains each program config in plain English, checks configs before saving and keeps a backup of every change. Doctor, its first-run checklist, finds problems with the connection to supervisord and shows how to fix them.
+const INTRO = `> Visor is a free, open-source GUI for supervisord (Supervisor), the process control system: a menu-bar and tray app for macOS and Linux. Developers use it for the queue workers and background programs supervisord runs, such as Laravel queue workers and Horizon, Celery, Gunicorn and Node apps. It watches every process, follows its logs, explains each program config in plain English, checks configs before saving and keeps a backup of every change. Doctor, its first-run checklist, finds problems with the connection to supervisord and shows how to fix them.
 
 Visor talks to supervisord the same way supervisorctl does, over its socket or a local port. It also manages supervisord on Linux servers over SSH, each in a tab, with nothing installed on the server. It shows each process's CPU and memory, records who changed what in Activity, and has an MCP server so AI tools such as Claude Code, Codex and Cursor can read and manage supervisord, with access set per machine. It runs on macOS 13 or later (Apple Silicon and Intel) and on Linux (Ubuntu 24.04+ and Fedora 40+, x86_64). It needs no account. It is open source under the GNU AGPL-3.0 (or later), at https://github.com/touhidurabir/visor, and the downloads are on the release page there.`;
 

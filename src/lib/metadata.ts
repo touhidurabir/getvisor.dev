@@ -4,17 +4,17 @@ import type { Metadata } from "next";
 export const HERO_LINE = "supervisord, right in your menu bar.";
 
 /** The home page's title, also the default for any page without its own. */
-export const SITE_TITLE = "Visor: a free supervisord GUI for macOS and Linux";
+export const SITE_TITLE = "Visor: free, open-source supervisord GUI for Mac and Linux";
 
 export const SITE_DESCRIPTION =
-  "Visor is a free supervisord GUI for the macOS and Linux menu bar and your servers. It watches processes, follows logs and explains configs in plain English.";
+  "A free, open-source GUI for Supervisor (supervisord) in the Mac menu bar and Linux tray. Watch queue workers, follow logs and fix configs, locally and over SSH.";
 
 /** The share card, drawn at build time by src/app/og.png/route.tsx. */
 export const OG_IMAGE = {
   url: "/og.png",
   width: 1200,
   height: 630,
-  alt: "Visor: supervisord, right in your menu bar.",
+  alt: "Visor, a supervisord GUI for macOS and Linux, beside its menu-bar popover",
   type: "image/png",
 } as const;
 
@@ -26,33 +26,47 @@ type PageMeta = {
   path: string;
   /** The page's Markdown copy, linked as rel="alternate" for AI tools. */
   markdown?: string;
+  /** A docs page: shared as an article, with its own card and dates. */
+  article?: { image: string; alt: string; published?: Date; modified?: Date };
 };
+
+/** A docs page's share card, drawn by src/app/docs/[slug]/og.png/route.tsx. */
+export function ogImageFor(slug: string): string {
+  return `/docs/${slug}/og.png`;
+}
 
 /**
  * The canonical link and the Open Graph and Twitter cards for one page. A
  * page's openGraph replaces the layout's whole openGraph object, so every
  * page sets all of it here, the image included.
  */
-export function shareMetadata({ title, description, path, markdown }: PageMeta): Metadata {
+export function shareMetadata({ title, description, path, markdown, article }: PageMeta): Metadata {
+  const images = article ? [{ ...OG_IMAGE, url: article.image, alt: article.alt }] : [OG_IMAGE];
   return {
     alternates: {
       canonical: path,
       ...(markdown ? { types: { "text/markdown": markdown } } : {}),
     },
     openGraph: {
-      type: "website",
+      ...(article
+        ? {
+            type: "article",
+            ...(article.published ? { publishedTime: article.published.toISOString() } : {}),
+            ...(article.modified ? { modifiedTime: article.modified.toISOString() } : {}),
+          }
+        : { type: "website" }),
       siteName: "Visor",
       locale: "en_US",
       title,
       description,
       url: path,
-      images: [OG_IMAGE],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [OG_IMAGE],
+      images,
     },
   };
 }

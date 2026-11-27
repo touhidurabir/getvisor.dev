@@ -26,6 +26,8 @@ export type SiteConfig = {
   maker: { name: string; url: string };
   /** Shown in the nav chip and filled into file names in the docs, for example "v1.0.0". */
   version: string | null;
+  /** The date `version` was released (YYYY-MM-DD), for the structured data. */
+  released: string | null;
   downloads: Downloads;
   links: {
     /** The GitHub repository, linked from the header. */
@@ -45,6 +47,7 @@ export const site: SiteConfig = {
   url: "https://getvisor.dev",
   maker: { name: "Touhidur Rahman", url: "https://github.com/touhidurabir" },
   version: "v1.0.0",
+  released: "2026-11-27",
   downloads: {
     macDmg: `${RELEASE}/Visor-1.0.0-universal.dmg`,
     linuxAppImage: `${RELEASE}/Visor-1.0.0-x86_64.AppImage`,

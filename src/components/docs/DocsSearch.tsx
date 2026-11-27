@@ -214,9 +214,10 @@ function SearchDialog() {
         }}
       >
         <div className={styles.panel}>
-          <h2 id={titleId} className="sr-only">
+          {/* Labels the dialog; a <p>, so it isn't a heading ahead of the page's h1. */}
+          <p id={titleId} className="sr-only">
             Search the docs
-          </h2>
+          </p>
           <div className={styles.field}>
             <svg
               width="18"

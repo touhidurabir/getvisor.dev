@@ -32,9 +32,9 @@ export const docGroups: DocGroup[] = [
       {
         slug: "install-macos",
         title: "Install on macOS",
-        metaTitle: "Install Visor and supervisord on macOS",
+        metaTitle: "Install supervisord and Visor on macOS (Homebrew)",
         description:
-          "Install Visor on macOS 13 or later, open it past Gatekeeper the first time, check the download and set up supervisord.",
+          "Install supervisord with Homebrew and run it as your user, then install Visor on macOS 13 or later, open it past Gatekeeper and check the download.",
         summary: "Download Visor, open it the first time and set up supervisord.",
       },
       {
@@ -61,7 +61,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "menu-bar",
         title: "The menu bar",
-        metaTitle: "The menu bar: Visor’s icon, popover and menu",
+        metaTitle: "supervisord in the Mac menu bar and Linux tray",
         description:
           "What Visor’s menu-bar icon and its badges mean, what the popover shows about your supervisord processes, and what’s in the right-click menu.",
         summary: "What the icon’s badges mean, the popover and the right-click menu.",
@@ -69,7 +69,7 @@ export const docGroups: DocGroup[] = [
       {
         slug: "processes",
         title: "Processes and logs",
-        metaTitle: "supervisord processes and live logs",
+        metaTitle: "Start, stop and tail supervisord processes",
         description:
           "Start, stop and restart supervisord processes, see their CPU and memory, follow their stdout and stderr live, and see each program’s history of state changes.",
         summary: "The dashboard, CPU and memory, the ⋯ menus, a config’s page, live logs and state history.",
@@ -85,15 +85,15 @@ export const docGroups: DocGroup[] = [
       {
         slug: "configs",
         title: "Program configs",
-        metaTitle: "supervisord program configs in plain English",
+        metaTitle: "supervisord configs and Laravel worker templates",
         description:
-          "Add, edit and remove supervisord program configs. Visor explains each in plain English, checks it, shows the diff, keeps a backup and applies it.",
+          "Add and edit supervisord program configs from Laravel queue worker, Horizon or scheduler templates. Visor explains each line, checks it, diffs and backs it up.",
         summary: "Add and edit configs, read them in plain English, and save with a diff and a backup.",
       },
       {
         slug: "issues",
         title: "Issues and notifications",
-        metaTitle: "supervisord crash loops and notifications",
+        metaTitle: "supervisord crash loops, FATAL and notifications",
         description:
           "Visor opens an issue when a supervisord process can’t start (FATAL), exits unexpectedly or keeps restarting, and notifies you about the configs you watch.",
         summary: "When Visor opens an issue, watching a config, notifications and crash loops.",
@@ -124,7 +124,7 @@ export const docGroups: DocGroup[] = [
         title: "Settings",
         metaTitle: "Visor settings and their defaults",
         description:
-          "Every setting in Visor: General, Connection, Notifications, and Checking and history, with the defaults.",
+          "Every Visor setting and its default: launch at login, the supervisord connection, notifications, how often Visor checks and how long it keeps history.",
         summary: "Every setting and its default.",
       },
       {
@@ -138,17 +138,17 @@ export const docGroups: DocGroup[] = [
       {
         slug: "troubleshooting",
         title: "Troubleshooting",
-        metaTitle: "Fix supervisord not running or permission denied",
+        metaTitle: "Fix supervisorctl errors: no such file, spawn error",
         description:
-          "What to do when supervisord isn’t running, the socket says permission denied, it wants a password, the config isn’t found or macOS won’t open Visor.",
-        summary: "supervisord not running, permission denied, passwords, a missing config.",
+          "Fix supervisorctl errors: no such file, refused connection, Permission denied, Server requires authentication, spawn error and FATAL Exited too quickly.",
+        summary: "supervisorctl errors: no such file, Permission denied, a password, spawn error and FATAL.",
       },
       {
         slug: "faq",
         title: "FAQ",
-        metaTitle: "Visor FAQ",
+        metaTitle: "Visor FAQ: price, licence, sudo and your data",
         description:
-          "Short answers about Visor: price, open source, platforms, your configs and processes, setup and permissions.",
+          "Is Visor free? Does it replace supervisorctl, edit supervisord.conf or run sudo? Short answers on price, the AGPL licence, platforms, your data and permissions.",
         summary: "Price, open source, platforms and what Visor touches.",
       },
     ],

@@ -1,8 +1,28 @@
-When Visor can’t connect, the dashboard and the menu-bar popover say why in one line, and **Open Doctor** walks you through the fix (see [First run and Doctor](/docs/doctor/)). Visor keeps checking in the background, so many problems clear by themselves once fixed. **Show details** has the exact error.
+Most sections start with the error your terminal prints, from `supervisorctl` or `supervisord`, then say what Visor shows and how to fix it, with or without Visor. In Visor, the dashboard and the menu-bar popover say what’s wrong in one line, and **Open Doctor** walks you through the fix (see [First run and Doctor](/docs/doctor/)). Visor keeps checking in the background, so many problems clear by themselves once fixed. **Show details** has the exact error.
 
 ## supervisord isn’t running
 
-Visor says *Nothing answers at* followed by the socket or address. supervisord is stopped, so there’s nothing to connect to.
+`supervisorctl` prints one of these:
+
+```text
+unix:///tmp/supervisor.sock no such file
+```
+
+```text
+unix:///tmp/supervisor.sock refused connection
+```
+
+The address is the `serverurl` that supervisorctl uses, so yours may be another socket or `http://localhost:9001`. `no such file` means the socket isn’t there. `refused connection` means the socket or port is there, but nothing answers on it. Either way, supervisord is stopped, or supervisorctl reads a different config than supervisord.
+
+Start supervisord with your config:
+
+```sh
+supervisord -c /opt/homebrew/etc/supervisord.conf
+```
+
+With Homebrew, `brew services start supervisor` also starts it at login. A Linux package runs it as a service: `sudo systemctl start supervisor` (on Fedora, `supervisord`). If supervisorctl still can’t connect, point it at the same config: `supervisorctl -c /opt/homebrew/etc/supervisord.conf status`.
+
+In Visor, the dashboard says *Nothing answers at* followed by the socket or address.
 
 1. Open [Doctor](/docs/doctor/#supervisord-isnt-running) and click **Start supervisord**. Visor starts it as you, never with sudo.
 2. If your config has `nodaemon=true`, start supervisord the way you set it up, or run the command Doctor shows.
@@ -12,17 +32,46 @@ If supervisord is running but slow to answer, Visor says *supervisord isn’t an
 
 ## Permission denied on the socket
 
-Visor says *supervisord won’t let Visor in*: supervisord’s socket isn’t open to your user. Usually supervisord was started with sudo, so root owns the socket.
+supervisorctl has no message of its own for this, so it prints the Python error:
 
-[Doctor](/docs/doctor/#supervisord-wont-let-visor-in) offers three fixes: run supervisord as yourself (recommended), open the socket to your user under `[unix_http_server]`, or use a local port with a password. It shows the commands and lines to add; it never runs sudo or changes the files. On Linux, the fix is to open the socket to a `supervisor` group; see [Install on Linux](/docs/install-linux/#if-supervisord-runs-as-root).
+```text
+error: <class 'PermissionError'>, [Errno 13] Permission denied: file: /usr/local/Cellar/supervisor/4.2.5_1/libexec/lib/python3.13/site-packages/supervisor/xmlrpc.py line: 557
+```
+
+The path after `file:` and the line number depend on where supervisord is installed and its version. The socket isn’t open to your user. Usually supervisord was started with sudo, so root owns the socket. `ls -l /tmp/supervisor.sock` (your socket path) shows who owns it.
+
+Fix it in one of two ways, then restart supervisord:
+
+- Stop the copy root started and start it again as yourself.
+- Open the socket to your user with `chown=` and `chmod=` under `[unix_http_server]`.
+
+In Visor, the dashboard says *supervisord won’t let Visor in*. [Doctor](/docs/doctor/#supervisord-wont-let-visor-in) offers three fixes: run supervisord as yourself (recommended), open the socket to your user under `[unix_http_server]`, or use a local port with a password. It shows the commands and lines to add; it never runs sudo or changes the files. On Linux, the fix is to open the socket to a `supervisor` group; see [Install on Linux](/docs/install-linux/#if-supervisord-runs-as-root).
 
 ## supervisord wants a password
 
-supervisord is running, but it turned down the username and password Visor used. Open **Settings › Connection**, enter the ones from your supervisord.conf, and click **Save and reconnect**. Leave the username empty to use the `[supervisorctl]` credentials in the config.
+`supervisorctl` prints:
+
+```text
+Server requires authentication
+```
+
+In its interactive shell, it then asks for `Username:` and `Password:`. When you run one command, such as `supervisorctl status`, supervisorctl 4.2.5 adds a second line with `401 Unauthorized` in it.
+
+supervisord is running, but it turned down the username and password. They are set by `username=` and `password=` under `[unix_http_server]` or `[inet_http_server]`. Put the same two lines under `[supervisorctl]`, or pass them with `supervisorctl -u` and `-p`.
+
+In Visor, the dashboard says *supervisord wants a password*. Open **Settings › Connection**, enter the username and password from your supervisord.conf, and click **Save and reconnect**. Leave the username empty to use the `[supervisorctl]` credentials in the config.
 
 If Visor says *Visor can’t read the saved password*, macOS didn’t let it read your Keychain. Allow Visor to use the saved password, or enter it again in Settings.
 
 ## Config not found
+
+supervisord and supervisorctl print this when they find no config:
+
+```text
+Error: No config file found at default paths (...); use the -c option to specify a config file at a different path
+```
+
+The list in brackets is every place they looked, and it depends on where supervisord is installed. Pass your config with `-c`, as in `supervisord -c /path/to/supervisord.conf`.
 
 [Doctor](/docs/doctor/#where-is-your-config) says *Where is your config?* when supervisord is installed but its config isn’t in any of the usual places:
 
@@ -38,6 +87,64 @@ Type the path or click **Choose…**, then **Use this config**. You can change i
 ## Can’t add or edit configs
 
 [Doctor](/docs/doctor/#visor-can-watch-but-not-edit) says *Visor can watch, but not edit* when the folder your program files live in isn’t writable for you. Everything else works. Run the command Doctor shows to make the folder yours, or create it if it doesn’t exist, then check again.
+
+## A program won’t start
+
+`supervisorctl start myapp` prints:
+
+```text
+myapp: ERROR (spawn error)
+```
+
+`supervisorctl status` then shows the program in BACKOFF while supervisord tries again, and in FATAL once it gives up:
+
+```text
+myapp                            BACKOFF   Exited too quickly (process log may have details)
+```
+
+```text
+myapp                            FATAL     Exited too quickly (process log may have details)
+```
+
+`myapp` is your program’s name. When supervisord can’t even run the command, the reason after the state is different, such as `can't find command '/opt/myapp/bin/server'`.
+
+supervisord counts a start as good once the program has stayed up for `startsecs` seconds (1 by default). If it exits sooner, supervisord waits a second longer each time and tries again, up to `startretries` more times (3 by default). Then it gives up and logs `gave up: myapp entered FATAL state, too many start retries too quickly`. A FATAL program stays stopped until you start it.
+
+The reason is in the program’s own output. Read the end of its stderr:
+
+```sh
+supervisorctl tail myapp stderr
+```
+
+With `redirect_stderr=true`, the errors are in the stdout log: `supervisorctl tail myapp`. The full file is the one `stderr_logfile=` names. `supervisorctl maintail` shows supervisord’s own log. Common causes:
+
+- a wrong path in `command=`, or a `directory=` that doesn’t exist;
+- a `user=` that can’t read the files or run the command;
+- an environment variable the program needs, which supervisord doesn’t set;
+- a program that sends itself to the background and exits. Run it in the foreground instead.
+
+Fix the cause, then `supervisorctl start myapp`. A program that is meant to exit quickly, such as a one-off job, needs `startsecs=0`.
+
+In Visor, the config’s page opens with the **Last error** (see [A config’s page](/docs/processes/#a-configs-page)). It shows supervisord’s reason and how many times it tried, for example *Exited too quickly (process log may have details). supervisord gave up after 4 start attempts.* That number is `startretries` plus one. While supervisord is still retrying, it ends with *supervisord is retrying.* instead. Under it are the last lines of stderr, with **Restart**, **Open stderr log** and **Open in editor**. When a line of the config caused it, *Caused by line* links to that line and its fix. A program that reaches FATAL also opens a **Can’t start** issue (see [Kinds of issue](/docs/issues/#kinds-of-issue)).
+
+## A program isn’t loaded
+
+`supervisorctl start myapp` or `supervisorctl status myapp` prints:
+
+```text
+myapp: ERROR (no such process)
+```
+
+For a group, it says `ERROR (no such group)`. supervisord hasn’t loaded that program, usually because its file was added or renamed after supervisord read its config. Check the name with `supervisorctl status`, then load the change:
+
+```sh
+supervisorctl reread
+supervisorctl update
+```
+
+If it still isn’t there, check that the `files=` line under `[include]` matches the file.
+
+In Visor, the programs of a file supervisord hasn’t loaded show as *Not loaded*, with a **Load** button. For a file it already runs, apply the change: applying is the same as `supervisorctl update` (see [How applying works](/docs/configs/#how-applying-works)).
 
 ## A server refuses the login
 
@@ -71,15 +178,7 @@ The issue says *this user isn’t allowed to open its socket (permission denied)
 
 ## macOS says Visor can’t be opened
 
-Visor isn’t signed by Apple yet, so the first time you open it, macOS says it can’t check it for malicious software. Open it once in one of these ways, and macOS remembers your choice:
-
-- On macOS 15 and later, choose **Done**, then open System Settings › Privacy & Security, scroll to *“Visor” was blocked*, click **Open Anyway** and confirm.
-- On macOS 13 and 14, Control-click Visor in Applications, choose **Open**, then **Open** again.
-- Or remove the quarantine flag in Terminal:
-
-  ```sh
-  xattr -dr com.apple.quarantine /Applications/Visor.app
-  ```
+Visor isn’t signed by Apple yet, so the first time you open it, macOS says it can’t check it for malicious software. Open it once as [Install on macOS](/docs/install-macos/#open-it-the-first-time) shows, and macOS remembers your choice.
 
 If Doctor says *Move Visor to Applications first*, quit Visor, drag it into Applications and open it from there. Run from the disk image or Downloads, it can’t open when you log in.
 

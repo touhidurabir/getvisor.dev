@@ -3,14 +3,24 @@ Short answers to the questions people ask most. Can’t find yours? Start with [
 ## About Visor
 
 <Faq>
+<Q q="What is Visor?">
+
+Visor is a free, open-source GUI for supervisord, the process manager many developers use for queue workers and background jobs. It lives in the macOS menu bar or the Linux tray, and shows every process, its logs, CPU and memory. It explains and checks program configs, and manages supervisord on your servers over SSH.
+
+</Q>
 <Q q="Is Visor free?">
 
-Yes, with no account and no paid tier.
+Yes. Visor is free, with no account and no paid tier.
 
 </Q>
 <Q q="Is it open source?">
 
 Yes. The code is [on GitHub](https://github.com/touhidurabir/visor) under the GNU Affero General Public License v3.0 (AGPL-3.0), version 3 or any later version. Using Visor, or changing it for your own use, needs nothing more. If you share a changed Visor, or run it as a service for others, you share your changes under the same licence.
+
+</Q>
+<Q q="How is Visor different from supervisord’s web interface?">
+
+supervisord’s built-in web page (`[inet_http_server]`) lists the processes of one supervisord, with start, stop, restart and their logs, in a browser, and it needs a port open. Visor talks to the same supervisord over its socket, so no port has to be open. It also explains and edits configs with a diff and a backup, keeps issues and history, shows CPU and memory, and puts several servers in tabs.
 
 </Q>
 <Q q="Does it replace supervisord or supervisorctl?">
@@ -55,7 +65,7 @@ No. Visor never edits `supervisord.conf`. It only writes the program configs in 
 </Q>
 <Q q="Does quitting Visor stop my processes?">
 
-No. supervisord runs them. Quit Visor and they keep running; open it again and it picks up where they are.
+No. supervisord runs your processes, not Visor. Quit Visor and they keep running; open it again and it picks up where they are.
 
 </Q>
 <Q q="Does the config explanation use AI?">
@@ -91,6 +101,11 @@ No. It runs as you and never runs sudo on your computer. When a fix needs admin 
 <Q q="Why does macOS warn me when I open it?">
 
 Visor isn’t signed by Apple yet. Open it once from System Settings › Privacy & Security, or Control-click it and choose **Open** on macOS 13 and 14, and macOS remembers your choice. See [Install on macOS](/docs/install-macos/#open-it-the-first-time).
+
+</Q>
+<Q q="Does Visor collect telemetry?">
+
+No. Visor has no account, no analytics and no telemetry. It talks only to supervisord, to the servers you add over SSH, and to AI tools on your computer when you turn its MCP server on.
 
 </Q>
 <Q q="Where does Visor keep its data?">
