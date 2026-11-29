@@ -30,6 +30,8 @@ In Visor, the dashboard says *Nothing answers at* followed by the socket or addr
 
 If supervisord is running but slow to answer, Visor says *supervisord isn’t answering* instead, and tries again on its next check.
 
+For every cause of these two errors, including a deleted socket and a supervisorctl that reads another config, see [supervisor.sock: no such file](/docs/supervisor-sock-no-such-file/).
+
 ## Permission denied on the socket
 
 supervisorctl has no message of its own for this, so it prints the Python error:
@@ -123,7 +125,7 @@ With `redirect_stderr=true`, the errors are in the stdout log: `supervisorctl ta
 - an environment variable the program needs, which supervisord doesn’t set;
 - a program that sends itself to the background and exits. Run it in the foreground instead.
 
-Fix the cause, then `supervisorctl start myapp`. A program that is meant to exit quickly, such as a one-off job, needs `startsecs=0`.
+Fix the cause, then `supervisorctl start myapp`. A program that is meant to exit quickly, such as a one-off job, needs `startsecs=0`. [FATAL Exited too quickly](/docs/exited-too-quickly/) goes through the causes one by one.
 
 In Visor, the config’s page opens with the **Last error** (see [A config’s page](/docs/processes/#a-configs-page)). It shows supervisord’s reason and how many times it tried, for example *Exited too quickly (process log may have details). supervisord gave up after 4 start attempts.* That number is `startretries` plus one. While supervisord is still retrying, it ends with *supervisord is retrying.* instead. Under it are the last lines of stderr, with **Restart**, **Open stderr log** and **Open in editor**. When a line of the config caused it, *Caused by line* links to that line and its fix. A program that reaches FATAL also opens a **Can’t start** issue (see [Kinds of issue](/docs/issues/#kinds-of-issue)).
 

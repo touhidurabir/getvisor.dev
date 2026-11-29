@@ -153,6 +153,43 @@ export const docGroups: DocGroup[] = [
       },
     ],
   },
+  {
+    title: "Guides",
+    pages: [
+      {
+        slug: "laravel-horizon-mac",
+        title: "Laravel Horizon on a Mac",
+        metaTitle: "Laravel Horizon and queues with Supervisor on a Mac",
+        description:
+          "Keep Laravel Horizon, queue:work and the scheduler running on macOS with Homebrew’s Supervisor: the configs, the PHP path fix, restarts after code changes.",
+        summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
+      },
+      {
+        slug: "supervisor-sock-no-such-file",
+        title: "supervisor.sock: no such file",
+        metaTitle: "Fix unix:///tmp/supervisor.sock no such file",
+        description:
+          "Why supervisorctl prints unix:///tmp/supervisor.sock no such file or refused connection, and the fix: start supervisord, match the config, move the socket.",
+        summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
+      },
+      {
+        slug: "exited-too-quickly",
+        title: "FATAL Exited too quickly",
+        metaTitle: "Supervisor FATAL Exited too quickly: how to fix",
+        description:
+          "What supervisord’s FATAL Exited too quickly and spawn error mean, how startsecs and startretries work, and how to find and fix why your program exits.",
+        summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
+      },
+      {
+        slug: "celery",
+        title: "Celery under supervisord",
+        metaTitle: "Run Celery worker and beat with Supervisor",
+        description:
+          "Run a Celery worker and beat under supervisord: the virtualenv path, environment, stopping without losing tasks, a single beat, and a group to restart both.",
+        summary: "A Celery worker and beat, with clean stops and a single beat.",
+      },
+    ],
+  },
 ];
 
 export type DocEntry = DocPage & { group: string; href: string };

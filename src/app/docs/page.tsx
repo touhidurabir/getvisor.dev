@@ -59,6 +59,9 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
+/* The guides share one icon: an open book. */
+const guideIcon = <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />;
+
 function Icon({ slug }: { slug: string }) {
   return (
     <svg
@@ -73,7 +76,7 @@ function Icon({ slug }: { slug: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      {icons[slug]}
+      {icons[slug] ?? guideIcon}
     </svg>
   );
 }
@@ -100,6 +103,7 @@ const intros: Record<string, string> = {
   "Get started": "Install Visor for your system, then let Doctor check the setup.",
   "Use Visor": "The screens you’ll use every day.",
   Reference: "Settings, keys and answers when something’s off.",
+  Guides: "supervisord how-tos, with the plain fix first and the Visor way after.",
 };
 
 function Arrow() {
@@ -184,6 +188,7 @@ const listClass: Record<string, string> = {
   "Get started": styles.steps,
   "Use Visor": styles.shotGrid,
   Reference: styles.refGrid,
+  Guides: styles.refGrid,
 };
 
 export default function DocsHome() {

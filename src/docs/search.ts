@@ -374,6 +374,8 @@ export function search(index: SearchDoc[], query: string, limit = 8): SearchResu
     score *= (matched / asked) ** 2;
     // A query that names a page lands on the top of that page first.
     if (!s.id && allInTitle && matched === asked) score *= 1.6;
+    // The guides go over the same ground as the Visor pages; on a tie of words, the Visor page wins.
+    if (s.doc.group === "Guides") score *= 0.6;
     results.push({
       key: `${s.doc.href}#${s.id}:${i}`,
       href: s.id ? `${s.doc.href}#${s.id}` : s.doc.href,
