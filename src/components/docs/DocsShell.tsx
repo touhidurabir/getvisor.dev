@@ -31,12 +31,16 @@ function groupsOf(pages: DocEntry[]): { title: string; pages: DocEntry[] }[] {
 function Sidebar({ current, pages, label }: { current?: string; pages: DocEntry[]; label: string }) {
   return (
     <nav aria-label={label} className={styles.side}>
-      {groupsOf(pages).map((g, gi) => (
-        <div key={g.title} className={styles.group}>
-          <p id={`docs-group-${gi}`} className={styles.groupTitle}>
+      {groupsOf(pages).map((g) => (
+        // A group's heading opens and closes its pages; works without JavaScript.
+        <details key={g.title} className={styles.group} open>
+          <summary className={styles.groupTitle}>
             {g.title}
-          </p>
-          <ul aria-labelledby={`docs-group-${gi}`}>
+            <svg className={styles.chev} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <ul>
             {g.pages.map((p) => (
               <li key={p.slug}>
                 <Link
@@ -48,7 +52,7 @@ function Sidebar({ current, pages, label }: { current?: string; pages: DocEntry[
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       ))}
     </nav>
   );
