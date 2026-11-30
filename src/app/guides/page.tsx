@@ -14,7 +14,12 @@ const title = "Supervisor (supervisord) guides: setups and error fixes";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  ...shareMetadata({ title, description, path: "/guides/" }),
+  ...shareMetadata({
+    title,
+    description,
+    path: "/guides/",
+    image: { url: "/guides/og.png", alt: "supervisord guides from Visor" },
+  }),
 };
 
 /* An open book, stroked like the docs home's icons. */
@@ -40,7 +45,7 @@ function BookIcon() {
 export default function GuidesHome() {
   return (
     <DocsShell crumb="Guides" title="supervisord guides" guides>
-      <JsonLd data={guidesHomeJsonLd()} />
+      <JsonLd data={guidesHomeJsonLd(description)} />
       <p>
         How to run common programs under supervisord (Supervisor), and how to fix the errors people
         search for most. Each guide works with plain config files and supervisorctl, so you can

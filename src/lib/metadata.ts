@@ -28,6 +28,8 @@ type PageMeta = {
   markdown?: string;
   /** A docs page: shared as an article, with its own card and dates. */
   article?: { image: string; alt: string; published?: Date; modified?: Date };
+  /** A page that isn't an article but has its own card. */
+  image?: { url: string; alt: string };
 };
 
 /** A docs page's or guide's share card, drawn by the og.png route beside it. */
@@ -40,8 +42,10 @@ export function ogImageFor(href: string): string {
  * page's openGraph replaces the layout's whole openGraph object, so every
  * page sets all of it here, the image included.
  */
-export function shareMetadata({ title, description, path, markdown, article }: PageMeta): Metadata {
-  const images = article ? [{ ...OG_IMAGE, url: article.image, alt: article.alt }] : [OG_IMAGE];
+export function shareMetadata({ title, description, path, markdown, article, image }: PageMeta): Metadata {
+  const images = article
+    ? [{ ...OG_IMAGE, url: article.image, alt: article.alt }]
+    : [image ? { ...OG_IMAGE, ...image } : OG_IMAGE];
   return {
     alternates: {
       canonical: path,

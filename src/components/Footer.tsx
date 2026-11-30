@@ -43,6 +43,7 @@ export function Footer() {
               <Link href={docs.installMac}>Install</Link>
               <Link href={docs.doctor}>Doctor</Link>
               <Link href={docs.faq}>FAQ</Link>
+              <Link href={docs.guides}>Guides</Link>
             </nav>
             <nav aria-label="Project" className={styles.col}>
               <span className={styles.label}>Project</span>

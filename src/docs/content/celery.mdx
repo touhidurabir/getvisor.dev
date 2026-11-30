@@ -1,4 +1,4 @@
-Celery’s workers and its beat scheduler are long-running programs, which is what supervisord is for: it starts them at boot, restarts them when they crash and stops them cleanly. Celery’s own docs ship example supervisord files. This guide is the same setup, with the parts that usually go wrong: the virtualenv, the environment, stopping without losing tasks and running a single beat.
+Celery’s workers and its beat scheduler are long-running programs, which is what supervisord is for: it starts them at boot, restarts them when they crash and stops them cleanly. Celery ships [example supervisord files](https://github.com/celery/celery/tree/main/extra/supervisord). This guide is the same setup, with the parts that usually go wrong: the virtualenv, the environment, stopping without losing tasks and running a single beat.
 
 The examples use a Django project called `acme` in `/srv/acme`, with a virtualenv in `.venv` and a Linux user `acme`. Change the names and paths to yours. For a project without Django, leave out `DJANGO_SETTINGS_MODULE`.
 
@@ -24,7 +24,7 @@ environment=DJANGO_SETTINGS_MODULE="acme.settings"
 - **`directory=`** is where `-A acme` is imported from.
 - **`startsecs=10`**, as in Celery’s example: the worker has to stay up for 10 seconds to count as started, so a worker that dies while starting up shows as a failed start.
 - **`stopwaitsecs=600`:** on stop, supervisord sends `TERM`, and the worker stops taking new tasks and finishes the ones it’s running. After 600 seconds, supervisord kills it and those tasks are cut off. Set it above your longest task.
-- **`stopasgroup` and `killasgroup`** send the signal to the worker’s pool processes too, so none are left running after a stop.
+- **`stopasgroup` and `killasgroup`** send the signal to the worker’s pool processes too, so none are left running after a stop. More on these and every other setting in [Every supervisord option, explained](/guides/supervisord-config-options/#stopasgroup-and-killasgroup).
 - **`environment=`** sets what the worker needs. Quote each value, and write a `%` as `%%`, because supervisord expands `%(name)s` in its config.
 - **`user=`** works when supervisord runs as root, as the Linux packages do. If yours runs as you, as with Homebrew on a Mac, leave it out.
 

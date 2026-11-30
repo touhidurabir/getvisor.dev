@@ -8,7 +8,7 @@ and `supervisorctl start myapp` prints `myapp: ERROR (spawn error)`. supervisord
 
 ## What supervisord did
 
-A program counts as started once it has stayed up for `startsecs` seconds, 1 by default. If it exits sooner, it goes to BACKOFF, and supervisord tries again, waiting a second longer each time, up to `startretries` more times, 3 by default. After that it’s FATAL. A FATAL program stays stopped, even with `autorestart=true`, until you start it.
+A program counts as started once it has stayed up for `startsecs` seconds, 1 by default. If it exits sooner, it goes to BACKOFF, and supervisord tries again, waiting a second longer each time, up to `startretries` more times, 3 by default. After that it’s FATAL. A FATAL program stays stopped, even with `autorestart=true`, until you start it. [startsecs and startretries](/guides/supervisord-config-options/#starting) has the details, and [supervisord’s docs](https://supervisord.org/configuration.html#program-x-section-values) the reference.
 
 supervisord’s own log shows each try. Read it with `supervisorctl maintail`:
 

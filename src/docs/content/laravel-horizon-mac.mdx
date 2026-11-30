@@ -75,8 +75,8 @@ stdout_logfile=/Users/you/Sites/acme/storage/logs/horizon.log
 
 - `directory=` is the app’s folder, so `artisan` is found.
 - `autorestart=true` starts Horizon again whenever it exits.
-- `stopwaitsecs=3600` gives running jobs up to an hour to finish when you stop Horizon, before supervisord kills it. Set it a little above your longest job.
-- There’s no `user=` line. Laravel’s docs show `user=forge` for a server, where supervisord runs as root. Here it already runs as you, and `user=` works only for root.
+- `stopwaitsecs=3600` gives running jobs up to an hour to finish when you stop Horizon, before supervisord kills it. Set it a little above your longest job. [Every supervisord option, explained](/guides/supervisord-config-options/) covers each line in more depth.
+- There’s no `user=` line. [Laravel’s docs](https://laravel.com/docs/horizon#deploying-horizon) show `user=forge` for a server, where supervisord runs as root. Here it already runs as you, and `user=` works only for root.
 
 Load the file and check it:
 

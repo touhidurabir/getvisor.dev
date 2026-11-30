@@ -1,6 +1,6 @@
 A supervisord program file is only a dozen lines, but each line changes how your program starts, stops, restarts or logs, and a few of the defaults catch people out. This guide goes through every setting supervisord accepts, grouped by what it controls: the default, what it does, and what happens when you change it.
 
-The examples lean on Laravel, because queue workers are what most people run under supervisord, and the Laravel notes are set apart so you can find them. Every setting works the same for any program. The defaults come from supervisord 4.2.5’s source; 4.3.0, the latest release, didn’t change any program settings.
+The examples lean on Laravel, because queue workers are what most people run under supervisord, and the Laravel notes are set apart so you can find them. Every setting works the same for any program. The defaults come from supervisord 4.2.5’s source and [its configuration docs](https://supervisord.org/configuration.html); 4.3.0, the latest release, didn’t change any program settings.
 
 ## At a glance
 
@@ -32,7 +32,7 @@ Every setting a `[program:x]` section takes, in the order this guide covers them
 
 ## A Laravel worker, line by line
 
-This is the worker from Laravel’s queue docs, with full paths:
+This is the worker from [Laravel’s queue docs](https://laravel.com/docs/queues#supervisor-configuration), with full paths:
 
 ```ini
 [program:acme-queue]
@@ -360,7 +360,7 @@ A higher value costs time: `stop`, `restart`, `update` and a deploy that restart
 
 <Note title="In Laravel">
 
-Set it above your longest job, as Laravel’s docs say; their example uses 3600. A job killed halfway goes back on the queue after `retry_after` seconds and runs again from the start. Keep the worker’s `--timeout` a few seconds below `retry_after` in `config/queue.php`, so a stuck job is stopped before another worker picks it up.
+Set it above your longest job, as [Laravel’s docs](https://laravel.com/docs/queues#supervisor-configuration) say; their example uses 3600. A job killed halfway goes back on the queue after `retry_after` seconds and runs again from the start. Keep the worker’s `--timeout` a few seconds below `retry_after` in `config/queue.php`, so a stuck job is stopped before another worker picks it up.
 
 </Note>
 
@@ -505,7 +505,7 @@ The `[supervisord]` section configures supervisord itself, and some of its setti
   <tr><td>`pidfile`</td><td>`supervisord.pid` in the folder it starts from</td><td>Your service manager expects it elsewhere.</td></tr>
   <tr><td>`nodaemon`</td><td>false</td><td>Docker, or anything that needs supervisord in the foreground: set `true`.</td></tr>
   <tr><td>`silent`</td><td>false</td><td>In the foreground, you don’t want its log on the terminal.</td></tr>
-  <tr><td>`minfds`</td><td>1024</td><td>Programs keep many files or connections open. Every program inherits the limit; Laravel’s Reverb docs suggest `minfds=10000`.</td></tr>
+  <tr><td>`minfds`</td><td>1024</td><td>Programs keep many files or connections open. Every program inherits the limit; [Laravel’s Reverb docs](https://laravel.com/docs/reverb#process-management) suggest `minfds=10000`.</td></tr>
   <tr><td>`minprocs`</td><td>200</td><td>Programs start many processes.</td></tr>
   <tr><td>`umask`</td><td>022</td><td>supervisord’s own files need other permissions.</td></tr>
   <tr><td>`user`</td><td>no switch</td><td>supervisord starts as root but should run as another user.</td></tr>
@@ -531,7 +531,7 @@ The other sections connect supervisorctl to supervisord:
 
 <Table caption="The settings that matter for each Laravel process" head={["Process", "Settings that matter"]}>
   <tr><td>`queue:work`</td><td>`numprocs` for concurrency, `autorestart=true`, `stopwaitsecs` above your longest job, `stopasgroup` and `killasgroup`, and `--max-time` in the command.</td></tr>
-  <tr><td>Horizon</td><td>`numprocs=1`, `autorestart=true`, `stopwaitsecs` above your longest job. Restart it with `php artisan horizon:terminate`.</td></tr>
+  <tr><td>Horizon</td><td>`numprocs=1`, `autorestart=true`, `stopwaitsecs` above your longest job, as in [Horizon’s docs](https://laravel.com/docs/horizon#deploying-horizon). Restart it with `php artisan horizon:terminate`.</td></tr>
   <tr><td>Scheduler</td><td>`schedule:work` with `numprocs=1`. On a server, Laravel’s docs run `schedule:run` from cron instead.</td></tr>
   <tr><td>Reverb</td><td>`numprocs=1`, and `minfds` raised in `[supervisord]`. Restart it with `php artisan reverb:restart`.</td></tr>
   <tr><td>Octane</td><td>`numprocs=1`; Laravel’s docs use `stopwaitsecs=3600`.</td></tr>

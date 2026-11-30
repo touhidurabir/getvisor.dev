@@ -1,4 +1,4 @@
-import type { DocEntry } from "@/docs/nav";
+import { type DocEntry, guidePages } from "@/docs/nav";
 import { site } from "@/site.config";
 import { shotSrc, type ShotName } from "@/docs/shots";
 import { firstPublished, lastModified, pageSources } from "./lastmod";
@@ -148,12 +148,42 @@ export function docsHomeJsonLd(): Thing {
   ]);
 }
 
-/** The guides home: its place in the site. */
-export function guidesHomeJsonLd(): Thing {
-  return breadcrumbs([
-    { name: "Visor", path: "/" },
-    { name: "Guides", path: "/guides/" },
-  ]);
+/** What the guides are about: supervisord itself, not Visor. */
+const SUPERVISORD: Thing = {
+  "@type": "Thing",
+  name: "Supervisor (supervisord)",
+  url: "https://supervisord.org/",
+  sameAs: ["https://github.com/Supervisor/supervisor", "https://pypi.org/project/supervisor/"],
+};
+
+/** The guides home: a list of the guides, and its place in the site. */
+export function guidesHomeJsonLd(description: string): Thing {
+  return {
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "supervisord guides",
+        description,
+        url: abs("/guides/"),
+        inLanguage: "en",
+        isPartOf: { "@id": WEBSITE_ID },
+        about: SUPERVISORD,
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: guidePages.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: abs(p.href),
+            name: p.title,
+          })),
+        },
+      },
+      breadcrumbs([
+        { name: "Visor", path: "/" },
+        { name: "Guides", path: "/guides/" },
+      ]),
+    ],
+  };
 }
 
 /** One docs page or guide: a technical article, and its breadcrumb trail. */
@@ -171,8 +201,8 @@ export function docJsonLd(page: DocEntry): Thing {
         inLanguage: "en",
         articleSection: page.group,
         isPartOf: { "@id": WEBSITE_ID },
-        // A guide is about supervisord; Visor is only its last section.
-        ...(guide ? {} : { about: { "@id": APP_ID } }),
+        // A guide is about supervisord; Visor only comes up in its last section.
+        ...(guide ? { about: SUPERVISORD, mentions: { "@id": APP_ID } } : { about: { "@id": APP_ID } }),
         author: maker,
         publisher: maker,
         mainEntityOfPage: abs(page.href),
