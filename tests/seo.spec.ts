@@ -8,6 +8,11 @@ function html(route: string): string {
   return readFileSync(path.join(OUT, route, "index.html"), "utf8");
 }
 
+/** Every docs page and guide, without the two home pages. */
+function articles(): string[] {
+  return routes().filter((r) => /^\/(docs|guides)\/./.test(r));
+}
+
 function jsonLd(page: string): Record<string, unknown>[] {
   return [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(
     (m) => JSON.parse(m[1]),
@@ -44,16 +49,16 @@ test("every route has valid structured data", () => {
     for (const d of data) expect(d["@context"]).toBe("https://schema.org");
     const t = types(data);
     if (route === "/") expect(t).toEqual(expect.arrayContaining(["WebSite", "SoftwareApplication"]));
-    else if (route === "/docs/") expect(t).toContain("BreadcrumbList");
+    else if (route === "/docs/" || route === "/guides/") expect(t).toContain("BreadcrumbList");
     else expect(t).toEqual(expect.arrayContaining(["TechArticle", "BreadcrumbList"]));
   }
 });
 
-test("llms.txt links every docs page and llms-full.txt holds them", () => {
+test("llms.txt links every docs page and guide, and llms-full.txt holds them", () => {
   const index = readFileSync(path.join(OUT, "llms.txt"), "utf8");
   const full = readFileSync(path.join(OUT, "llms-full.txt"), "utf8");
   expect(index.startsWith("# Visor\n")).toBe(true);
-  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+  for (const route of articles()) {
     expect(index, `llms.txt is missing ${route}`).toContain(`https://getvisor.dev${route})`);
     expect(full, `llms-full.txt is missing ${route}`).toContain(`Source: https://getvisor.dev${route}`);
   }
@@ -66,7 +71,7 @@ test("llms.txt links every docs page and llms-full.txt holds them", () => {
 });
 
 test("each docs page has a Markdown copy, linked from its head", () => {
-  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+  for (const route of articles()) {
     const md = readFileSync(path.join(OUT, route, "index.md"), "utf8");
     expect(md, `${route}index.md`).toMatch(/^# .+\n\n> .+\n\nSource: https:\/\/getvisor\.dev/);
     expect(md).not.toMatch(/<(Shot|Table|Note|Faq|Q|MenuBarIcons)\b/);
@@ -93,7 +98,7 @@ test("security.txt names a contact and hasn't expired", () => {
 
 test("each docs page shares its own card, and the home page the main one", () => {
   expect(html("/")).toContain('<meta property="og:image" content="https://getvisor.dev/og.png"/>');
-  for (const route of routes().filter((r) => r.startsWith("/docs/") && r !== "/docs/")) {
+  for (const route of articles()) {
     const page = html(route);
     expect(page, route).toContain(`<meta property="og:image" content="https://getvisor.dev${route}og.png"/>`);
     expect(page, route).toContain('<meta property="og:type" content="article"/>');

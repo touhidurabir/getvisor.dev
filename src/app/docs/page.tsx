@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/components/docs/DocsShell";
-import { docGroups, docHref, type DocPage } from "@/docs/nav";
+import { docGroups, docHref, docs, type DocPage } from "@/docs/nav";
 import { shots, thumbSrc, type ShotName } from "@/docs/shots";
 import { slugify } from "@/docs/slug";
 import { JsonLd, docsHomeJsonLd } from "@/lib/jsonld";
@@ -193,6 +193,10 @@ export default function DocsHome() {
       <p>
         How to install Visor, get it talking to supervisord, and use it day to day. New here? Pick
         the install page for your system, then let Doctor check the rest.
+      </p>
+      <p>
+        Stuck on supervisord itself, with or without Visor? The <Link href={docs.guides}>guides</Link>{" "}
+        cover common setups and errors.
       </p>
       {docGroups.map((g) => {
         const id = slugify(g.title);

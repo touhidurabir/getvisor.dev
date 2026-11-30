@@ -25,9 +25,10 @@ const cases: [query: string, expected: string][] = [
   ["homebrew", "/docs/install-macos/"],
   ["notifications not showing", "/docs/issues/#notifications"],
   ["mac says cant be opened", "/docs/troubleshooting/#macos-says-visor-cant-be-opened"],
-  ["numprocs", "/docs/configs/"],
+  ["numprocs", "/guides/supervisord-config-options/#numprocs"], // the guide explains it best
   ["windows", "/docs/faq/"],
   ["notif", "/docs/issues/"], // still typing
+  ["celery beat", "/guides/celery/"], // a guide
 ];
 
 const index = JSON.parse(

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { docPages } from "@/docs/nav";
+import { docPages, guidePages } from "@/docs/nav";
 import { lastModified, pageSources } from "@/lib/lastmod";
 import { site } from "@/site.config";
 
@@ -11,6 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/", sources: pageSources.home },
     { path: "/docs/", sources: pageSources.docsHome },
     ...docPages.map((p) => ({ path: p.href, sources: pageSources.doc(p.slug) })),
+    { path: "/guides/", sources: pageSources.guidesHome },
+    ...guidePages.map((p) => ({ path: p.href, sources: pageSources.doc(p.slug) })),
   ];
   return pages.map(({ path, sources }) => {
     const lastModifiedDate = lastModified(sources);

@@ -25,6 +25,7 @@ export function Nav() {
         <div className={styles.links}>
           <Link href="/#features">Features</Link>
           <Link href={docs.home}>Docs</Link>
+          <Link href={docs.guides}>Guides</Link>
           <Link href="/#faq">FAQ</Link>
           <a href={site.links.source} target="_blank" rel="noopener noreferrer">
             GitHub<span className="sr-only"> (opens in a new tab)</span>

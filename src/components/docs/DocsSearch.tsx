@@ -7,10 +7,10 @@ import styles from "./DocsSearch.module.css";
 
 const INDEX_URL = "/docs/search-index.json";
 
-/** The header's search field, shown on docs pages only. */
+/** The header's search field, shown on docs and guide pages only. */
 export function DocsSearch() {
   const pathname = usePathname();
-  if (!pathname?.startsWith("/docs")) return null;
+  if (!pathname?.startsWith("/docs") && !pathname?.startsWith("/guides")) return null;
   return <SearchDialog />;
 }
 
