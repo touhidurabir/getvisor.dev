@@ -38,6 +38,8 @@ export type SiteConfig = {
     reportProblem: string | null;
     security: string | null;
     contributing: string | null;
+    /** This website's own repository, for the "Edit this page on GitHub" links. */
+    siteSource: string;
   };
 };
 
@@ -61,6 +63,7 @@ export const site: SiteConfig = {
     reportProblem: "https://github.com/touhidurabir/visor/issues/new/choose",
     security: "https://github.com/touhidurabir/visor/security/policy",
     contributing: "https://github.com/touhidurabir/visor/blob/main/CONTRIBUTING.md",
+    siteSource: "https://github.com/touhidurabir/getvisor.dev",
   },
 };
 

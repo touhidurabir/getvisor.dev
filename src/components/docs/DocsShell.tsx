@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Heading } from "@/docs/content";
 import { type DocEntry, docPages, guidePages, neighbours } from "@/docs/nav";
+import { site } from "@/site.config";
 import { Rail } from "./Rail";
 import styles from "./DocsShell.module.css";
 
@@ -92,6 +93,13 @@ export function DocsShell({ slug, crumb, crumbHref, title, byline, toc, guides, 
         <h1 className={`disp ${styles.title}`}>{title}</h1>
         {byline ? <p className={styles.byline}>{byline}</p> : null}
         <div className={styles.prose}>{children}</div>
+        {slug ? (
+          <p className={styles.edit}>
+            <a href={`${site.links.siteSource}/edit/main/src/docs/content/${slug}.mdx`}>
+              Edit this page on GitHub
+            </a>
+          </p>
+        ) : null}
         <PrevNext slug={slug} pages={pages} />
       </main>
       {toc && toc.length > 0 ? <Rail headings={toc} /> : null}

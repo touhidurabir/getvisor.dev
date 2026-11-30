@@ -260,6 +260,20 @@
 
 /* ---------- previous / next ---------- */
 
+.edit {
+  margin: 40px 0 0;
+  font-size: 14px;
+}
+
+.edit a {
+  color: var(--ink3);
+  text-underline-offset: 3px;
+}
+
+.edit a:hover {
+  color: var(--ink);
+}
+
 .prevNext {
   display: flex;
   flex-wrap: wrap;
