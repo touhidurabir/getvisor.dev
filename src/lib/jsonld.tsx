@@ -28,7 +28,10 @@ const maker: Thing = {
   "@id": MAKER_ID,
   name: site.maker.name,
   url: site.maker.url,
-  sameAs: [site.maker.url],
+  image: abs(site.maker.photo),
+  jobTitle: site.maker.jobTitle,
+  description: `${site.maker.jobTitle} in Dhaka, Bangladesh, and the maker of Visor.`,
+  sameAs: [site.maker.url, ...site.maker.profiles],
 };
 
 /** Real Visor windows, in the light theme, for the app's screenshot list. */
@@ -207,6 +210,9 @@ export function docJsonLd(page: DocEntry): Thing {
         publisher: maker,
         mainEntityOfPage: abs(page.href),
         image: abs(ogImageFor(page.href)),
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        copyrightHolder: { "@id": MAKER_ID },
+        ...(page.keywords ? { keywords: page.keywords.join(", ") } : {}),
         ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),
       },

@@ -20,6 +20,8 @@ export type DocPage = {
   summary: string;
   /** Guides only: who it's for, on the guides home's cards. */
   audience?: string;
+  /** Guides only: the topics, shown in the guide's header and listed as its keywords. */
+  keywords?: string[];
 };
 
 export type DocGroup = {
@@ -196,6 +198,7 @@ export const guides: DocPage[] = [
       "Every supervisord program option: what numprocs, startsecs, autorestart, stopwaitsecs and the log settings do, their defaults, with Laravel queue examples.",
     summary: "Each program setting, its default, and what changes when you change it.",
     audience: "Anyone writing a supervisord program file, Laravel developers first.",
+    keywords: ["supervisord", "Laravel", "queue workers", "config"],
   },
   {
     slug: "laravel-horizon-mac",
@@ -205,6 +208,7 @@ export const guides: DocPage[] = [
       "Keep Laravel Horizon, queue:work and the scheduler running on macOS with Homebrew’s Supervisor: the configs, the PHP path fix, restarts after code changes.",
     summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
     audience: "Laravel developers running queues on their own Mac.",
+    keywords: ["Laravel", "Horizon", "macOS", "Homebrew"],
   },
   {
     slug: "supervisor-sock-no-such-file",
@@ -214,6 +218,7 @@ export const guides: DocPage[] = [
       "Why supervisorctl prints unix:///tmp/supervisor.sock no such file or refused connection, and the fix: start supervisord, match the config, move the socket.",
     summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
     audience: "Anyone whose supervisorctl can’t reach supervisord.",
+    keywords: ["supervisorctl", "socket", "troubleshooting"],
   },
   {
     slug: "exited-too-quickly",
@@ -223,6 +228,7 @@ export const guides: DocPage[] = [
       "What supervisord’s FATAL Exited too quickly and spawn error mean, how startsecs and startretries work, and how to find and fix why your program exits.",
     summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
     audience: "Anyone with a program that supervisord won’t keep running.",
+    keywords: ["supervisord", "FATAL", "troubleshooting"],
   },
   {
     slug: "celery",
@@ -232,6 +238,7 @@ export const guides: DocPage[] = [
       "Run a Celery worker and beat under supervisord: the virtualenv path, environment, stopping without losing tasks, a single beat, and a group to restart both.",
     summary: "A Celery worker and beat, with clean stops and a single beat.",
     audience: "Python developers running Celery on a server.",
+    keywords: ["Python", "Celery", "Django"],
   },
 ];
 

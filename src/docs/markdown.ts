@@ -77,6 +77,9 @@ const INTRO = `> Visor is a free, open-source GUI for supervisord (Supervisor), 
 
 Visor talks to supervisord the same way supervisorctl does, over its socket or a local port. It also manages supervisord on Linux servers over SSH, each in a tab, with nothing installed on the server. It shows each process's CPU and memory, records who changed what in Activity, and has an MCP server so AI tools such as Claude Code, Codex and Cursor can read and manage supervisord, with access set per machine. It runs on macOS 13 or later (Apple Silicon and Intel) and on Linux (Ubuntu 24.04+ and Fedora 40+, x86_64). It needs no account. It is open source under the GNU AGPL-3.0 (or later), at https://github.com/touhidurabir/visor, and the downloads are on the release page there.`;
 
+const m = site.maker;
+const MAKER = `Visor, its docs and the guides are made by ${m.name} (${m.url}), a ${m.jobTitle.toLowerCase()} in Dhaka, Bangladesh. Elsewhere: ${m.profiles.join(", ")}.`;
+
 /** /llms.txt: what Visor is and an index of the docs. */
 export function llmsIndex(): string {
   const section = (title: string, pages: DocEntry[]) =>
@@ -91,6 +94,8 @@ export function llmsIndex(): string {
     "# Visor",
     "",
     INTRO,
+    "",
+    MAKER,
     "",
     `- [Home page](${abs("/")}): what Visor does, the platforms and the downloads`,
     `- [Docs home](${abs("/docs/")}): every docs page by topic`,
@@ -118,6 +123,7 @@ export function docMarkdown(p: DocEntry): string {
     `> ${p.description}`,
     "",
     `Source: ${abs(p.href)}`,
+    `Author: ${site.maker.name} (${site.maker.url})`,
     "",
     pageMarkdown(p.slug),
   ].join("\n");
@@ -126,7 +132,7 @@ export function docMarkdown(p: DocEntry): string {
 /** /llms-full.txt: every docs page in reading order, then the guides, in Markdown. */
 export function llmsFull(): string {
   const pages = [...docPages, ...guidePages].map(docMarkdown);
-  return ["# Visor docs", "", INTRO, "", ...pages.flatMap((p) => ["---", "", p, ""])]
+  return ["# Visor docs", "", INTRO, "", MAKER, "", ...pages.flatMap((p) => ["---", "", p, ""])]
     .join("\n")
     .trimEnd()
     .concat("\n");

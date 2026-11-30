@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { DocsShell } from "@/components/docs/DocsShell";
+import { GuideHeader } from "@/components/docs/GuideHeader";
 import { headings } from "@/docs/content";
-import { markdownPath } from "@/docs/markdown";
+import { markdownPath, pageMarkdown } from "@/docs/markdown";
 import { findGuide, guidePages } from "@/docs/nav";
 import { JsonLd, docJsonLd } from "@/lib/jsonld";
 import { firstPublished, lastModified, pageSources } from "@/lib/lastmod";
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description: page.description,
+    ...(page.keywords ? { keywords: page.keywords } : {}),
     ...shareMetadata({
       title: `${title} · Visor`,
       description: page.description,
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         alt: `${page.title}, a supervisord guide from Visor`,
         published: firstPublished(pageSources.doc(page.slug)),
         modified: lastModified(pageSources.doc(page.slug)),
+        author: site.maker.url,
       },
     }),
   };
@@ -44,31 +47,16 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
   const page = findGuide(slug);
   if (!page) notFound();
   const { default: Content } = await import(`@/docs/content/${slug}.mdx`);
-  // Left out when git has no history to date it (see lastmod.ts).
-  const updated = lastModified(pageSources.doc(slug));
-  const byline = (
-    <>
-      By{" "}
-      <a href={site.maker.url} rel="author">
-        {site.maker.name}
-      </a>
-      , who makes Visor.
-      {updated ? (
-        <>
-          {" "}
-          Updated{" "}
-          <time dateTime={updated.toISOString()}>
-            {updated.toLocaleDateString("en-GB", {
-              day: "numeric",
-              month: "long",
-              year: "numeric",
-              timeZone: "UTC",
-            })}
-          </time>
-          .
-        </>
-      ) : null}
-    </>
+  const sources = pageSources.doc(slug);
+  // About 200 words a minute, code included.
+  const minutes = Math.max(1, Math.round(pageMarkdown(slug).split(/\s+/).length / 200));
+  const header = (
+    <GuideHeader
+      page={page}
+      published={firstPublished(sources)}
+      updated={lastModified(sources)}
+      minutes={minutes}
+    />
   );
   return (
     <DocsShell
@@ -76,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<Params> })
       crumb="Guides"
       crumbHref="/guides/"
       title={page.title}
-      byline={byline}
+      header={header}
       toc={headings(slug)}
       guides
     >

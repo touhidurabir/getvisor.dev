@@ -1,136 +1,91 @@
 # getvisor.dev
 
-The website for **Visor**, a free menu-bar app for macOS and Linux that manages
-supervisord: it watches your processes, follows their logs and explains their
-configs in plain English.
+The website for [Visor](https://github.com/touhidurabir/visor), a free menu-bar
+app for macOS and Linux that manages supervisord. It has the landing page, the
+docs and the supervisord guides.
 
-The site is a static export of a Next.js (App Router) and TypeScript app. There
-is no server code: `npm run build` writes plain HTML, CSS and JavaScript to
-`out/`, and any static host can serve that folder.
+It's a Next.js static export: `npm run build` writes plain files to `out/`, and
+there is no server code.
 
-## Requirements
+## Run it
 
-- Node 24 (see `.nvmrc`; with nvm, run `nvm use`)
-- npm, which comes with Node
-
-## Commands
+You need Node 24 (`.nvmrc`) and npm.
 
 ```sh
-npm install                       # install the pinned dependencies from package-lock.json
-npm run dev                       # dev server with hot reload at http://localhost:3000
-npm run build && npm run start    # build the static export into out/ and serve it at http://localhost:3000
-npm run lint                      # ESLint with Next's config
-npm run typecheck                 # generate route types, then run tsc in strict mode
-npm run check:contrast            # check the colour tokens meet WCAG AA in both themes
-npm run test:install              # once: download the WebKit browser Playwright uses
-npm test                          # build, then run the Playwright tests against out/
+npm install
+npm run dev                       # http://localhost:3000, with hot reload
+npm run build && npm run start    # build out/ and serve it like the live site
 ```
 
-`npm run start` serves `out/` the way a static host would, so check the built
-site with it before shipping. The 404 page is `out/404.html`.
+Before a pull request, all four must pass:
 
-## Tests
+```sh
+npm run lint
+npm run typecheck
+npm run check:contrast            # colour tokens meet WCAG AA in both themes
+npm test                          # builds, then runs the Playwright tests
+```
 
-`npm test` runs `next build` and then the Playwright tests in `tests/`, in
-WebKit, against `out/` served by `npm run start` on port 4173 (set `PORT` to
-change it). To run them again without rebuilding, use `npx playwright test`;
-they read `out/`, so build first after any change. The suite checks:
+- Run `npm run test:install` once, to download the WebKit browser.
+- The tests check every page loads with one h1, has no horizontal scroll at
+  390 px, has no axe violations in either theme, and has no broken links or
+  anchors. They also check search results and the SEO tags.
+- CI runs the same on every pull request. A push to `main` that passes also
+  deploys the site.
 
-- every route in the sitemap returns 200 and has one h1;
-- no route scrolls sideways at 390 px;
-- axe finds no WCAG 2.2 AA violation on any route, in dark and light;
-- the theme toggle switches and the choice survives a reload;
-- the docs search finds "Doctor", works from the keyboard and closes with Escape;
-- every internal link and `#anchor` in `out/` points at something that exists.
+## Where things are
 
-A failed run leaves a trace in `test-results/`
-(`npx playwright show-trace <file>`).
-
-CI (`.github/workflows/ci.yml`) runs on every pull request and on pushes to
-`main`, on an Ubuntu runner: lint, typecheck, the contrast check, then the
-build and the Playwright tests in WebKit. A failed run uploads its traces.
-
-## Layout
-
-- `src/app/`: pages, the root layout, the inline theme script and the fonts
-- `src/styles/tokens.css`: the "Pulse Night" colour tokens, dark and light
-- `src/components/`: the shared shell (nav, footer, theme switch, Pulse mark)
-- `src/components/landing/`: the landing page sections, shown with real Visor screens
-- `src/site.config.ts`: the version, the download links and the GitHub
-  links (see Releases below)
-- `src/docs/nav.ts`: the docs groups, page order and titles; the sidebar,
-  Previous / Next, the docs home, the routes and the search index all read it
-- The guides at `/guides/`: supervisord how-tos, apart from the docs about the
-  app. `guides` in `src/docs/nav.ts` lists them, their `.mdx` files sit with the
-  docs' in `src/docs/content/`, and `src/app/guides/` renders them and the
-  guides home
-- `src/docs/content/<slug>.mdx`: one file per docs page, rendered by
-  `src/app/docs/[slug]/page.tsx` with the components in `src/mdx-components.tsx`
-  (`<Note>` callouts, `<Table>` and `<Shot>` are available without an import)
-- `src/docs/shots.ts` and `public/docs/shots/`: the app screenshots, a light and
-  a dark file each; `<Shot name="dashboard" alt="…" />` shows the one that
-  matches the theme
-- `src/components/docs/`: the docs frame, the code block with its Copy button,
-  the "On this page" rail and the search dialog
-- `src/lib/metadata.ts`: the canonical link and share cards each page uses;
-  `src/lib/og.tsx` draws the share cards: `src/app/og.png/` for the home page
-  (with the real popover; `popover-dark.png` beside it is a PNG copy, since the
-  card can't draw WebP) and `src/app/docs/[slug]/og.png/` for each docs page;
-  `src/app/apple-touch-icon.png/` draws
-  the home-screen icon at build time; `sitemap.ts` and `robots.txt/` sit next
-  to them
-- For AI tools: `/llms.txt` (a map of the docs), `/llms-full.txt` (every page
-  in one file) and `/docs/<slug>/index.md` (each page as Markdown, linked from
-  its head), all built from the `.mdx` files by `src/docs/markdown.ts`
-- `/.well-known/security.txt` (RFC 9116): where to report a security problem;
-  its expiry is a year from the build, so every deploy renews it
-- `tests/`: the Playwright tests
+- `src/site.config.ts`: the release version, download links, GitHub links and
+  the author.
+- `src/docs/nav.ts`: every docs page and guide, with its order, title and
+  description. The sidebar, the routes, search and the sitemap all read it.
+- `src/docs/content/<slug>.mdx`: the text of each docs page and guide.
+- `src/app/`: the pages, including `docs/` and `guides/`, plus the sitemap,
+  `robots.txt`, `llms.txt` and the share images.
+- `src/components/`: the nav, footer and landing sections; `docs/` holds the
+  docs frame, search, code blocks and the guide header.
+- `src/styles/tokens.css`: every colour, dark and light.
+- `public/docs/shots/`: the app screenshots, one light and one dark each.
+- `tests/`: the Playwright tests.
 
 ## Docs
 
-To add a page, write `src/docs/content/<slug>.mdx` and add it to
-`src/docs/nav.ts`: to `docGroups` for a docs page, or to `guides` for a guide. Start the file with the lede paragraph (the h1 comes from
-`nav.ts`), use `##` for sections and `###` below them, and keep each heading's
-text unique on its page: the ids and the "On this page" rail come from the
-heading text, and the build fails on a duplicate. Fence commands as ```` ```sh ````
-(they get a `$` prompt that is never copied) and files as ```` ```ini ````.
-`[VERSION]` in code becomes the version from `site.config.ts` once it is set.
+To add a page, write `src/docs/content/<slug>.mdx` and list it in
+`src/docs/nav.ts`: in `docGroups` for a docs page, in `guides` for a guide.
 
-**Bold** names something you see in Visor (a button, a menu item, a setting)
-and shows as a tinted label; *italics* quote text Visor shows. Use a
-screenshot only where seeing the screen explains more than the words do.
+- Start with the opening paragraph. The h1 comes from `nav.ts`.
+- Use `##` and `###` headings, each unique on its page: they become the ids
+  and the "On this page" list.
+- **Bold** is for something on screen in Visor, *italics* for text Visor shows.
+- Fence commands as `sh` and config files as `ini`.
+- `<Note>`, `<Table>` and `<Shot>` work without an import.
+- The docs describe the app as it is on `main` in the Visor repo, in its exact
+  wording.
 
-Screenshots are real Visor windows, taken from the Visor repo's Playwright
-server-mode build against its sample sandbox, at 2× and in both themes. Retake
-them when the screen they show changes, then run `npm run shots:thumbs` (it
-needs `cwebp`, from `brew install webp`) to remake the small copies in
-`public/docs/shots/thumbs/` that the docs home's cards show. When the popover changes, also remake the share
-card's copy: `sips -s format png public/docs/shots/popover-dark.webp --out src/app/og.png/popover-dark.png`.
+Screenshots are real Visor windows, never mockups:
 
-The search index is built with the site at `/docs/search-index.json`; the
-dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.
+- They're taken from the Visor repo's Playwright build against its sample
+  processes, at 2× and in both themes.
+- After retaking them, run `npm run shots:thumbs` (needs `cwebp`) and
+  `scripts/guide-covers.sh` (macOS) to remake the thumbnails and the guide
+  covers.
 
-## Theme
+## Releases and deploys
 
-The site follows the visitor's system light or dark setting until they pick a
-theme with the toggle. The choice is kept in `localStorage`, and a small inline
-script in `<head>` applies it before the first paint.
+- **A new Visor release:** update `version`, the four download URLs and
+  `links.release` in `src/site.config.ts`, then merge to `main`.
+- **Deploys:** every green push to `main` goes live on Cloudflare Workers.
+  [DEPLOYMENT.md](DEPLOYMENT.md) covers deploying by hand and rolling back.
 
-## Releases
+## Licence
 
-`src/site.config.ts` holds the release the site offers: `version` (the nav
-chip, and `[VERSION]` in the docs' file names), the four download URLs and
-`links.release`. They all name the version, so update them together for each
-Visor release, using the file names on the release page. `url` is
-`https://getvisor.dev`; it feeds the canonical links, the share cards, the
-sitemap and `robots.txt`.
-
-The downloads and the header and footer links point to the Visor repository on
-GitHub. Until that repository is public they return 404 for anyone but its
-collaborators; the URLs don't change when it goes public.
-
-## Deployment
-
-The site runs on Cloudflare Workers at https://getvisor.dev. Every push to
-`main` that passes CI deploys it. [DEPLOYMENT.md](DEPLOYMENT.md) has the setup,
-deploying and rolling back by hand, and the live-site checks.
+- **The code:** [MIT](LICENSE).
+- **The docs and guides text, and the screenshots:**
+  [CC BY 4.0](LICENSE-docs). Reuse them with credit to Touhidur Rahman and a
+  link to the page, for example: *From "Celery under supervisord" by Touhidur
+  Rahman, https://getvisor.dev/guides/celery/, CC BY 4.0.*
+- **The code examples in the docs and guides:** free to copy, no credit
+  needed ([MIT No Attribution](LICENSE-examples)).
+- **The name Visor and its logo** aren't covered by any of these. Don't use
+  them in a way that suggests your project is Visor or made by its author.
+- **The fonts** in `src/lib/og-fonts/` keep their own SIL Open Font License.

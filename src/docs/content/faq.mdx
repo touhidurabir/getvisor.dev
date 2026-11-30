@@ -68,6 +68,13 @@ No. Visor never edits `supervisord.conf`. It only writes the program configs in 
 No. supervisord runs your processes, not Visor. Quit Visor and they keep running; open it again and it picks up where they are.
 
 </Q>
+<Q q="Will I know when a process goes down and stays down?">
+
+Yes. When supervisord gives up starting a program, it marks it FATAL, and it stays stopped, even with `autorestart=true`, until someone starts it again. Visor opens a *Can’t start* issue, notifies you, and shows the filled badge in the menu bar. It does this for a process that was already FATAL when Visor opened, too.
+
+You also see the earlier signs: the icon changes as soon as supervisord starts retrying (BACKOFF), an unexpected exit opens an issue the first time it happens, and a crash loop opens its own [issue](/docs/issues/#crash-loops) (5 restarts in 10 minutes by default, adjustable in [Settings](/docs/settings/)). Notifications cover the configs you [watch](/docs/issues/#watching-a-config), and new configs are watched.
+
+</Q>
 <Q q="Does the config explanation use AI?">
 
 No. Visor reads the settings and words them itself, from the file. Nothing is sent anywhere to explain a config.

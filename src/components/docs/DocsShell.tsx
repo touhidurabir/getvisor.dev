@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Heading } from "@/docs/content";
 import { type DocEntry, docPages, guidePages, neighbours } from "@/docs/nav";
+import { site } from "@/site.config";
 import { Rail } from "./Rail";
 import styles from "./DocsShell.module.css";
 
@@ -12,8 +13,8 @@ type Props = {
   /** Makes the crumb a link, to the section's home. */
   crumbHref?: string;
   title: string;
-  /** A line under the h1, such as a guide's author and date. */
-  byline?: React.ReactNode;
+  /** Under the h1: a guide's header, with its author and dates. */
+  header?: React.ReactNode;
   /** The page's h2s for the "On this page" rail; leave out for no rail. */
   toc?: Heading[];
   /** A guide or the guides home: the sidebar and Previous / Next list the guides. */
@@ -30,12 +31,16 @@ function groupsOf(pages: DocEntry[]): { title: string; pages: DocEntry[] }[] {
 function Sidebar({ current, pages, label }: { current?: string; pages: DocEntry[]; label: string }) {
   return (
     <nav aria-label={label} className={styles.side}>
-      {groupsOf(pages).map((g, gi) => (
-        <div key={g.title} className={styles.group}>
-          <p id={`docs-group-${gi}`} className={styles.groupTitle}>
+      {groupsOf(pages).map((g) => (
+        // A group's heading opens and closes its pages; works without JavaScript.
+        <details key={g.title} className={styles.group} open>
+          <summary className={styles.groupTitle}>
             {g.title}
-          </p>
-          <ul aria-labelledby={`docs-group-${gi}`}>
+            <svg className={styles.chev} width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </summary>
+          <ul>
             {g.pages.map((p) => (
               <li key={p.slug}>
                 <Link
@@ -47,7 +52,7 @@ function Sidebar({ current, pages, label }: { current?: string; pages: DocEntry[
               </li>
             ))}
           </ul>
-        </div>
+        </details>
       ))}
     </nav>
   );
@@ -82,7 +87,7 @@ function PrevNext({ slug, pages }: { slug?: string; pages: DocEntry[] }) {
 }
 
 /** The docs page frame: sidebar, content column with Previous / Next, and the rail. */
-export function DocsShell({ slug, crumb, crumbHref, title, byline, toc, guides, children }: Props) {
+export function DocsShell({ slug, crumb, crumbHref, title, header, toc, guides, children }: Props) {
   const pages = guides ? guidePages : docPages;
   return (
     <div className={styles.shell}>
@@ -90,8 +95,25 @@ export function DocsShell({ slug, crumb, crumbHref, title, byline, toc, guides, 
       <main id="main" className={styles.main}>
         <p className={styles.crumb}>{crumbHref ? <Link href={crumbHref}>{crumb}</Link> : crumb}</p>
         <h1 className={`disp ${styles.title}`}>{title}</h1>
-        {byline ? <p className={styles.byline}>{byline}</p> : null}
+        {header}
         <div className={styles.prose}>{children}</div>
+        {slug ? (
+          <div className={styles.edit}>
+            <p>
+              <a href={`${site.links.siteSource}/edit/main/src/docs/content/${slug}.mdx`}>
+                Edit this page on GitHub
+              </a>
+            </p>
+            <p>
+              The text is under{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">
+                CC BY 4.0
+              </a>
+              : reuse it with credit to {site.maker.name} and a link to this page. The code
+              examples are free to copy.
+            </p>
+          </div>
+        ) : null}
         <PrevNext slug={slug} pages={pages} />
       </main>
       {toc && toc.length > 0 ? <Rail headings={toc} /> : null}
