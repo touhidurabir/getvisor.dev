@@ -3,7 +3,7 @@ An issue opens when a process can’t start, exits when it shouldn’t, or keeps
 ## Kinds of issue
 
 <Table caption="Kinds of issue" head={["Kind", "Opens when", "Closes"]}>
-  <tr><td>**Can’t start**</td><td>A process reaches FATAL: supervisord gave up starting it.</td><td>By itself, once the process has stayed running for a minute.</td></tr>
+  <tr><td>**Can’t start**</td><td>A process reaches FATAL: supervisord gave up starting it. It won’t start again by itself, even with `autorestart=true`.</td><td>By itself, once the process has stayed running for a minute.</td></tr>
   <tr><td>**Exited unexpectedly**</td><td>A process exits with a code its config doesn’t expect. A planned exit, such as a queue worker reaching its `--max-time`, opens nothing.</td><td>When you resolve it, or when its program is removed.</td></tr>
   <tr><td>**Crash loop**</td><td>supervisord restarts a process again and again: 5 times within 10 minutes by default.</td><td>When you resolve it, or when its program is removed.</td></tr>
   <tr><td>**supervisord unreachable**</td><td>Two checks in a row get no answer, or supervisord turns down the password. On a server whose SSH connection dropped, it says *Can’t reach the server over SSH* instead.</td><td>When supervisord answers again.</td></tr>
