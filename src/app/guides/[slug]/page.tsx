@@ -8,6 +8,7 @@ import { findGuide, guidePages } from "@/docs/nav";
 import { JsonLd, docJsonLd } from "@/lib/jsonld";
 import { firstPublished, lastModified, pageSources } from "@/lib/lastmod";
 import { ogImageFor, shareMetadata } from "@/lib/metadata";
+import { site } from "@/site.config";
 
 type Params = { slug: string };
 
@@ -24,6 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     title,
     description: page.description,
+    ...(page.keywords ? { keywords: page.keywords } : {}),
     ...shareMetadata({
       title: `${title} · Visor`,
       description: page.description,
@@ -34,6 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
         alt: `${page.title}, a supervisord guide from Visor`,
         published: firstPublished(pageSources.doc(page.slug)),
         modified: lastModified(pageSources.doc(page.slug)),
+        author: site.maker.url,
       },
     }),
   };

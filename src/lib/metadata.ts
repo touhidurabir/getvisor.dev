@@ -27,7 +27,14 @@ type PageMeta = {
   /** The page's Markdown copy, linked as rel="alternate" for AI tools. */
   markdown?: string;
   /** A docs page: shared as an article, with its own card and dates. */
-  article?: { image: string; alt: string; published?: Date; modified?: Date };
+  article?: {
+    image: string;
+    alt: string;
+    published?: Date;
+    modified?: Date;
+    /** The author's own site, for article:author. */
+    author?: string;
+  };
   /** A page that isn't an article but has its own card. */
   image?: { url: string; alt: string };
 };
@@ -57,6 +64,7 @@ export function shareMetadata({ title, description, path, markdown, article, ima
             type: "article",
             ...(article.published ? { publishedTime: article.published.toISOString() } : {}),
             ...(article.modified ? { modifiedTime: article.modified.toISOString() } : {}),
+            ...(article.author ? { authors: [article.author] } : {}),
           }
         : { type: "website" }),
       siteName: "Visor",

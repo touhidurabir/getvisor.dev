@@ -210,6 +210,7 @@ export function docJsonLd(page: DocEntry): Thing {
         publisher: maker,
         mainEntityOfPage: abs(page.href),
         image: abs(ogImageFor(page.href)),
+        ...(page.keywords ? { keywords: page.keywords.join(", ") } : {}),
         ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),
       },
