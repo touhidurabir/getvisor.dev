@@ -58,5 +58,6 @@ Keep a pull request to one change, and say in it what you changed and why.
 
 ## Licence
 
-By contributing, you agree that your contribution is licensed under the same
-terms as the rest of this repository.
+By contributing, you agree that your code is licensed under the MIT License,
+and your writing for the docs and guides under CC BY 4.0, like the rest of this
+repository. README.md → Licence says which covers what.

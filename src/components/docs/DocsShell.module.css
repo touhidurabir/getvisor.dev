@@ -253,6 +253,11 @@
 .edit {
   margin: 40px 0 0;
   font-size: 14px;
+  color: var(--ink3);
+}
+
+.edit p {
+  margin: 0 0 6px;
 }
 
 .edit a {

@@ -210,6 +210,8 @@ export function docJsonLd(page: DocEntry): Thing {
         publisher: maker,
         mainEntityOfPage: abs(page.href),
         image: abs(ogImageFor(page.href)),
+        license: "https://creativecommons.org/licenses/by/4.0/",
+        copyrightHolder: { "@id": MAKER_ID },
         ...(page.keywords ? { keywords: page.keywords.join(", ") } : {}),
         ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),

@@ -94,11 +94,21 @@ export function DocsShell({ slug, crumb, crumbHref, title, header, toc, guides, 
         {header}
         <div className={styles.prose}>{children}</div>
         {slug ? (
-          <p className={styles.edit}>
-            <a href={`${site.links.siteSource}/edit/main/src/docs/content/${slug}.mdx`}>
-              Edit this page on GitHub
-            </a>
-          </p>
+          <div className={styles.edit}>
+            <p>
+              <a href={`${site.links.siteSource}/edit/main/src/docs/content/${slug}.mdx`}>
+                Edit this page on GitHub
+              </a>
+            </p>
+            <p>
+              The text is under{" "}
+              <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">
+                CC BY 4.0
+              </a>
+              : reuse it with credit to {site.maker.name} and a link to this page. The code
+              examples are free to copy.
+            </p>
+          </div>
         ) : null}
         <PrevNext slug={slug} pages={pages} />
       </main>

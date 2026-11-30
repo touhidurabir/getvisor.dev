@@ -134,3 +134,41 @@ collaborators; the URLs don't change when it goes public.
 The site runs on Cloudflare Workers at https://getvisor.dev. Every push to
 `main` that passes CI deploys it. [DEPLOYMENT.md](DEPLOYMENT.md) has the setup,
 deploying and rolling back by hand, and the live-site checks.
+
+## Licence
+
+The site has two licences, one for its code and one for its writing.
+
+- **The code** (everything except what the next point lists) is under the
+  [MIT License](LICENSE).
+- **The text of the docs and guides** (`src/docs/content/`) and the
+  screenshots (`public/docs/shots/`) are under
+  [Creative Commons Attribution 4.0](LICENSE-docs) (CC BY 4.0). You can share
+  and adapt them, also commercially, as long as you credit Touhidur Rahman,
+  link to the page you used and say if you changed it. For example: *From
+  "Celery under supervisord" by Touhidur Rahman, https://getvisor.dev/guides/celery/, CC BY 4.0.*
+- **The code examples in the docs and guides**, such as config files and
+  commands, are free to copy into your own work with no conditions and no
+  credit needed (MIT No Attribution):
+
+  > Permission is hereby granted, free of charge, to any person obtaining a
+  > copy of this software and associated documentation files (the
+  > "Software"), to deal in the Software without restriction, including
+  > without limitation the rights to use, copy, modify, merge, publish,
+  > distribute, sublicense, and/or sell copies of the Software, and to permit
+  > persons to whom the Software is furnished to do so.
+  >
+  > THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  > IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  > FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  > AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  > LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  > FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+  > DEALINGS IN THE SOFTWARE.
+
+The name Visor and the Visor logo (`src/app/icon.svg` and the marks drawn from
+it) are not covered by any of these licences. Don't use them in a way that
+suggests your project is Visor or is made by its author.
+
+The fonts in `src/lib/og-fonts/` keep their own licence, the SIL Open Font
+License 1.1, in the same folder.
