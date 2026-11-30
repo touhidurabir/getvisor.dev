@@ -28,7 +28,7 @@ const maker: Thing = {
   "@id": MAKER_ID,
   name: site.maker.name,
   url: site.maker.url,
-  sameAs: [site.maker.url],
+  sameAs: [site.maker.url, "https://github.com/touhidurabir"],
 };
 
 /** Real Visor windows, in the light theme, for the app's screenshot list. */

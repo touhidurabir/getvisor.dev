@@ -22,7 +22,10 @@ export type Downloads = {
 export type SiteConfig = {
   /** The live origin, for canonical links, Open Graph, the sitemap and robots.txt. */
   url: string;
-  /** Who makes Visor: the footer credit, the author meta tag and the structured data. */
+  /**
+   * Who makes Visor: the footer credit, the guides' author line, the author
+   * meta tag and the structured data. `url` is the maker's own site.
+   */
   maker: { name: string; url: string };
   /** Shown in the nav chip and filled into file names in the docs, for example "v1.0.0". */
   version: string | null;
@@ -47,7 +50,7 @@ const RELEASE = "https://github.com/touhidurabir/visor/releases/download/v1.0.0"
 
 export const site: SiteConfig = {
   url: "https://getvisor.dev",
-  maker: { name: "Touhidur Rahman", url: "https://github.com/touhidurabir" },
+  maker: { name: "Touhidur Rahman", url: "https://touhidurabir.github.io/" },
   version: "v1.0.0",
   released: "2026-11-27",
   downloads: {
