@@ -13,8 +13,8 @@ type Props = {
   /** Makes the crumb a link, to the section's home. */
   crumbHref?: string;
   title: string;
-  /** A line under the h1, such as a guide's author and date. */
-  byline?: React.ReactNode;
+  /** Under the h1: a guide's header, with its author and dates. */
+  header?: React.ReactNode;
   /** The page's h2s for the "On this page" rail; leave out for no rail. */
   toc?: Heading[];
   /** A guide or the guides home: the sidebar and Previous / Next list the guides. */
@@ -83,7 +83,7 @@ function PrevNext({ slug, pages }: { slug?: string; pages: DocEntry[] }) {
 }
 
 /** The docs page frame: sidebar, content column with Previous / Next, and the rail. */
-export function DocsShell({ slug, crumb, crumbHref, title, byline, toc, guides, children }: Props) {
+export function DocsShell({ slug, crumb, crumbHref, title, header, toc, guides, children }: Props) {
   const pages = guides ? guidePages : docPages;
   return (
     <div className={styles.shell}>
@@ -91,7 +91,7 @@ export function DocsShell({ slug, crumb, crumbHref, title, byline, toc, guides, 
       <main id="main" className={styles.main}>
         <p className={styles.crumb}>{crumbHref ? <Link href={crumbHref}>{crumb}</Link> : crumb}</p>
         <h1 className={`disp ${styles.title}`}>{title}</h1>
-        {byline ? <p className={styles.byline}>{byline}</p> : null}
+        {header}
         <div className={styles.prose}>{children}</div>
         {slug ? (
           <p className={styles.edit}>
