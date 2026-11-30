@@ -18,6 +18,8 @@ export type DocPage = {
   description: string;
   /** One short line for the docs home's cards. */
   summary: string;
+  /** Guides only: who it's for, on the guides home's cards. */
+  audience?: string;
 };
 
 export type DocGroup = {
@@ -153,43 +155,6 @@ export const docGroups: DocGroup[] = [
       },
     ],
   },
-  {
-    title: "Guides",
-    pages: [
-      {
-        slug: "laravel-horizon-mac",
-        title: "Laravel Horizon on a Mac",
-        metaTitle: "Laravel Horizon and queues with Supervisor on a Mac",
-        description:
-          "Keep Laravel Horizon, queue:work and the scheduler running on macOS with Homebrew’s Supervisor: the configs, the PHP path fix, restarts after code changes.",
-        summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
-      },
-      {
-        slug: "supervisor-sock-no-such-file",
-        title: "supervisor.sock: no such file",
-        metaTitle: "Fix unix:///tmp/supervisor.sock no such file",
-        description:
-          "Why supervisorctl prints unix:///tmp/supervisor.sock no such file or refused connection, and the fix: start supervisord, match the config, move the socket.",
-        summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
-      },
-      {
-        slug: "exited-too-quickly",
-        title: "FATAL Exited too quickly",
-        metaTitle: "Supervisor FATAL Exited too quickly: how to fix",
-        description:
-          "What supervisord’s FATAL Exited too quickly and spawn error mean, how startsecs and startretries work, and how to find and fix why your program exits.",
-        summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
-      },
-      {
-        slug: "celery",
-        title: "Celery under supervisord",
-        metaTitle: "Run Celery worker and beat with Supervisor",
-        description:
-          "Run a Celery worker and beat under supervisord: the virtualenv path, environment, stopping without losing tasks, a single beat, and a group to restart both.",
-        summary: "A Celery worker and beat, with clean stops and a single beat.",
-      },
-    ],
-  },
 ];
 
 export type DocEntry = DocPage & { group: string; href: string };
@@ -208,10 +173,71 @@ export function findDoc(slug: string): DocEntry | undefined {
 }
 
 /** The pages before and after this one, in reading order. */
-export function neighbours(slug: string): { prev?: DocEntry; next?: DocEntry } {
-  const i = docPages.findIndex((p) => p.slug === slug);
+export function neighbours(
+  slug: string,
+  pages: DocEntry[] = docPages,
+): { prev?: DocEntry; next?: DocEntry } {
+  const i = pages.findIndex((p) => p.slug === slug);
   if (i < 0) return {};
-  return { prev: docPages[i - 1], next: docPages[i + 1] };
+  return { prev: pages[i - 1], next: pages[i + 1] };
+}
+
+/**
+ * The guides at /guides/: supervisord how-tos for problems people search for,
+ * with the plain fix first and Visor after. They sit apart from the docs,
+ * which are about the app, but their .mdx files live in the same folder.
+ */
+export const guides: DocPage[] = [
+  {
+    slug: "laravel-horizon-mac",
+    title: "Laravel Horizon on a Mac",
+    metaTitle: "Laravel Horizon and queues with Supervisor on a Mac",
+    description:
+      "Keep Laravel Horizon, queue:work and the scheduler running on macOS with Homebrew’s Supervisor: the configs, the PHP path fix, restarts after code changes.",
+    summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
+    audience: "Laravel developers running queues on their own Mac.",
+  },
+  {
+    slug: "supervisor-sock-no-such-file",
+    title: "supervisor.sock: no such file",
+    metaTitle: "Fix unix:///tmp/supervisor.sock no such file",
+    description:
+      "Why supervisorctl prints unix:///tmp/supervisor.sock no such file or refused connection, and the fix: start supervisord, match the config, move the socket.",
+    summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
+    audience: "Anyone whose supervisorctl can’t reach supervisord.",
+  },
+  {
+    slug: "exited-too-quickly",
+    title: "FATAL Exited too quickly",
+    metaTitle: "Supervisor FATAL Exited too quickly: how to fix",
+    description:
+      "What supervisord’s FATAL Exited too quickly and spawn error mean, how startsecs and startretries work, and how to find and fix why your program exits.",
+    summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
+    audience: "Anyone with a program that supervisord won’t keep running.",
+  },
+  {
+    slug: "celery",
+    title: "Celery under supervisord",
+    metaTitle: "Run Celery worker and beat with Supervisor",
+    description:
+      "Run a Celery worker and beat under supervisord: the virtualenv path, environment, stopping without losing tasks, a single beat, and a group to restart both.",
+    summary: "A Celery worker and beat, with clean stops and a single beat.",
+    audience: "Python developers running Celery on a server.",
+  },
+];
+
+export function guideHref(slug: string): string {
+  return `/guides/${slug}/`;
+}
+
+export const guidePages: DocEntry[] = guides.map((p) => ({
+  ...p,
+  group: "Guides",
+  href: guideHref(p.slug),
+}));
+
+export function findGuide(slug: string): DocEntry | undefined {
+  return guidePages.find((p) => p.slug === slug);
 }
 
 /** Routes the rest of the site links to. */
@@ -221,4 +247,5 @@ export const docs = {
   installLinux: docHref("install-linux"),
   doctor: docHref("doctor"),
   faq: docHref("faq"),
+  guides: "/guides/",
 } as const;

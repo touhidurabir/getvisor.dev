@@ -34,7 +34,7 @@ brew services start supervisor
 supervisorctl status
 ```
 
-With no programs yet it prints nothing. An error such as `unix:///…/supervisor.sock no such file` means supervisord isn’t running; see [supervisor.sock: no such file](/docs/supervisor-sock-no-such-file/).
+With no programs yet it prints nothing. An error such as `unix:///…/supervisor.sock no such file` means supervisord isn’t running; see [supervisor.sock: no such file](/guides/supervisor-sock-no-such-file/).
 
 Each program gets its own `.ini` file in Homebrew’s include folder, `$(brew --prefix)/etc/supervisor.d/`: `/opt/homebrew/etc/supervisor.d/` on Apple Silicon, `/usr/local/etc/supervisor.d/` on Intel. [Install on macOS](/docs/install-macos/#if-supervisord-isnt-installed) lists the rest of Homebrew’s paths.
 
@@ -129,7 +129,7 @@ redirect_stderr=true
 stdout_logfile=/Users/you/Sites/acme/storage/logs/scheduler.log
 ```
 
-Use `schedule:work`, which stays in the foreground and runs your schedule every minute. `schedule:run` exits after one pass, so supervisord reports it as [FATAL Exited too quickly](/docs/exited-too-quickly/).
+Use `schedule:work`, which stays in the foreground and runs your schedule every minute. `schedule:run` exits after one pass, so supervisord reports it as [FATAL Exited too quickly](/guides/exited-too-quickly/).
 
 ## After you change code
 
@@ -147,7 +147,7 @@ Both let the current job finish, then exit. supervisord starts them again with t
 `supervisorctl status` says why:
 
 - `can't find command 'php'`: use the full path, as above.
-- `Exited too quickly (process log may have details)`: Horizon started and stopped straight away. Read why with `supervisorctl tail acme-horizon`. Redis not running is the usual reason. [FATAL Exited too quickly](/docs/exited-too-quickly/) has the rest.
+- `Exited too quickly (process log may have details)`: Horizon started and stopped straight away. Read why with `supervisorctl tail acme-horizon`. Redis not running is the usual reason. [FATAL Exited too quickly](/guides/exited-too-quickly/) has the rest.
 - `ERROR (no such process)`: supervisord hasn’t loaded the file. Run `supervisorctl update`, and check that the file ends in `.ini` and sits in the include folder.
 
 ## With Visor

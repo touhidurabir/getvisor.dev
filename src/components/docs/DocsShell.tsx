@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Heading } from "@/docs/content";
-import { docGroups, docHref, docPages, neighbours } from "@/docs/nav";
+import { type DocEntry, docPages, guidePages, neighbours } from "@/docs/nav";
 import { Rail } from "./Rail";
 import styles from "./DocsShell.module.css";
 
@@ -12,13 +12,21 @@ type Props = {
   title: string;
   /** The page's h2s for the "On this page" rail; leave out for no rail. */
   toc?: Heading[];
+  /** A guide or the guides home: the sidebar and Previous / Next list the guides. */
+  guides?: boolean;
   children: React.ReactNode;
 };
 
-function Sidebar({ current }: { current?: string }) {
+/** The sidebar's groups, in reading order. */
+function groupsOf(pages: DocEntry[]): { title: string; pages: DocEntry[] }[] {
+  const titles = [...new Set(pages.map((p) => p.group))];
+  return titles.map((title) => ({ title, pages: pages.filter((p) => p.group === title) }));
+}
+
+function Sidebar({ current, pages, label }: { current?: string; pages: DocEntry[]; label: string }) {
   return (
-    <nav aria-label="Docs pages" className={styles.side}>
-      {docGroups.map((g, gi) => (
+    <nav aria-label={label} className={styles.side}>
+      {groupsOf(pages).map((g, gi) => (
         <div key={g.title} className={styles.group}>
           <p id={`docs-group-${gi}`} className={styles.groupTitle}>
             {g.title}
@@ -27,7 +35,7 @@ function Sidebar({ current }: { current?: string }) {
             {g.pages.map((p) => (
               <li key={p.slug}>
                 <Link
-                  href={docHref(p.slug)}
+                  href={p.href}
                   aria-current={p.slug === current ? "page" : undefined}
                 >
                   {p.title}
@@ -41,9 +49,9 @@ function Sidebar({ current }: { current?: string }) {
   );
 }
 
-function PrevNext({ slug }: { slug?: string }) {
+function PrevNext({ slug, pages }: { slug?: string; pages: DocEntry[] }) {
   // The docs home leads on to the first page.
-  const { prev, next } = slug ? neighbours(slug) : { prev: undefined, next: docPages[0] };
+  const { prev, next } = slug ? neighbours(slug, pages) : { prev: undefined, next: pages[0] };
   if (!prev && !next) return null;
   return (
     <nav aria-label="Previous and next" className={styles.prevNext}>
@@ -70,15 +78,16 @@ function PrevNext({ slug }: { slug?: string }) {
 }
 
 /** The docs page frame: sidebar, content column with Previous / Next, and the rail. */
-export function DocsShell({ slug, crumb, title, toc, children }: Props) {
+export function DocsShell({ slug, crumb, title, toc, guides, children }: Props) {
+  const pages = guides ? guidePages : docPages;
   return (
     <div className={styles.shell}>
-      <Sidebar current={slug} />
+      <Sidebar current={slug} pages={pages} label={guides ? "Guides" : "Docs pages"} />
       <main id="main" className={styles.main}>
         <p className={styles.crumb}>{crumb}</p>
         <h1 className={`disp ${styles.title}`}>{title}</h1>
         <div className={styles.prose}>{children}</div>
-        <PrevNext slug={slug} />
+        <PrevNext slug={slug} pages={pages} />
       </main>
       {toc && toc.length > 0 ? <Rail headings={toc} /> : null}
     </div>

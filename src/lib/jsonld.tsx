@@ -148,8 +148,17 @@ export function docsHomeJsonLd(): Thing {
   ]);
 }
 
-/** One docs page: a technical article about the app, and its breadcrumb trail. */
+/** The guides home: its place in the site. */
+export function guidesHomeJsonLd(): Thing {
+  return breadcrumbs([
+    { name: "Visor", path: "/" },
+    { name: "Guides", path: "/guides/" },
+  ]);
+}
+
+/** One docs page or guide: a technical article, and its breadcrumb trail. */
 export function docJsonLd(page: DocEntry): Thing {
+  const guide = page.href.startsWith("/guides/");
   const modified = lastModified(pageSources.doc(page.slug));
   const published = firstPublished(pageSources.doc(page.slug));
   return {
@@ -162,17 +171,18 @@ export function docJsonLd(page: DocEntry): Thing {
         inLanguage: "en",
         articleSection: page.group,
         isPartOf: { "@id": WEBSITE_ID },
-        about: { "@id": APP_ID },
+        // A guide is about supervisord; Visor is only its last section.
+        ...(guide ? {} : { about: { "@id": APP_ID } }),
         author: maker,
         publisher: maker,
         mainEntityOfPage: abs(page.href),
-        image: abs(ogImageFor(page.slug)),
+        image: abs(ogImageFor(page.href)),
         ...(published ? { datePublished: published.toISOString() } : {}),
         ...(modified ? { dateModified: modified.toISOString() } : {}),
       },
       breadcrumbs([
         { name: "Visor", path: "/" },
-        { name: "Docs", path: "/docs/" },
+        guide ? { name: "Guides", path: "/guides/" } : { name: "Docs", path: "/docs/" },
         { name: page.title, path: page.href },
       ]),
     ],

@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { DocsShell } from "@/components/docs/DocsShell";
-import { docGroups, docHref, type DocPage } from "@/docs/nav";
+import { docGroups, docHref, docs, type DocPage } from "@/docs/nav";
 import { shots, thumbSrc, type ShotName } from "@/docs/shots";
 import { slugify } from "@/docs/slug";
 import { JsonLd, docsHomeJsonLd } from "@/lib/jsonld";
@@ -59,9 +59,6 @@ const icons: Record<string, ReactNode> = {
   ),
 };
 
-/* The guides share one icon: an open book. */
-const guideIcon = <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />;
-
 function Icon({ slug }: { slug: string }) {
   return (
     <svg
@@ -76,7 +73,7 @@ function Icon({ slug }: { slug: string }) {
       aria-hidden="true"
       focusable="false"
     >
-      {icons[slug] ?? guideIcon}
+      {icons[slug]}
     </svg>
   );
 }
@@ -103,7 +100,6 @@ const intros: Record<string, string> = {
   "Get started": "Install Visor for your system, then let Doctor check the setup.",
   "Use Visor": "The screens you’ll use every day.",
   Reference: "Settings, keys and answers when something’s off.",
-  Guides: "supervisord how-tos, with the plain fix first and the Visor way after.",
 };
 
 function Arrow() {
@@ -188,7 +184,6 @@ const listClass: Record<string, string> = {
   "Get started": styles.steps,
   "Use Visor": styles.shotGrid,
   Reference: styles.refGrid,
-  Guides: styles.refGrid,
 };
 
 export default function DocsHome() {
@@ -198,6 +193,10 @@ export default function DocsHome() {
       <p>
         How to install Visor, get it talking to supervisord, and use it day to day. New here? Pick
         the install page for your system, then let Doctor check the rest.
+      </p>
+      <p>
+        Stuck on supervisord itself, with or without Visor? The <Link href={docs.guides}>guides</Link>{" "}
+        cover common setups and errors.
       </p>
       {docGroups.map((g) => {
         const id = slugify(g.title);

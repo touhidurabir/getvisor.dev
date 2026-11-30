@@ -60,6 +60,10 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
   links (see Releases below)
 - `src/docs/nav.ts`: the docs groups, page order and titles; the sidebar,
   Previous / Next, the docs home, the routes and the search index all read it
+- The guides at `/guides/`: supervisord how-tos, apart from the docs about the
+  app. `guides` in `src/docs/nav.ts` lists them, their `.mdx` files sit with the
+  docs' in `src/docs/content/`, and `src/app/guides/` renders them and the
+  guides home
 - `src/docs/content/<slug>.mdx`: one file per docs page, rendered by
   `src/app/docs/[slug]/page.tsx` with the components in `src/mdx-components.tsx`
   (`<Note>` callouts, `<Table>` and `<Shot>` are available without an import)
@@ -85,7 +89,7 @@ build and the Playwright tests in WebKit. A failed run uploads its traces.
 ## Docs
 
 To add a page, write `src/docs/content/<slug>.mdx` and add it to
-`src/docs/nav.ts`. Start the file with the lede paragraph (the h1 comes from
+`src/docs/nav.ts`: to `docGroups` for a docs page, or to `guides` for a guide. Start the file with the lede paragraph (the h1 comes from
 `nav.ts`), use `##` for sections and `###` below them, and keep each heading's
 text unique on its page: the ids and the "On this page" rail come from the
 heading text, and the build fails on a duplicate. Fence commands as ```` ```sh ````

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
       path: page.href,
       markdown: markdownPath(page.href),
       article: {
-        image: ogImageFor(page.slug),
+        image: ogImageFor(page.href),
         alt: `${page.title}, in the Visor docs`,
         published: firstPublished(pageSources.doc(page.slug)),
         modified: lastModified(pageSources.doc(page.slug)),

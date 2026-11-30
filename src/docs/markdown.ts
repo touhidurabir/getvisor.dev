@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { site } from "@/site.config";
 import { menuBarStates } from "./menu-bar-states";
-import { type DocEntry, docGroups, docPages } from "./nav";
+import { type DocEntry, docGroups, docPages, guidePages } from "./nav";
 import { shotSrc, type ShotName } from "./shots";
 import { withVersion } from "./version";
 
@@ -79,13 +79,14 @@ Visor talks to supervisord the same way supervisorctl does, over its socket or a
 
 /** /llms.txt: what Visor is and an index of the docs. */
 export function llmsIndex(): string {
-  const groups = docGroups.map((g) =>
-    [
-      `## ${g.title}`,
-      "",
-      ...g.pages.map((p) => `- [${p.title}](${abs(`/docs/${p.slug}/`)}): ${p.description}`),
-    ].join("\n"),
-  );
+  const section = (title: string, pages: DocEntry[]) =>
+    [`## ${title}`, "", ...pages.map((p) => `- [${p.title}](${abs(p.href)}): ${p.description}`)].join(
+      "\n",
+    );
+  const groups = [
+    ...docGroups.map((g) => section(g.title, docPages.filter((p) => p.group === g.title))),
+    section("Guides", guidePages),
+  ];
   return [
     "# Visor",
     "",
@@ -93,9 +94,10 @@ export function llmsIndex(): string {
     "",
     `- [Home page](${abs("/")}): what Visor does, the platforms and the downloads`,
     `- [Docs home](${abs("/docs/")}): every docs page by topic`,
+    `- [Guides](${abs("/guides/")}): supervisord how-tos, such as Laravel Horizon on a Mac and Celery`,
     `- [Full docs as one file](${abs("/llms-full.txt")}): every page below, in Markdown`,
     "",
-    "Each docs page is also served as Markdown: add `index.md` to its address, for example " +
+    "Each docs page and guide is also served as Markdown: add `index.md` to its address, for example " +
       `${abs(markdownPath("/docs/doctor/"))}.`,
     "",
     ...groups.flatMap((g) => [g, ""]),
@@ -121,9 +123,9 @@ export function docMarkdown(p: DocEntry): string {
   ].join("\n");
 }
 
-/** /llms-full.txt: every docs page in reading order, in Markdown. */
+/** /llms-full.txt: every docs page in reading order, then the guides, in Markdown. */
 export function llmsFull(): string {
-  const pages = docPages.map(docMarkdown);
+  const pages = [...docPages, ...guidePages].map(docMarkdown);
   return ["# Visor docs", "", INTRO, "", ...pages.flatMap((p) => ["---", "", p, ""])]
     .join("\n")
     .trimEnd()

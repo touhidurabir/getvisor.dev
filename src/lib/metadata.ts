@@ -30,9 +30,9 @@ type PageMeta = {
   article?: { image: string; alt: string; published?: Date; modified?: Date };
 };
 
-/** A docs page's share card, drawn by src/app/docs/[slug]/og.png/route.tsx. */
-export function ogImageFor(slug: string): string {
-  return `/docs/${slug}/og.png`;
+/** A docs page's or guide's share card, drawn by the og.png route beside it. */
+export function ogImageFor(href: string): string {
+  return `${href}og.png`;
 }
 
 /**

@@ -39,5 +39,6 @@ export const firstPublished = (paths: string[]) => commitDate(paths, true);
 export const pageSources = {
   home: ["src/app/page.tsx", "src/components/landing"],
   docsHome: ["src/app/docs/page.tsx", "src/docs/nav.ts"],
+  guidesHome: ["src/app/guides/page.tsx", "src/docs/nav.ts"],
   doc: (slug: string) => [`src/docs/content/${slug}.mdx`],
 };

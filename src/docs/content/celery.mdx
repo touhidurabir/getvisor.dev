@@ -102,7 +102,7 @@ If the broker, Redis or RabbitMQ, runs under the same supervisord, give it a low
 - `Exited too quickly`: read why with `sudo supervisorctl tail acme-celery:acme-celery-worker`. When Celery can’t load the app, check `directory=` and `-A`. When it can’t read the settings, check `environment=`.
 - Beat exits with `Permission denied`: the `user=` can’t write the `--schedule=` file’s folder.
 
-[FATAL Exited too quickly](/docs/exited-too-quickly/) covers the rest.
+[FATAL Exited too quickly](/guides/exited-too-quickly/) covers the rest.
 
 ## With Visor
 

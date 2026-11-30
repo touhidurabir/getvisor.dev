@@ -28,7 +28,7 @@ const cases: [query: string, expected: string][] = [
   ["numprocs", "/docs/configs/"],
   ["windows", "/docs/faq/"],
   ["notif", "/docs/issues/"], // still typing
-  ["celery beat", "/docs/celery/"], // a guide
+  ["celery beat", "/guides/celery/"], // a guide
 ];
 
 const index = JSON.parse(
