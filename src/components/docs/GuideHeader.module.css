@@ -1,55 +1,116 @@
-/* Hallmark · redesign: full (the guide header) · the system and stamp are in src/app/globals.css */
-/* Hallmark · critique: the old header framed the share card inside a bordered card, a card in a card (4); now the cover stands on the page beside the byline, and a hairline closes the header */
+/* Hallmark · redesign: full (the guide header, option B from the design canvas) · the system and stamp are in src/app/globals.css */
+/* Hallmark · critique: the header was a share card beside a byline, a picture of the guide inside the guide; now the title itself sits in a short cover band with the logo and a real Visor screen, and the byline reads as one line under it */
 /*
- * Under a guide's h1: its cover on the left, who wrote it, when, how long it
- * takes and its topics on the right. Phones drop the cover so the header
- * stays short.
+ * A guide's top, in place of the crumb and h1. A short band holds the logo,
+ * the title and summary on the left and a crop of a real Visor screen that
+ * runs off its right and bottom edges. Under it: the author and the facts on
+ * one line, a hairline, the topics. A narrow column (phones, tablets with
+ * the sidebar) drops the screen; the band keeps the words.
  */
 
-.head {
-  display: grid;
-  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-  gap: 28px;
-  align-items: center;
-  margin: 8px 0 32px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--line);
+.wrap {
+  container-type: inline-size;
+  margin-bottom: 32px;
 }
 
-.cover {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
+.band {
+  position: relative;
+  overflow: hidden;
+  min-height: 300px;
+  border-radius: 16px;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  background: var(--surface);
 }
 
-.meta {
+.words {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  min-width: 0;
+  justify-content: space-between;
+  gap: 32px;
+  min-height: 300px;
+  max-width: 420px;
+  padding: 32px 36px;
 }
 
-.author {
+.brand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  width: fit-content;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--ink);
   text-decoration: none;
-  width: fit-content;
-  border-radius: 8px;
+  border-radius: 6px;
 }
 
+.brand:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.brand:active {
+  color: var(--accent);
+}
+
+.brand:focus-visible,
 .author:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
+.title {
+  margin: 0;
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  overflow-wrap: break-word;
+}
+
+.summary {
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink2);
+}
+
+/* The screen runs off the band's right and bottom edges. */
+.screen {
+  position: absolute;
+  /* Clear of .words (max-width 420px), with a gap. */
+  left: 444px;
+  top: 64px;
+  width: 420px;
+  height: auto;
+  border-radius: 10px 0 0 0;
+  border: 1px solid var(--line);
+}
+
+.byline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 8px;
+}
+
 .photo {
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 2px solid var(--accent);
   flex: none;
@@ -62,12 +123,8 @@
 }
 
 .name {
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 600;
-}
-
-.author:active .name {
-  color: var(--accent);
 }
 
 .author:hover .name {
@@ -75,34 +132,35 @@
   text-underline-offset: 3px;
 }
 
+.author:active .name {
+  color: var(--accent);
+}
+
 .role {
-  font-size: 15px;
+  font-size: 14px;
   color: var(--accent);
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: 4px 24px;
   margin: 0;
-}
-
-.facts dt {
-  font-size: 13px;
-  color: var(--ink3);
-}
-
-.facts dd {
-  margin: 2px 0 0;
   font-size: 15px;
+  color: var(--ink2);
+}
+
+.facts time,
+.facts b {
   color: var(--ink);
+  font-weight: 400;
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 0;
+  margin: 16px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -116,12 +174,26 @@
   color: var(--ink2);
 }
 
-@media (max-width: 640px) {
-  .head {
-    grid-template-columns: minmax(0, 1fr);
+@container (max-width: 620px) {
+  .band,
+  .words {
+    min-height: 0;
   }
 
-  .cover {
+  .words {
+    max-width: none;
+    padding: 24px;
+  }
+
+  .screen {
     display: none;
+  }
+
+  .title {
+    font-size: 34px;
+  }
+
+  .summary {
+    font-size: 16px;
   }
 }

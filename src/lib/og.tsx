@@ -44,7 +44,7 @@ type Card = {
   text: string;
   /** Show the real popover on the right (the home card). */
   popover?: boolean;
-  /** A guide: the crop of a real Visor screen (src/lib/og-covers/) that runs off the right edge. */
+  /** A guide: the crop of a real Visor screen (public/images/guides/) that runs off the right edge. */
   cover?: string;
 };
 

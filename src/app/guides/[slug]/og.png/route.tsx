@@ -16,6 +16,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
     brand: "Visor guides",
     title: page.title,
     text: page.summary,
-    cover: `src/lib/og-covers/${page.slug}.jpg`,
+    cover: `public/images/guides/${page.slug}.jpg`,
   });
 }

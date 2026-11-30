@@ -13,7 +13,7 @@ type Props = {
   /** Makes the crumb a link, to the section's home. */
   crumbHref?: string;
   title: string;
-  /** Under the h1: a guide's header, with its author and dates. */
+  /** A guide's header, in place of the crumb and h1: it draws its own h1, author and dates. */
   header?: React.ReactNode;
   /** The page's h2s for the "On this page" rail; leave out for no rail. */
   toc?: Heading[];
@@ -93,9 +93,12 @@ export function DocsShell({ slug, crumb, crumbHref, title, header, toc, guides, 
     <div className={styles.shell}>
       <Sidebar current={slug} pages={pages} label={guides ? "Guides" : "Docs pages"} />
       <main id="main" className={styles.main}>
-        <p className={styles.crumb}>{crumbHref ? <Link href={crumbHref}>{crumb}</Link> : crumb}</p>
-        <h1 className={`disp ${styles.title}`}>{title}</h1>
-        {header}
+        {header ?? (
+          <>
+            <p className={styles.crumb}>{crumbHref ? <Link href={crumbHref}>{crumb}</Link> : crumb}</p>
+            <h1 className={`disp ${styles.title}`}>{title}</h1>
+          </>
+        )}
         <div className={styles.prose}>{children}</div>
         {slug ? (
           <div className={styles.edit}>

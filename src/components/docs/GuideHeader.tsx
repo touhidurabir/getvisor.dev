@@ -1,6 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
+import { PulseMark } from "@/components/PulseMark";
 import type { DocEntry } from "@/docs/nav";
-import { ogImageFor } from "@/lib/metadata";
 import { site } from "@/site.config";
 import styles from "./GuideHeader.module.css";
 
@@ -28,27 +29,43 @@ function Time({ date }: { date: Date }) {
   );
 }
 
-/** Under a guide's h1: its cover, who wrote it, when, how long it takes, and its topics. */
+/**
+ * A guide's top, in place of the crumb and h1: a short cover band with the
+ * Visor logo, the title and summary, and a real Visor screen; under it who
+ * wrote it, when, how long it takes, and the topics.
+ */
 export function GuideHeader({ page, published, updated, minutes }: Props) {
   // The same day twice says nothing: show Updated only when it differs.
   const showUpdated = updated && (!published || day(updated) !== day(published));
   return (
-    <div className={styles.head}>
-      {/* The guide's cover, also its share card, so the page and a shared link look the same. */}
-      <Image
-        className={styles.cover}
-        src={ogImageFor(page.href)}
-        width={1200}
-        height={630}
-        alt={`${page.title}: ${page.summary}`}
-      />
-      <div className={styles.meta}>
+    <div className={styles.wrap}>
+      <div className={styles.band}>
+        <div className={styles.words}>
+          <Link href="/guides/" className={styles.brand}>
+            <PulseMark size={28} />
+            Visor guides
+          </Link>
+          <div>
+            <h1 className={`disp ${styles.title}`}>{page.title}</h1>
+            <p className={styles.summary}>{page.summary}</p>
+          </div>
+        </div>
+        <Image
+          className={styles.screen}
+          src={`/images/guides/${page.slug}.jpg`}
+          width={1000}
+          height={1000}
+          priority
+          alt={page.coverAlt ?? ""}
+        />
+      </div>
+      <div className={styles.byline}>
         <a className={styles.author} href={site.maker.url} rel="author">
           <Image
             className={styles.photo}
             src={site.maker.photo}
-            width={56}
-            height={56}
+            width={48}
+            height={48}
             loading="eager"
             alt=""
           />
@@ -57,36 +74,29 @@ export function GuideHeader({ page, published, updated, minutes }: Props) {
             <span className={styles.role}>{site.maker.role}</span>
           </span>
         </a>
-        <dl className={styles.facts}>
+        <p className={styles.facts}>
           {published ? (
-            <div>
-              <dt>Published</dt>
-              <dd>
-                <Time date={published} />
-              </dd>
-            </div>
+            <span>
+              Published <Time date={published} />
+            </span>
           ) : null}
           {showUpdated ? (
-            <div>
-              <dt>Updated</dt>
-              <dd>
-                <Time date={updated} />
-              </dd>
-            </div>
+            <span>
+              Updated <Time date={updated} />
+            </span>
           ) : null}
-          <div>
-            <dt>Read time</dt>
-            <dd>{minutes} min</dd>
-          </div>
-        </dl>
-        {page.keywords?.length ? (
-          <ul className={styles.tags} aria-label="Topics">
-            {page.keywords.map((k) => (
-              <li key={k}>{k}</li>
-            ))}
-          </ul>
-        ) : null}
+          <span>
+            <b>{minutes} min</b> read
+          </span>
+        </p>
       </div>
+      {page.keywords?.length ? (
+        <ul className={styles.tags} aria-label="Topics">
+          {page.keywords.map((k) => (
+            <li key={k}>{k}</li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

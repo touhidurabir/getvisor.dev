@@ -1,11 +1,12 @@
 #!/bin/sh
 # The guides' covers show a crop of a real Visor screen. This cuts those crops
-# from the dark screenshots into src/lib/og-covers/<guide>.jpg, which the
-# guides' og.png routes draw. Run it after retaking the screenshots (macOS: sips).
+# from the dark screenshots into public/images/guides/<guide>.jpg, which the
+# guide's header shows and its og.png route draws. Run it after retaking the
+# screenshots (macOS: sips).
 set -eu
 cd "$(dirname "$0")/.."
 SHOTS=public/docs/shots
-OUT=src/lib/og-covers
+OUT=public/images/guides
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$OUT"

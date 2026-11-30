@@ -22,6 +22,8 @@ export type DocPage = {
   audience?: string;
   /** Guides only: the topics, shown in the guide's header and listed as its keywords. */
   keywords?: string[];
+  /** Guides only: what the Visor screen in the guide's header shows (public/images/guides/<slug>.jpg). */
+  coverAlt?: string;
 };
 
 export type DocGroup = {
@@ -199,6 +201,7 @@ export const guides: DocPage[] = [
     summary: "Each program setting, its default, and what changes when you change it.",
     audience: "Anyone writing a supervisord program file, Laravel developers first.",
     keywords: ["supervisord", "Laravel", "queue workers", "config"],
+    coverAlt: "Visor's config editor, with a program file on the left and what each line does on the right",
   },
   {
     slug: "laravel-horizon-mac",
@@ -209,6 +212,7 @@ export const guides: DocPage[] = [
     summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
     audience: "Laravel developers running queues on their own Mac.",
     keywords: ["Laravel", "Horizon", "macOS", "Homebrew"],
+    coverAlt: "Visor's menu-bar popover: the failing processes first, then each config's processes with Start, Stop and Restart",
   },
   {
     slug: "supervisor-sock-no-such-file",
@@ -219,6 +223,7 @@ export const guides: DocPage[] = [
     summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
     audience: "Anyone whose supervisorctl can’t reach supervisord.",
     keywords: ["supervisorctl", "socket", "troubleshooting"],
+    coverAlt: "Visor's Doctor with 5 of 5 checks passed, supervisord running and connected through its socket",
   },
   {
     slug: "exited-too-quickly",
@@ -229,6 +234,7 @@ export const guides: DocPage[] = [
     summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
     audience: "Anyone with a program that supervisord won’t keep running.",
     keywords: ["supervisord", "FATAL", "troubleshooting"],
+    coverAlt: "Visor showing a program stuck in Fatal after it exited too quickly, with its last error and a Restart button",
   },
   {
     slug: "celery",
@@ -239,6 +245,7 @@ export const guides: DocPage[] = [
     summary: "A Celery worker and beat, with clean stops and a single beat.",
     audience: "Python developers running Celery on a server.",
     keywords: ["Python", "Celery", "Django"],
+    coverAlt: "Visor's dashboard listing each config's processes, with a failing one marked Fatal",
   },
 ];
 
