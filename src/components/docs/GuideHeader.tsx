@@ -34,7 +34,7 @@ export function GuideHeader({ page, published, updated, minutes }: Props) {
   const showUpdated = updated && (!published || day(updated) !== day(published));
   return (
     <div className={styles.head}>
-      {/* The guide's share card, so the page and a shared link look the same. */}
+      {/* The guide's cover, also its share card, so the page and a shared link look the same. */}
       <Image
         className={styles.cover}
         src={ogImageFor(page.href)}
@@ -47,8 +47,9 @@ export function GuideHeader({ page, published, updated, minutes }: Props) {
           <Image
             className={styles.photo}
             src={site.maker.photo}
-            width={48}
-            height={48}
+            width={56}
+            height={56}
+            loading="eager"
             alt=""
           />
           <span className={styles.who}>

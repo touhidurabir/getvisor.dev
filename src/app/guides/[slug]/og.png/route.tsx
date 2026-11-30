@@ -12,5 +12,10 @@ export function generateStaticParams() {
 export async function GET(_: Request, { params }: { params: Promise<{ slug: string }> }) {
   const page = findGuide((await params).slug);
   if (!page) return new Response("Not found", { status: 404 });
-  return ogCard({ brand: "Visor guides", title: page.title, text: page.summary, code: page.cover });
+  return ogCard({
+    brand: "Visor guides",
+    title: page.title,
+    text: page.summary,
+    cover: `src/lib/og-covers/${page.slug}.jpg`,
+  });
 }

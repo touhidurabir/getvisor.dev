@@ -106,6 +106,9 @@ them when the screen they show changes, then run `npm run shots:thumbs` (it
 needs `cwebp`, from `brew install webp`) to remake the small copies in
 `public/docs/shots/thumbs/` that the docs home's cards show. When the popover changes, also remake the share
 card's copy: `sips -s format png public/docs/shots/popover-dark.webp --out src/app/og.png/popover-dark.png`.
+Each guide's cover, which is also its share card, shows a crop of a real Visor
+screen: `scripts/guide-covers.sh` cuts them into `src/lib/og-covers/`, so run it
+after retaking the screenshots, and add a line to it for a new guide.
 
 The search index is built with the site at `/docs/search-index.json`; the
 dialog in the header (⌘K or Ctrl+K) loads it the first time it opens.

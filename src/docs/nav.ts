@@ -22,11 +22,6 @@ export type DocPage = {
   audience?: string;
   /** Guides only: the topics, shown in the guide's header and listed as its keywords. */
   keywords?: string[];
-  /**
-   * Guides only: a few lines of config or terminal for the guide's cover and
-   * share card, at most 33 characters each so they fit the card's panel.
-   */
-  cover?: string[];
 };
 
 export type DocGroup = {
@@ -204,14 +199,6 @@ export const guides: DocPage[] = [
     summary: "Each program setting, its default, and what changes when you change it.",
     audience: "Anyone writing a supervisord program file, Laravel developers first.",
     keywords: ["supervisord", "Laravel", "queue workers", "config"],
-    cover: [
-      "[program:acme-queue]",
-      "command=php artisan queue:work",
-      "numprocs=8",
-      "autorestart=true",
-      "stopwaitsecs=3600",
-      "redirect_stderr=true",
-    ],
   },
   {
     slug: "laravel-horizon-mac",
@@ -222,13 +209,6 @@ export const guides: DocPage[] = [
     summary: "Horizon, queue workers and the scheduler under Homebrew’s supervisord.",
     audience: "Laravel developers running queues on their own Mac.",
     keywords: ["Laravel", "Horizon", "macOS", "Homebrew"],
-    cover: [
-      "[program:acme-horizon]",
-      "command=php artisan horizon",
-      "directory=~/Sites/acme",
-      "autorestart=true",
-      "stopwaitsecs=3600",
-    ],
   },
   {
     slug: "supervisor-sock-no-such-file",
@@ -239,12 +219,6 @@ export const guides: DocPage[] = [
     summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
     audience: "Anyone whose supervisorctl can’t reach supervisord.",
     keywords: ["supervisorctl", "socket", "troubleshooting"],
-    cover: [
-      "$ supervisorctl status",
-      "unix:///tmp/supervisor.sock",
-      "no such file",
-      "$ brew services start supervisor",
-    ],
   },
   {
     slug: "exited-too-quickly",
@@ -255,11 +229,6 @@ export const guides: DocPage[] = [
     summary: "Why a program goes BACKOFF, then FATAL, and how to find the cause.",
     audience: "Anyone with a program that supervisord won’t keep running.",
     keywords: ["supervisord", "FATAL", "troubleshooting"],
-    cover: [
-      "$ supervisorctl status",
-      "myapp  FATAL  Exited too quickly",
-      "$ supervisorctl tail myapp stderr",
-    ],
   },
   {
     slug: "celery",
@@ -270,13 +239,6 @@ export const guides: DocPage[] = [
     summary: "A Celery worker and beat, with clean stops and a single beat.",
     audience: "Python developers running Celery on a server.",
     keywords: ["Python", "Celery", "Django"],
-    cover: [
-      "[program:acme-celery-worker]",
-      "command=celery -A acme worker",
-      "stopwaitsecs=600",
-      "[program:acme-celery-beat]",
-      "command=celery -A acme beat",
-    ],
   },
 ];
 

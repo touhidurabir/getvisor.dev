@@ -33,7 +33,7 @@ export type SiteConfig = {
     role: string;
     /** For the structured data. */
     jobTitle: string;
-    /** A square photo in public/, shown at 48 px. */
+    /** A square photo in public/, shown at 56 px. */
     photo: string;
     /** The maker's profiles elsewhere, for the structured data's sameAs. */
     profiles: string[];

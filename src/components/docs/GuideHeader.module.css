@@ -1,47 +1,55 @@
+/* Hallmark · redesign: full (the guide header) · the system and stamp are in src/app/globals.css */
+/* Hallmark · critique: the old header framed the share card inside a bordered card, a card in a card (4); now the cover stands on the page beside the byline, and a hairline closes the header */
 /*
- * A guide's header card: the cover on the left, the author, dates, read time
- * and topics on the right. Phones drop the cover so the card stays short.
+ * Under a guide's h1: its cover on the left, who wrote it, when, how long it
+ * takes and its topics on the right. Phones drop the cover so the header
+ * stays short.
  */
 
 .head {
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+  gap: 28px;
   align-items: center;
-  margin: 4px 0 28px;
-  padding: 14px;
-  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
-  border-radius: 14px;
-  background: var(--surface);
+  margin: 8px 0 32px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
 }
 
 .cover {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
 .meta {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
   min-width: 0;
 }
 
 .author {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   color: var(--ink);
   text-decoration: none;
   width: fit-content;
+  border-radius: 8px;
+}
+
+.author:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .photo {
-  width: 48px;
-  height: 48px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   border: 2px solid var(--accent);
   flex: none;
@@ -54,8 +62,12 @@
 }
 
 .name {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
+}
+
+.author:active .name {
+  color: var(--accent);
 }
 
 .author:hover .name {
@@ -64,34 +76,32 @@
 }
 
 .role {
-  font-size: 14px;
+  font-size: 15px;
   color: var(--accent);
 }
 
 .facts {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 24px;
+  gap: 8px 28px;
   margin: 0;
 }
 
 .facts dt {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-size: 13px;
   color: var(--ink3);
 }
 
 .facts dd {
-  margin: 0;
-  font-size: 14px;
+  margin: 2px 0 0;
+  font-size: 15px;
   color: var(--ink);
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -100,9 +110,9 @@
 .tags li {
   font-size: 13px;
   line-height: 1;
-  padding: 5px 9px;
+  padding: 8px 12px;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  background: var(--raised);
   color: var(--ink2);
 }
 
