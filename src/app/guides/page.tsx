@@ -7,7 +7,7 @@ import { shareMetadata } from "@/lib/metadata";
 import styles from "../docs/home.module.css";
 
 const description =
-  "Step-by-step supervisord guides: Laravel Horizon on a Mac, Celery, supervisor.sock no such file and FATAL Exited too quickly, fixed with plain config files.";
+  "supervisord guides: every config option explained, Laravel Horizon on a Mac, Celery, supervisor.sock no such file and FATAL Exited too quickly.";
 
 const title = "Supervisor (supervisord) guides: setups and error fixes";
 

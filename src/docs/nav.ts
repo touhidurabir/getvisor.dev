@@ -189,6 +189,15 @@ export function neighbours(
  */
 export const guides: DocPage[] = [
   {
+    slug: "supervisord-config-options",
+    title: "Every supervisord option, explained",
+    metaTitle: "Supervisor config options explained, with Laravel",
+    description:
+      "Every supervisord program option: what numprocs, startsecs, autorestart, stopwaitsecs and the log settings do, their defaults, with Laravel queue examples.",
+    summary: "Each program setting, its default, and what changes when you change it.",
+    audience: "Anyone writing a supervisord program file, Laravel developers first.",
+  },
+  {
     slug: "laravel-horizon-mac",
     title: "Laravel Horizon on a Mac",
     metaTitle: "Laravel Horizon and queues with Supervisor on a Mac",

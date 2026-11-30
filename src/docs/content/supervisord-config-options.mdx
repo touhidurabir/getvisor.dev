@@ -1,0 +1,544 @@
+A supervisord program file is only a dozen lines, but each line changes how your program starts, stops, restarts or logs, and a few of the defaults catch people out. This guide goes through every setting supervisord accepts, grouped by what it controls: the default, what it does, and what happens when you change it.
+
+The examples lean on Laravel, because queue workers are what most people run under supervisord, and the Laravel notes are set apart so you can find them. Every setting works the same for any program. The defaults come from supervisord 4.2.5’s source; 4.3.0, the latest release, didn’t change any program settings.
+
+## At a glance
+
+Every setting a `[program:x]` section takes, in the order this guide covers them:
+
+<Table caption="Every program setting, its default and what it does" head={["Setting", "Default", "What it does"]}>
+  <tr><td>[`command`](#command)</td><td>none, required</td><td>The program to run, with its arguments.</td></tr>
+  <tr><td>[`directory`](#directory)</td><td>supervisord’s folder</td><td>The folder it starts in.</td></tr>
+  <tr><td>[`user`](#user)</td><td>supervisord’s user</td><td>The user it runs as.</td></tr>
+  <tr><td>[`environment`](#environment)</td><td>nothing added</td><td>Extra environment variables.</td></tr>
+  <tr><td>[`umask`](#umask)</td><td>supervisord’s</td><td>The permissions of files it creates.</td></tr>
+  <tr><td>[`numprocs`](#numprocs)</td><td>1</td><td>How many copies to run.</td></tr>
+  <tr><td>[`process_name`](#process-name)</td><td>`%(program_name)s`</td><td>The name of each copy.</td></tr>
+  <tr><td>[`autostart`](#autostart)</td><td>true</td><td>Starts it when supervisord starts.</td></tr>
+  <tr><td>[`startsecs`](#startsecs)</td><td>1</td><td>How long it has to stay up to count as started.</td></tr>
+  <tr><td>[`startretries`](#startretries)</td><td>3</td><td>How many failed starts before supervisord gives up.</td></tr>
+  <tr><td>[`priority`](#priority)</td><td>999</td><td>The order programs start and stop in.</td></tr>
+  <tr><td>[`autorestart`](#autorestart)</td><td>unexpected</td><td>Whether it starts again when it exits.</td></tr>
+  <tr><td>[`exitcodes`](#exitcodes)</td><td>0</td><td>The exit codes that count as expected.</td></tr>
+  <tr><td>[`stopsignal`](#stopsignal)</td><td>TERM</td><td>The signal that asks it to stop.</td></tr>
+  <tr><td>[`stopwaitsecs`](#stopwaitsecs)</td><td>10</td><td>How long to wait before killing it.</td></tr>
+  <tr><td>[`stopasgroup`, `killasgroup`](#stopasgroup-and-killasgroup)</td><td>false</td><td>Whether its child processes get the signal too.</td></tr>
+  <tr><td>[`redirect_stderr`](#redirect-stderr)</td><td>false</td><td>Writes errors into the output log.</td></tr>
+  <tr><td>[`stdout_logfile`, `stderr_logfile`](#stdout-logfile-and-stderr-logfile)</td><td>AUTO</td><td>Where output and errors are written.</td></tr>
+  <tr><td>[`*_logfile_maxbytes`, `*_logfile_backups`](#log-size-and-backups)</td><td>50MB, 10</td><td>When logs rotate, and how many old ones to keep.</td></tr>
+  <tr><td>[`stdout_syslog`, `stderr_syslog`](#stdout-syslog-and-stderr-syslog)</td><td>false</td><td>Also sends output to syslog.</td></tr>
+  <tr><td>[`numprocs_start`, `serverurl` and the event settings](#rarely-needed)</td><td>varies</td><td>Rarely needed.</td></tr>
+</Table>
+
+## A Laravel worker, line by line
+
+This is the worker from Laravel’s queue docs, with full paths:
+
+```ini
+[program:acme-queue]
+command=/usr/bin/php /srv/acme/artisan queue:work --sleep=3 --tries=3 --max-time=3600
+directory=/srv/acme
+user=forge
+process_name=%(program_name)s_%(process_num)02d
+numprocs=8
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+stopwaitsecs=3600
+redirect_stderr=true
+stdout_logfile=/srv/acme/storage/logs/worker.log
+```
+
+<Table caption="What each line of the Laravel worker does" head={["Line", "What it does"]}>
+  <tr><td>`command=`</td><td>Runs the worker. `--max-time=3600` makes each worker exit after an hour, so it starts fresh.</td></tr>
+  <tr><td>`directory=`</td><td>Runs it from the app’s folder.</td></tr>
+  <tr><td>`user=forge`</td><td>Runs it as the user that owns the app. Needs supervisord to run as root.</td></tr>
+  <tr><td>`process_name=` and `numprocs=8`</td><td>Starts eight workers, named `acme-queue_00` to `acme-queue_07`.</td></tr>
+  <tr><td>`autostart=true`</td><td>Starts them when supervisord starts.</td></tr>
+  <tr><td>`autorestart=true`</td><td>Starts a worker again whenever it exits, including the clean exits Laravel makes on purpose.</td></tr>
+  <tr><td>`stopasgroup=true` and `killasgroup=true`</td><td>Sends the stop signal to anything a worker started, too.</td></tr>
+  <tr><td>`stopwaitsecs=3600`</td><td>Gives a running job up to an hour to finish when the worker is stopped.</td></tr>
+  <tr><td>`redirect_stderr=true` and `stdout_logfile=`</td><td>Writes output and errors to one file.</td></tr>
+</Table>
+
+## Writing a program file
+
+A program file is an INI file: a `[program:name]` line, then one `setting=value` per line. The name is what you type in `supervisorctl start name`, and it can’t contain a colon or brackets.
+
+### Where the file goes
+
+supervisord loads the files in the folder named by `files=` under `[include]` in its main config. Most setups keep one program per file:
+
+<Table caption="Where program files go" head={["Installed with", "Folder", "File ends in"]}>
+  <tr><td>Ubuntu or Debian package</td><td>`/etc/supervisor/conf.d/`</td><td>`.conf`</td></tr>
+  <tr><td>Homebrew (macOS)</td><td>`$(brew --prefix)/etc/supervisor.d/`</td><td>`.ini`</td></tr>
+  <tr><td>Fedora package, or anything else</td><td colSpan={2}>The `files=` line under `[include]`</td></tr>
+</Table>
+
+### How to write values
+
+<Table caption="How to write each kind of value" head={["Kind", "Write it as", "Example"]}>
+  <tr><td>True or false</td><td>`true` or `false`; `yes`, `no`, `on`, `off`, `1` and `0` work too</td><td>`autostart=false`</td></tr>
+  <tr><td>Seconds and counts</td><td>A whole number</td><td>`stopwaitsecs=3600`</td></tr>
+  <tr><td>Sizes</td><td>A number with `KB`, `MB` or `GB`</td><td>`stdout_logfile_maxbytes=10MB`</td></tr>
+  <tr><td>Lists</td><td>Values separated by commas</td><td>`exitcodes=0,2`</td></tr>
+  <tr><td>Signals</td><td>A name or a number</td><td>`stopsignal=QUIT`</td></tr>
+  <tr><td>Environment</td><td>`KEY="value"` pairs separated by commas</td><td>`environment=APP_ENV="production"`</td></tr>
+</Table>
+
+### Expressions
+
+Some parts of a value are filled in when supervisord loads the file:
+
+- `%(program_name)s`: the name after `program:`.
+- `%(process_num)02d`: the copy’s number as two digits, `00`, `01` and so on. `%(process_num)d` gives `0`, `1`.
+- `%(group_name)s`: the name of the program’s group.
+- `%(host_node_name)s`: the machine’s host name.
+- `%(here)s`: the folder of supervisord’s main config file.
+- `%(ENV_HOME)s`: `HOME` from supervisord’s own environment. Any variable works, as `%(ENV_` and its name.
+
+Because `%` starts an expression, write a real `%` as `%%`, for example in a password: `environment=DB_PASSWORD="pass%%word"`. A single `%` usually stops supervisord loading the config, with `Format string … is badly formatted`. Worse, a few, such as `%s`, load without an error and are replaced with other text.
+
+### Mistakes supervisord won’t warn you about
+
+These load without a clear error, then don’t do what you meant:
+
+<Table caption="Mistakes supervisord doesn’t warn about" head={["You write", "What happens, and what to do"]}>
+  <tr><td>`stopwaitsec=3600`</td><td>The typo is ignored, so `stopwaitsecs` stays 10 and long jobs get killed. When a setting seems to do nothing, check its spelling.</td></tr>
+  <tr><td>`command=sh -c 'php artisan migrate ; php artisan serve'`</td><td>Everything from a space and `;` on is a comment, even inside quotes, so supervisord runs `sh -c 'php artisan migrate`. A space and `#` do the same. Put the commands in a script.</td></tr>
+  <tr><td>`command=~/bin/worker > $HOME/worker.log`</td><td>There’s no shell, so `~`, `$HOME`, `>`, pipes and `&&` aren’t understood. Use full paths, and a script for the rest; see [Run it the way supervisord does](/guides/exited-too-quickly/#run-it-the-way-supervisord-does).</td></tr>
+</Table>
+
+## Loading your changes
+
+Editing a file changes nothing until supervisord loads it:
+
+```sh
+sudo supervisorctl reread
+sudo supervisorctl update
+```
+
+`reread` shows what changed without doing anything. `update` applies it:
+
+<Table caption="What each kind of change restarts" head={["You changed", "Run", "What restarts"]}>
+  <tr><td>Added a program file</td><td>`supervisorctl update`</td><td>Nothing; the new program starts if `autostart=true`.</td></tr>
+  <tr><td>Any line of a program, even a log setting</td><td>`supervisorctl update`</td><td>Every copy of that program.</td></tr>
+  <tr><td>Removed a program file</td><td>`supervisorctl update`</td><td>Nothing; the program stops.</td></tr>
+  <tr><td>A `[group:x]` section</td><td>`supervisorctl update`</td><td>Every program in the group.</td></tr>
+  <tr><td>The `[supervisord]`, `[unix_http_server]` or `[inet_http_server]` section</td><td>`sudo systemctl restart supervisor`, or `brew services restart supervisor`</td><td>Every program.</td></tr>
+</Table>
+
+supervisorctl waits for each program it restarts to stop, so with `stopwaitsecs=3600`, `update` can take as long as your longest job.
+
+## What to run
+
+Where the program runs, as whom, and with what environment.
+
+### command
+
+Default: none; required.
+
+The program and its arguments. A name without a path is looked up on supervisord’s `PATH`, which is often shorter than your terminal’s: under `brew services` or systemd it has no Homebrew, nvm or pyenv folders. Use the full path, such as `/usr/bin/php` or `/opt/homebrew/bin/php`. Double quotes keep an argument with spaces together.
+
+The program has to stay in the foreground. One that starts a copy of itself in the background and exits looks like a crash; see [Programs that go to the background](/guides/exited-too-quickly/#programs-that-go-to-the-background).
+
+With several copies, `%(process_num)02d` gives each its own value, such as its own port: `--port=80%(process_num)02d` makes 8000, 8001 and so on.
+
+<Note title="In Laravel">
+
+The command is usually `artisan queue:work`, `artisan horizon`, `artisan reverb:start` or `artisan octane:start`, after the full path to PHP.
+
+</Note>
+
+### directory
+
+Default: supervisord’s own working folder.
+
+The folder the command starts in. `~` isn’t expanded here either. If the folder doesn’t exist, the program doesn’t start, and the error says `couldn't chdir to` and the path.
+
+<Note title="In Laravel">
+
+Set it to the app’s root, so a relative `artisan` works and the app finds its `.env`.
+
+</Note>
+
+### user
+
+Default: the user supervisord runs as.
+
+Runs the program as another user. Only a supervisord running as root can switch users, as the Ubuntu, Debian and Fedora packages do. Naming the user supervisord already runs as is fine. Any other user, under a supervisord that isn’t root, stops the program from starting with *Can't drop privilege as nonroot user*. Homebrew’s supervisord runs as you, so leave `user=` out on a Mac.
+
+`user=` changes the user only. `HOME` and `USER` keep supervisord’s values, which under systemd means root’s. Set them with `environment=` when the program needs them, as Composer, git and npm do.
+
+<Note title="In Laravel">
+
+Run workers as the user that owns the app, such as `forge`, `deploy` or `www-data`. A worker running as root creates files in `storage/`, such as each day’s log file, that the web server can’t write to, and the site starts failing with `Permission denied` on `laravel.log`.
+
+</Note>
+
+### environment
+
+Default: nothing added; the program inherits supervisord’s environment.
+
+Extra environment variables, as `KEY="value"` pairs separated by commas. Quote each value, since a comma or colon in an unquoted value breaks the list, and write `%` as `%%`. They’re added on top of `environment=` in the `[supervisord]` section, which applies to every program.
+
+```ini
+environment=HOME="/home/forge",APP_ENV="production"
+```
+
+<Note title="In Laravel">
+
+A variable set here wins over the same one in `.env`, because Laravel doesn’t overwrite variables that are already set. After `php artisan config:cache`, config values come from the cache instead, so a change here doesn’t reach them until you cache the config again.
+
+</Note>
+
+### umask
+
+Default: supervisord’s, usually `022`.
+
+The permissions of files the program creates, as an octal number. With `022`, only their owner can write to them; with `002`, their group can too.
+
+<Note title="In Laravel">
+
+If the worker and the web server run as different users in the same group, `umask=002` lets each write to the log and cache files the other created.
+
+</Note>
+
+## How many copies
+
+One section can run several identical copies of a program.
+
+### numprocs
+
+Default: 1.
+
+Starts that many copies of the command, each watched and restarted on its own. With more than one, `process_name` has to contain `%(process_num)`, or supervisord refuses the file with *%(process_num) must be present within process_name when numprocs > 1*.
+
+The copies are named `program:program_00`, `program:program_01` and so on, and `program:*` means all of them:
+
+```sh
+sudo supervisorctl restart acme-queue:*
+```
+
+What changes when you raise it:
+
+- Each copy is a whole process. Memory use is roughly one copy’s times `numprocs`; check one in `ps` or `top` before you pick a number.
+- More copies take more jobs at once, and each holds its own database and Redis connections.
+- Changing the number restarts every copy, not only the new ones.
+
+<Note title="In Laravel">
+
+`numprocs` is how many `queue:work` processes run, so it’s your queue’s concurrency. Keep it at 1 for:
+
+- Horizon, which starts its own workers from `config/horizon.php`; a second copy would start a second set.
+- The scheduler, which would run each task once per copy.
+- Reverb and Octane, which listen on one port; a second copy can’t open it and fails.
+
+</Note>
+
+### process_name
+
+Default: `%(program_name)s`.
+
+The name of each copy. With `numprocs` above 1, use `%(program_name)s_%(process_num)02d`, which gives `_00`, `_01` and so on.
+
+## Starting
+
+When a program starts, and when supervisord gives up on it:
+
+```text
+start ──▶ STARTING ──(stays up for startsecs)──▶ RUNNING
+             │
+             └──(exits sooner)──▶ BACKOFF ──(waits 1 s, 2 s, 3 s…)──▶ STARTING
+                                     │
+                                     └──(after startretries + 1 tries)──▶ FATAL
+```
+
+### autostart
+
+Default: true.
+
+Starts the program when supervisord starts, and when `update` loads it. With `false`, it’s loaded but stays stopped until you `supervisorctl start` it, which suits tools you run now and then.
+
+### startsecs
+
+Default: 1.
+
+How long, in seconds, a program has to stay up to count as started. If it exits sooner, the start failed, even with exit code 0. `supervisorctl start` waits this long before it reports the start.
+
+- Raise it for a program that can fail a few seconds in, for example while it connects to a database; Celery’s example uses 10. It then ends in FATAL instead of being restarted forever.
+- Set it to 0 for a program that can finish quickly on purpose.
+
+### startretries
+
+Default: 3.
+
+How many failed starts in a row supervisord allows before it marks the program FATAL. That’s `startretries` plus one tries, with a wait that grows by a second each time. A FATAL program stays stopped until you start it, even with `autorestart=true`.
+
+Raise it when the program depends on something that comes up slowly after a reboot, such as Redis or a database on another machine. With `startretries=10`, supervisord keeps trying for about a minute. [FATAL Exited too quickly](/guides/exited-too-quickly/) covers what to do when the tries run out.
+
+### priority
+
+Default: 999.
+
+The order programs start and stop in. Lower numbers start first and stop last, when supervisord starts or stops and for `start all` and `stop all`. If supervisord runs Redis, give it a lower number than your workers, such as `priority=100`.
+
+supervisord only sets the order; when it starts, it doesn’t wait for one program to be ready before the next. `startretries` still has to cover a slow start.
+
+## Restarting
+
+What supervisord does when a program that was running exits by itself. It doesn’t apply to a program you stopped, or to failed starts, which [Starting](#starting) covers.
+
+### autorestart
+
+Default: unexpected.
+
+<Table caption="What autorestart does when the program exits" head={["Value", "Exits with a code in exitcodes", "Exits with any other code"]}>
+  <tr><td>`false`</td><td>Stays stopped</td><td>Stays stopped</td></tr>
+  <tr><td>`unexpected`</td><td>Stays stopped</td><td>Starts again</td></tr>
+  <tr><td>`true`</td><td>Starts again</td><td>Starts again</td></tr>
+</Table>
+
+A program that stays stopped shows as EXITED.
+
+<Note title="In Laravel" kind="warn">
+
+Workers exit with code 0 on purpose: after `--max-time`, after `--max-jobs`, and after `php artisan queue:restart`. With the default `unexpected`, supervisord counts that as expected and leaves the worker stopped, so the first deploy that runs `queue:restart` stops every worker for good. Set `autorestart=true`, as Laravel’s example does. The same goes for Horizon after `horizon:terminate`.
+
+A worker that passes its `--memory` limit, 128 MB by default, exits with code 12.
+
+</Note>
+
+### exitcodes
+
+Default: 0.
+
+The exit codes that count as expected, as a list such as `0,2`. They matter only with `autorestart=unexpected`. Before supervisord 4.0 the default was `0,2`. A one-off job that should run again only when it fails:
+
+```ini
+startsecs=0
+autorestart=unexpected
+exitcodes=0
+```
+
+## Stopping
+
+On `stop`, `restart` and `update`, and when supervisord itself stops, as on a reboot, supervisord:
+
+1. sends the program `stopsignal`;
+2. waits up to `stopwaitsecs` for it to exit;
+3. kills it with SIGKILL if it’s still running.
+
+### stopsignal
+
+Default: TERM.
+
+The signal that asks the program to stop: `TERM`, `HUP`, `INT`, `QUIT`, `KILL`, `USR1` or `USR2`, by name or number. Use the one your program treats as a graceful stop:
+
+<Table caption="The graceful stop signal of common programs" head={["Program", "Graceful stop"]}>
+  <tr><td>Laravel `queue:work` and Horizon</td><td>`TERM`, the default</td></tr>
+  <tr><td>Celery</td><td>`TERM`, the default</td></tr>
+  <tr><td>Gunicorn</td><td>`TERM`, the default; `QUIT` stops at once</td></tr>
+  <tr><td>nginx</td><td>`QUIT`; `TERM` stops at once</td></tr>
+  <tr><td>PHP-FPM</td><td>`QUIT`; `TERM` stops at once</td></tr>
+</Table>
+
+<Note title="In Laravel">
+
+Leave it at `TERM`. A worker that gets `TERM`, `INT` or `QUIT` finishes its current job, then exits. That needs PHP’s `pcntl` extension; without it, the signal ends the worker in the middle of the job.
+
+</Note>
+
+### stopwaitsecs
+
+Default: 10.
+
+How long supervisord waits after the stop signal before it kills the program with SIGKILL, which the program can’t catch.
+
+A higher value costs time: `stop`, `restart`, `update` and a deploy that restarts the program can each wait that long.
+
+<Note title="In Laravel">
+
+Set it above your longest job, as Laravel’s docs say; their example uses 3600. A job killed halfway goes back on the queue after `retry_after` seconds and runs again from the start. Keep the worker’s `--timeout` a few seconds below `retry_after` in `config/queue.php`, so a stuck job is stopped before another worker picks it up.
+
+</Note>
+
+### stopasgroup and killasgroup
+
+Default: false; `killasgroup` follows `stopasgroup`.
+
+- `stopasgroup=true` sends the stop signal to the program and every process it started.
+- `killasgroup=true` does the same for the final SIGKILL only.
+
+`stopasgroup=true` with `killasgroup=false` isn’t allowed, and supervisord refuses the file.
+
+Turn them on when the program starts other processes and doesn’t pass the signal on: a shell script that doesn’t `exec` its command, `npm run`, a Flask or Django dev server with its reloader, or Python with `multiprocessing`. Without them, those processes keep running after a stop, still holding their port or taking jobs. A process that moves itself into a new process group, as daemons do, escapes them anyway.
+
+<Note title="In Laravel">
+
+The worker example turns both on. The Horizon example leaves them off, because Horizon stops its own workers.
+
+</Note>
+
+## Logs
+
+Where a program’s output goes, and how big it gets.
+
+### redirect_stderr
+
+Default: false.
+
+With `true`, the program’s errors go to the same file as its output, like `2>&1`. One file is easier to read, but you can no longer tell errors from output. Leave it off in an `[eventlistener:x]` section.
+
+### stdout_logfile and stderr_logfile
+
+Default: AUTO.
+
+Where the program’s output and errors are written:
+
+<Table caption="What stdout_logfile and stderr_logfile accept" head={["Value", "What happens"]}>
+  <tr><td>A path</td><td>Written to that file. Its folder has to exist, or the program won’t start. Expressions work, as in `worker_%(process_num)02d.log`.</td></tr>
+  <tr><td>`AUTO`</td><td>A file in supervisord’s `childlogdir`, usually the system’s temp folder, with a name like `acme-queue-stdout---supervisor-k2x9a1.log`. Deleted when supervisord restarts.</td></tr>
+  <tr><td>`NONE`</td><td>No file. The output is thrown away, and `supervisorctl tail` has nothing to show.</td></tr>
+  <tr><td>`/dev/stdout`</td><td>The usual choice in Docker. Also set `stdout_logfile_maxbytes=0`, since it can’t be rotated.</td></tr>
+</Table>
+
+Two processes mustn’t share one file while rotation is on; supervisord’s docs say the file gets corrupted when it rotates. Give each copy its own file with `%(process_num)02d`, or set `stdout_logfile_maxbytes=0` and rotate the file with logrotate.
+
+<Note title="In Laravel">
+
+Laravel’s example has all eight workers write to one `worker.log` with rotation on, which is the case above; use one of the two fixes. The file holds what the worker prints, a line for each job as it runs and finishes, and PHP fatal errors. A job’s exceptions go to `storage/logs/laravel.log`.
+
+</Note>
+
+### Log size and backups
+
+Default: `stdout_logfile_maxbytes=50MB` and `stdout_logfile_backups=10`, and the same for `stderr_`.
+
+When a log reaches `maxbytes`, supervisord renames it to `.1`, keeps up to `backups` old files and starts a new one. `maxbytes=0` turns rotation off, and the file grows until something else rotates it. `backups=0` keeps no old files.
+
+The limits are per file, and each copy has its own files. Eight workers with separate output and error files can use up to 8 × 2 × 11 × 50 MB, about 8.8 GB. For a chatty program:
+
+```ini
+stdout_logfile_maxbytes=10MB
+stdout_logfile_backups=3
+```
+
+### stdout_syslog and stderr_syslog
+
+Default: false. Since supervisord 4.0.
+
+With `true`, the output also goes to syslog, tagged with the program’s name. Use it when your server already collects syslog or journald.
+
+## Rarely needed
+
+<Table caption="Program settings few setups need" head={["Setting", "Default", "What it’s for"]}>
+  <tr><td>`numprocs_start`</td><td>0</td><td>The number copies count from. With `numprocs_start=1` they’re `_01` to `_08`, and `--port=80%(process_num)02d` starts at 8001.</td></tr>
+  <tr><td>`stdout_capture_maxbytes`, `stderr_capture_maxbytes`</td><td>0, off</td><td>Capture mode: text the program prints between supervisord’s special tags is sent to event listeners as a PROCESS_COMMUNICATION event.</td></tr>
+  <tr><td>`stdout_events_enabled`, `stderr_events_enabled`</td><td>false</td><td>Sends each piece of output to event listeners as a PROCESS_LOG event.</td></tr>
+  <tr><td>`serverurl`</td><td>AUTO</td><td>The address of supervisord passed to the program as `SUPERVISOR_SERVER_URL`, for programs that talk to supervisord themselves.</td></tr>
+</Table>
+
+Every program also gets `SUPERVISOR_ENABLED=1`, `SUPERVISOR_PROCESS_NAME` and `SUPERVISOR_GROUP_NAME` in its environment, which a script can check to know it runs under supervisord.
+
+## Groups
+
+A `[group:x]` section puts programs together, so one command starts, stops or restarts them all:
+
+```ini
+[group:acme]
+programs=acme-queue,acme-horizon,acme-scheduler
+priority=999
+```
+
+- `programs=` is required: the program names, separated by commas.
+- `priority=` orders the group as a whole, like a program’s; 999 by default.
+
+Grouped programs are renamed: the workers become `acme:acme-queue_00` and so on, and `acme:*` means everything in the group. The old names, such as `acme-queue:*`, stop working, so update any deploy script that uses them.
+
+## Event listeners and FastCGI
+
+Two other kinds of section take every program setting, plus a few of their own.
+
+### Event listeners
+
+An `[eventlistener:x]` section runs a program that receives supervisord’s events, such as a process changing state, on its standard input. It takes every program setting except `stdout_capture_maxbytes`, plus:
+
+<Table caption="Settings only event listeners take" head={["Setting", "Default", "What it does"]}>
+  <tr><td>`events`</td><td>none, required</td><td>The events it wants, such as `PROCESS_STATE`, `PROCESS_STATE_FATAL` or `TICK_60` (once a minute).</td></tr>
+  <tr><td>`buffer_size`</td><td>10</td><td>How many events can wait for the listener. When it’s full, the oldest is dropped.</td></tr>
+  <tr><td>`result_handler`</td><td>supervisord’s own</td><td>Almost never changed.</td></tr>
+</Table>
+
+Most people use the listeners in the `superlance` package rather than writing one. `memmon` restarts a program that uses too much memory:
+
+```ini
+[eventlistener:memmon]
+command=memmon -g acme=256MB
+events=TICK_60
+```
+
+Laravel workers already do this with `--memory`, so `memmon` matters more for other programs.
+
+### FastCGI programs
+
+An `[fcgi-program:x]` section makes supervisord open a socket and hand it to every copy of the program, which reads it from file descriptor 0:
+
+<Table caption="Settings only FastCGI programs take" head={["Setting", "Default", "What it does"]}>
+  <tr><td>`socket`</td><td>none, required</td><td>`tcp://localhost:9002` or `unix:///path/to/app.sock`.</td></tr>
+  <tr><td>`socket_owner`</td><td>the program’s user</td><td>The owner of a Unix socket, as `user` or `user:group`.</td></tr>
+  <tr><td>`socket_mode`</td><td>0700</td><td>The permissions of a Unix socket.</td></tr>
+  <tr><td>`socket_backlog`</td><td>the system’s maximum</td><td>How many connections can wait.</td></tr>
+</Table>
+
+PHP-FPM manages its own processes, so a Laravel app doesn’t need this.
+
+## supervisord’s own settings
+
+The `[supervisord]` section configures supervisord itself, and some of its settings reach every program. A change here needs supervisord restarted.
+
+<Table caption="Settings in the [supervisord] section" head={["Setting", "Default", "Change it when"]}>
+  <tr><td>`logfile`</td><td>`supervisord.log` in the folder it starts from</td><td>You want supervisord’s own log somewhere else. `supervisorctl maintail` shows it.</td></tr>
+  <tr><td>`logfile_maxbytes`, `logfile_backups`</td><td>50MB, 10</td><td>As for program logs.</td></tr>
+  <tr><td>`loglevel`</td><td>info</td><td>A program won’t start: `debug` also writes programs’ output into supervisord’s log.</td></tr>
+  <tr><td>`pidfile`</td><td>`supervisord.pid` in the folder it starts from</td><td>Your service manager expects it elsewhere.</td></tr>
+  <tr><td>`nodaemon`</td><td>false</td><td>Docker, or anything that needs supervisord in the foreground: set `true`.</td></tr>
+  <tr><td>`silent`</td><td>false</td><td>In the foreground, you don’t want its log on the terminal.</td></tr>
+  <tr><td>`minfds`</td><td>1024</td><td>Programs keep many files or connections open. Every program inherits the limit; Laravel’s Reverb docs suggest `minfds=10000`.</td></tr>
+  <tr><td>`minprocs`</td><td>200</td><td>Programs start many processes.</td></tr>
+  <tr><td>`umask`</td><td>022</td><td>supervisord’s own files need other permissions.</td></tr>
+  <tr><td>`user`</td><td>no switch</td><td>supervisord starts as root but should run as another user.</td></tr>
+  <tr><td>`directory`</td><td>no change</td><td>supervisord should move to a folder when it goes to the background.</td></tr>
+  <tr><td>`childlogdir`</td><td>the system’s temp folder</td><td>You use `AUTO` program logs and want them kept somewhere else.</td></tr>
+  <tr><td>`nocleanup`</td><td>false</td><td>You want `AUTO` logs kept when supervisord restarts.</td></tr>
+  <tr><td>`environment`</td><td>nothing</td><td>Every program needs the same variables.</td></tr>
+  <tr><td>`strip_ansi`</td><td>false</td><td>Programs print colour codes into their logs.</td></tr>
+  <tr><td>`identifier`</td><td>supervisor</td><td>Tools tell several supervisords apart by it.</td></tr>
+</Table>
+
+The other sections connect supervisorctl to supervisord:
+
+<Table caption="The sections that connect supervisorctl" head={["Section", "Settings", "What it’s for"]}>
+  <tr><td>`[unix_http_server]`</td><td>`file`, `chmod` (0700), `chown`, `username`, `password`</td><td>The socket. Who can open it decides who can run supervisorctl; see [Permission denied on the socket](/docs/troubleshooting/#permission-denied-on-the-socket).</td></tr>
+  <tr><td>`[inet_http_server]`</td><td>`port`, `username`, `password`</td><td>A TCP port instead of, or beside, the socket. Keep it on `127.0.0.1`.</td></tr>
+  <tr><td>`[supervisorctl]`</td><td>`serverurl`, `username`, `password`</td><td>Where supervisorctl connects. `serverurl` has to match the socket or port; see [supervisor.sock: no such file](/guides/supervisor-sock-no-such-file/).</td></tr>
+  <tr><td>`[rpcinterface:supervisor]`</td><td>leave as the sample has it</td><td>supervisorctl needs it.</td></tr>
+  <tr><td>`[include]`</td><td>`files`</td><td>The program files to load: patterns separated by spaces, relative to the main config. Included files can’t include others.</td></tr>
+</Table>
+
+## Quick picks for Laravel
+
+<Table caption="The settings that matter for each Laravel process" head={["Process", "Settings that matter"]}>
+  <tr><td>`queue:work`</td><td>`numprocs` for concurrency, `autorestart=true`, `stopwaitsecs` above your longest job, `stopasgroup` and `killasgroup`, and `--max-time` in the command.</td></tr>
+  <tr><td>Horizon</td><td>`numprocs=1`, `autorestart=true`, `stopwaitsecs` above your longest job. Restart it with `php artisan horizon:terminate`.</td></tr>
+  <tr><td>Scheduler</td><td>`schedule:work` with `numprocs=1`. On a server, Laravel’s docs run `schedule:run` from cron instead.</td></tr>
+  <tr><td>Reverb</td><td>`numprocs=1`, and `minfds` raised in `[supervisord]`. Restart it with `php artisan reverb:restart`.</td></tr>
+  <tr><td>Octane</td><td>`numprocs=1`; Laravel’s docs use `stopwaitsecs=3600`.</td></tr>
+</Table>
+
+Whole configs: [Laravel Horizon on a Mac](/guides/laravel-horizon-mac/) for Horizon, workers and the scheduler, and [Celery under supervisord](/guides/celery/) for Python.
+
+## With Visor
+
+Visor knows every program setting in this guide. In a config’s **Config** tab, and in **Add new**, the explanation beside the editor says what each line does, and the checks run as you type. They catch the silent mistakes: a misspelt setting gets *unknown key stopwaitsec. Did you mean stopwaitsecs?* with a fix that renames it, `numprocs` above 1 without `%(process_num)` in `process_name` is an error, and so is a log folder that doesn’t exist. Saving shows the diff, and **Save & apply** writes the file and loads it, like `supervisorctl update`. See [Program configs](/docs/configs/).
