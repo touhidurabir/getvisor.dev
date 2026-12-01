@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A bug in the Visor app, or a feature for it
+    url: https://github.com/touhidurabir/visor/issues/new/choose
+    about: The app lives in the visor repository. Issues here are for the website, the docs and the guides.
+  - name: Security problem
+    url: https://github.com/touhidurabir/visor/security/policy
+    about: Report security problems privately, not as an issue.
