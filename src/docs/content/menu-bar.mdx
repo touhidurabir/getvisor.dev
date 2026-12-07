@@ -27,15 +27,22 @@ With [servers](/docs/remote-servers/) open, the popover has a section for each o
 
 The icon shows the worst state across all tabs, so a failing process on a server badges it too.
 
+## When nothing is connected
+
+When you use Visor with [remote servers only](/docs/remote-servers/#use-visor-with-remote-servers-only) and no server is open, the header says *No servers connected*. Your saved servers follow, each with **Connect**, which brings the main window forward and connects there. With none saved, **Add a server…** takes their place. At the bottom, *This Mac · Not set up* has **Set up**, which opens Doctor.
+
+<Shot name="popover-remote-only" width={360} alt="The menu-bar popover with No servers connected: saved servers each with Connect, then This Mac, Not set up, with Set up" />
+
 ## When supervisord isn’t answering
 
-The list gives way to a card that says what’s wrong, such as *supervisord isn’t running*, with **Open Doctor** and **Try again**. **Show details** has the exact error. Restart all and Apply changes stay off until Visor is connected again.
+The list gives way to a card that says what’s wrong, such as *supervisord isn’t running*, with **Open Doctor** and **Try again**. **Show details** has the exact error. Restart all and Apply changes stay off until Visor is connected again. Your saved servers are listed under the card, each with **Connect**.
 
 ## The right-click menu
 
 Right-click the icon for:
 
 - **Open Visor**
+- **Connect to a Server…** opens Remote servers.
 - **Preferences…** opens Settings.
 - **Notifications** opens the main window with the notification list open.
 - **Launch at login**, the same switch as in Settings.

@@ -17,6 +17,9 @@ export function Doctor() {
             needs: each check names the problem and the fix in plain words. Visor never runs sudo
             behind your back.
           </p>
+          <p className={styles.body}>
+            Only using remote servers? Skip these checks and choose <strong>Connect to a server…</strong>
+          </p>
           <figure className={styles.before}>
             <pre className={`mono ${styles.terminal}`}>
               <code>
@@ -34,7 +37,7 @@ export function Doctor() {
           <Screen
             name="doctor"
             className={styles.splitShot}
-            alt="Visor’s Doctor: the five setup checks beside the lens, each one passing"
+            alt="Visor’s Doctor with one thing to fix: supervisord isn’t running, the fix card offers Start supervisord and Check again, and Your servers below lists saved servers with Connect"
           />
           <figcaption>Doctor checks the install, the config, the socket and its permissions.</figcaption>
         </figure>

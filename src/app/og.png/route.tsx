@@ -11,7 +11,7 @@ export function GET() {
   return ogCard({
     brand: "Visor",
     title: "A supervisord GUI for macOS and Linux",
-    text: "Processes, logs and configs, on your desktop and your servers. Free and open source.",
+    text: "Processes, logs and configs on your computer, your servers or both. Free and open source.",
     popover: true,
   });
 }

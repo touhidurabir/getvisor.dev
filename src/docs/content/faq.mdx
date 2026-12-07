@@ -5,7 +5,7 @@ Short answers to the questions people ask most. Can’t find yours? Start with [
 <Faq>
 <Q q="What is Visor?">
 
-Visor is a free, open-source GUI for supervisord, the process manager many developers use for queue workers and background jobs. It lives in the macOS menu bar or the Linux tray, and shows every process, its logs, CPU and memory. It explains and checks program configs, and manages supervisord on your servers over SSH.
+Visor is a free, open-source GUI for supervisord, the process manager many developers use for queue workers and background jobs. It lives in the macOS menu bar or the Linux tray, and shows every process, its logs, CPU and memory. It explains and checks program configs, and manages supervisord on your servers over SSH. Use it on your computer, on your servers, or both.
 
 </Q>
 <Q q="Is Visor free?">
@@ -95,6 +95,11 @@ Every save keeps a backup of the file as it was. **Restore a backup…** in the 
 ## Setup and permissions
 
 <Faq>
+<Q q="Can I use Visor without supervisord on my computer?">
+
+Yes. Visor doesn’t need a local supervisord: you need supervisord only on the machines you want it to manage. On first launch, choose **Connect to a server…** and Visor opens on your servers from then on, with this computer marked *Not set up*. You can set it up later. See [Use Visor with remote servers only](/docs/remote-servers/#use-visor-with-remote-servers-only).
+
+</Q>
 <Q q="My supervisord runs as root. Will it work?">
 
 [Doctor](/docs/doctor/) explains your options: running supervisord as your user, opening the socket to your user, or a password-protected local port. It shows the commands and leaves running them to you.

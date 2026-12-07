@@ -11,7 +11,7 @@ export function Hero() {
             supervisord, right in your menu bar.
           </h1>
           <p className={styles.lead}>
-            A free, open-source supervisord GUI for macOS and Linux. Watch processes, follow logs and fix configs on your desktop and servers.
+            A free, open-source supervisord GUI for macOS and Linux. Watch processes, follow logs and fix configs on your computer, on your servers, or both.
           </p>
           <div className={styles.actions}>
             <a className="btn btn-primary" href="#download">

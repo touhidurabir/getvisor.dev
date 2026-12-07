@@ -1,4 +1,4 @@
-Visor runs on macOS 13 and later, on Apple Silicon and Intel. It needs supervisord 4.x installed and running; Visor finds it on its own.
+Visor runs on macOS 13 and later, on Apple Silicon and Intel. To manage this Mac, it needs supervisord 4.x installed and running, and Visor finds it on its own. For remote servers alone, you don’t need supervisord on this Mac.
 
 ## From the disk image
 
@@ -32,7 +32,7 @@ It prints `OK` when the file is the one that was published.
 
 ## If supervisord isn’t installed
 
-Install it with Homebrew and start it as your user, so Visor can reach its socket without admin rights:
+Skip this if you only use Visor with remote servers: see [Use Visor with remote servers only](/docs/remote-servers/#use-visor-with-remote-servers-only). To manage this Mac, install supervisord with Homebrew and start it as your user, so Visor can reach its socket without admin rights:
 
 ```sh
 brew install supervisor

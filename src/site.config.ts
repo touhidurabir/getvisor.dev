@@ -1,10 +1,9 @@
 /**
  * The release, its downloads and the project links.
  *
- * Everything points at the Visor repository on GitHub. Until that repository
- * is public, these URLs return 404 for anyone but its collaborators; they
- * don't change when it goes public. The download URLs name the version, so
- * update them with `version` on each release. A null download renders as a
+ * Everything points at the public Visor repository on GitHub. The download
+ * URLs name the version, so update them with `version`, `released` and
+ * `links.release` on each release. A null download renders as a
  * "Coming soon" placeholder, and a null footer link as plain text.
  */
 
@@ -38,7 +37,7 @@ export type SiteConfig = {
     /** The maker's profiles elsewhere, for the structured data's sameAs. */
     profiles: string[];
   };
-  /** Shown in the nav chip and filled into file names in the docs, for example "v1.0.0". */
+  /** Shown in the nav chip and filled into file names in the docs, for example "v1.1.0". */
   version: string | null;
   /** The date `version` was released (YYYY-MM-DD), for the structured data. */
   released: string | null;
@@ -57,7 +56,7 @@ export type SiteConfig = {
   };
 };
 
-const RELEASE = "https://github.com/touhidurabir/visor/releases/download/v1.0.0";
+const RELEASE = "https://github.com/touhidurabir/visor/releases/download/v1.1.0";
 
 export const site: SiteConfig = {
   url: "https://getvisor.dev",
@@ -73,17 +72,17 @@ export const site: SiteConfig = {
       "https://packagist.org/users/touhidurabir/",
     ],
   },
-  version: "v1.0.0",
-  released: "2026-11-27",
+  version: "v1.1.0",
+  released: "2026-12-07",
   downloads: {
-    macDmg: `${RELEASE}/Visor-1.0.0-universal.dmg`,
-    linuxAppImage: `${RELEASE}/Visor-1.0.0-x86_64.AppImage`,
-    linuxDeb: `${RELEASE}/visor_1.0.0_amd64.deb`,
-    linuxRpm: `${RELEASE}/visor-1.0.0-1.x86_64.rpm`,
+    macDmg: `${RELEASE}/Visor-1.1.0-universal.dmg`,
+    linuxAppImage: `${RELEASE}/Visor-1.1.0-x86_64.AppImage`,
+    linuxDeb: `${RELEASE}/visor_1.1.0_amd64.deb`,
+    linuxRpm: `${RELEASE}/visor-1.1.0-1.x86_64.rpm`,
   },
   links: {
     source: "https://github.com/touhidurabir/visor",
-    release: "https://github.com/touhidurabir/visor/releases/tag/v1.0.0",
+    release: "https://github.com/touhidurabir/visor/releases/tag/v1.1.0",
     changelog: "https://github.com/touhidurabir/visor/blob/main/CHANGELOG.md",
     reportProblem: "https://github.com/touhidurabir/visor/issues/new/choose",
     security: "https://github.com/touhidurabir/visor/security/policy",

@@ -17,7 +17,10 @@ export type ShotName =
   | "activity"
   | "remote-servers"
   | "mcp"
-  | "mcp-ask";
+  | "mcp-ask"
+  | "doctor-remote-only"
+  | "remote-only"
+  | "popover-remote-only";
 
 type ShotInfo = { width: number; height: number; ext: "png" | "webp" };
 
@@ -33,6 +36,9 @@ export const shots: Record<ShotName, ShotInfo> = {
   "remote-servers": { width: 1280, height: 800, ext: "webp" },
   mcp: { width: 1280, height: 800, ext: "webp" },
   "mcp-ask": { width: 1280, height: 800, ext: "webp" },
+  "doctor-remote-only": { width: 1280, height: 800, ext: "webp" },
+  "remote-only": { width: 1280, height: 800, ext: "webp" },
+  "popover-remote-only": { width: 360, height: 560, ext: "webp" },
 };
 
 export function shotSrc(name: ShotName, theme: "light" | "dark"): string {

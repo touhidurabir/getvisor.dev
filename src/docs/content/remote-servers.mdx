@@ -1,10 +1,23 @@
-Visor manages supervisord on your Linux servers over SSH, each in a tab beside this computer’s, like a browser. Nothing is installed on the server. It uses your own keys, your SSH agent and `~/.ssh/config`.
+Visor manages supervisord on your Linux servers over SSH, each in its own tab, like a browser. Nothing is installed on the server. It uses your own keys, your SSH agent and `~/.ssh/config`. Use Visor on this computer, on your servers, or both.
+
+## Use Visor with remote servers only
+
+Visor doesn’t need a local supervisord to manage your servers: you can use it without supervisord on your own computer.
+
+- **First launch.** When supervisord doesn’t answer on this Mac, [Doctor](/docs/doctor/#only-using-remote-servers) shows **Only using remote servers?** Click **Connect to a server…**: setup is done and Remote servers opens. With no server saved yet, it shows *Add your first server* and **Add a server…**.
+- **Later launches.** Visor opens on Remote servers, with **Connect** beside each saved server. It never connects to a server by itself, so every launch starts with no server open.
+- **Not set up.** This Mac reads *Not set up* in grey on its tab, in the sidebar and in Settings, with no error icon, issue or notification. Its dashboard and the end of Remote servers show *This Mac isn’t set up*.
+- **Set this Mac up later.** Install supervisord (see [Install on macOS](/docs/install-macos/#if-supervisord-isnt-installed) or [Install on Linux](/docs/install-linux/#install-supervisord)), then click **Set up this Mac** to open Doctor. This Mac comes back by itself once its supervisord answers. Visor checks at launch, when Doctor runs, and when you click **Reconnect** in Settings, not in between.
+
+<Shot name="remote-only" alt="Remote servers as the opening page: saved servers each with Connect, This Mac marked Not set up on its tab, and the This Mac isn’t set up card with Set up this Mac" />
+
+**Connect to a Server…** is also in the File menu on the Mac and in the menu-bar icon’s menu (the tray icon’s on Linux).
 
 ## The Remote servers page
 
 Open **Remote servers** in the sidebar, just above Settings. **Saved servers** lists every server with how it connects and its status: *Connected*, *Disconnected*, *Can’t connect* or *Not open*. **Connected at once, at most** sets how many servers can be open together, from 1 to 10 (3 by default). This computer doesn’t count.
 
-<Shot name="remote-servers" alt="The Remote servers page: a Saved servers table with the server staging, the user it connects as, its options and a Connected status, with Add a server… above it" />
+<Shot name="remote-servers" alt="The Remote servers page: a Saved servers table with staging connected and web-1 and worker-1 not open, each with Connect, and Add a server… above it" />
 
 ## Add a server
 
@@ -41,7 +54,7 @@ The first time, Visor shows the server’s key fingerprint for you to check befo
 
 ## Tabs
 
-This computer’s tab, **This Mac**, comes first and is always open. Servers open in the order you open them, and each tab keeps its page. The **+** beside the tabs opens a saved server that isn’t open. Visor starts with only this computer’s tab.
+This computer’s tab, **This Mac**, comes first and is always open. Servers open in the order you open them, and each tab keeps its page. The **+** beside the tabs opens a saved server that isn’t open. Visor starts with only this computer’s tab, on its dashboard when its supervisord answers. When this computer isn’t set up, Visor opens on Remote servers. When it was set up and its supervisord stopped answering, Visor opens on Doctor, with your saved servers listed there.
 
 <kbd>Ctrl</kbd>+<kbd>Tab</kbd> and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd> move between tabs. <kbd>⌘W</kbd> (<kbd>Ctrl</kbd>+<kbd>W</kbd> on Linux) closes a server’s tab.
 
