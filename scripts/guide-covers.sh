@@ -20,6 +20,6 @@ cover() {
 
 cover supervisord-config-options config-editor 1360 1500 140 500
 cover exited-too-quickly config-explain 1360 1500 140 500
-cover supervisor-sock-no-such-file doctor 1380 1520 200 620
+cover supervisor-sock-no-such-file doctor 1380 1520 120 620
 cover celery dashboard 1360 1500 140 500
 cover laravel-horizon-mac popover 1120 720 0 0

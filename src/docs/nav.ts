@@ -40,8 +40,8 @@ export const docGroups: DocGroup[] = [
         title: "Install on macOS",
         metaTitle: "Install supervisord and Visor on macOS (Homebrew)",
         description:
-          "Install supervisord with Homebrew and run it as your user, then install Visor on macOS 13 or later, open it past Gatekeeper and check the download.",
-        summary: "Download Visor, open it the first time and set up supervisord.",
+          "Install Visor on macOS 13 or later, open it past Gatekeeper and check the download. To manage this Mac too, install supervisord with Homebrew as your user.",
+        summary: "Download Visor, open it the first time and, to manage this Mac, set up supervisord.",
       },
       {
         slug: "install-linux",
@@ -56,8 +56,8 @@ export const docGroups: DocGroup[] = [
         title: "First run and Doctor",
         metaTitle: "Doctor: check your supervisord setup",
         description:
-          "Doctor is the checklist Visor shows on first run and whenever it can’t connect: what each check looks at and how to fix what it finds.",
-        summary: "The first-run checklist: what each check looks at and how to fix what it finds.",
+          "Doctor is the checklist Visor shows on first run and whenever it can’t connect: each check and its fix, or remote servers only, with no local supervisord.",
+        summary: "The first-run checklist and its fixes, or skip it to use remote servers only.",
       },
     ],
   },
@@ -85,8 +85,8 @@ export const docGroups: DocGroup[] = [
         title: "Remote servers",
         metaTitle: "Manage supervisord on remote servers over SSH",
         description:
-          "Manage supervisord on your Linux servers over SSH, each in a tab, with nothing installed there: adding a server, the report, host keys, sudo and configs.",
-        summary: "supervisord on your Linux servers over SSH, each in its own tab.",
+          "Manage supervisord on Linux servers over SSH, even without supervisord on your computer: remote only use, adding a server, the report, host keys and sudo.",
+        summary: "supervisord on your Linux servers over SSH, each in a tab, with or without a local one.",
       },
       {
         slug: "configs",
@@ -223,7 +223,7 @@ export const guides: DocPage[] = [
     summary: "supervisorctl can’t reach supervisord: no such file and refused connection.",
     audience: "Anyone whose supervisorctl can’t reach supervisord.",
     keywords: ["supervisorctl", "socket", "troubleshooting"],
-    coverAlt: "Visor's Doctor with 5 of 5 checks passed, supervisord running and connected through its socket",
+    coverAlt: "Visor's Doctor with one thing to fix: supervisord isn't running and nothing is listening on its socket, with Start supervisord and Check again",
   },
   {
     slug: "exited-too-quickly",

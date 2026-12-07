@@ -10,6 +10,10 @@ const questions = [
     a: "Yes, with no account and no paid tier. It’s open source, under the GNU AGPL-3.0.",
   },
   {
+    q: "Do I need supervisord on my own computer?",
+    a: "No, only on the machines you want to manage. On first launch, choose Connect to a server… and Visor opens on your servers from then on. You can set up your computer later.",
+  },
+  {
     q: "Does it replace supervisord or supervisorctl?",
     a: "It replaces supervisorctl for day-to-day use. supervisord keeps running your processes; Visor talks to it the same way supervisorctl does.",
   },

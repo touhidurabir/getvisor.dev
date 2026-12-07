@@ -56,7 +56,7 @@ export function Platforms() {
         </div>
         <p className={`${styles.small} ${styles.checksums}`}>
           Every file has a <code>.sha256</code> checksum beside it on the{" "}
-          <a href={site.links.release}>release page</a>. Visor needs supervisord 4.x.
+          <a href={site.links.release}>release page</a>. You need supervisord 4.x only on the machines Visor manages.
         </p>
       </div>
     </section>

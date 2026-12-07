@@ -29,6 +29,9 @@ const cases: [query: string, expected: string][] = [
   ["windows", "/docs/faq/"],
   ["notif", "/docs/issues/"], // still typing
   ["celery beat", "/guides/celery/"], // a guide
+  ["remote only", "/docs/remote-servers/#use-visor-with-remote-servers-only"],
+  ["without supervisord", "/docs/faq/#setup-and-permissions"], // "Can I use Visor without supervisord on my computer?"
+  ["no local supervisord", "/docs/faq/#setup-and-permissions"],
 ];
 
 const index = JSON.parse(
